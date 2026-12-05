@@ -71,6 +71,7 @@ export default function Footer() {
                 <FooterLink href="/leaderboard">Jack & Jill Leaderboard</FooterLink>
                 <FooterLink href="/calendar">Calendar</FooterLink>
                 <FooterLink href="/shop">Marketplace</FooterLink>
+                <FooterLink href="/bachata-shoes">Bachata Shoes</FooterLink>
                 <FooterLink href="/accommodation">Accommodation</FooterLink>
               </ul>
             </div>

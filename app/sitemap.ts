@@ -85,5 +85,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily' as const,
       priority: 0.85,
     })),
+    {
+      url: `${baseUrl}/bachata-shoes`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
   ]
 } 

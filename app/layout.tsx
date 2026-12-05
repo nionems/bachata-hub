@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     'latin dance australia', 'latin dance classes', 'salsa bachata',
     'dance events australia', 'bachata events', 'bachata instructors',
     'bachata schools', 'bachata djs', 'bachata festivals',
+    'bachata shoes', 'dancing shoes australia', 'latin dance shoes',
+    'bachata shoes australia', 'dance shoes australia',
   ],
   authors: [{ name: 'Bachata Hub Australia' }],
   creator: 'Bachata Hub Australia',
