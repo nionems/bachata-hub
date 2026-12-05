@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next'
 
+const CITIES = ['sydney', 'melbourne', 'brisbane', 'gold-coast', 'perth', 'adelaide', 'canberra', 'darwin', 'hobart']
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://bachata.au'
-  
+
   return [
     {
       url: baseUrl,
@@ -76,5 +78,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 0.9,
     },
+    // City-specific event pages for local SEO
+    ...CITIES.map(city => ({
+      url: `${baseUrl}/events/${city}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.85,
+    })),
   ]
 } 
