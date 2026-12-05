@@ -25,7 +25,15 @@ export const metadata: Metadata = {
     template: '%s | Bachata Hub Australia'
   },
   description: 'Discover the best Bachata events, schools, instructors, and DJs across Australia. Find local classes, socials, festivals, and competitions. Your complete guide to Bachata dancing in Australia.',
-  keywords: ['bachata', 'dance', 'australia', 'events', 'classes', 'instructors', 'djs', 'schools', 'social dancing', 'latin dance', 'bachata australia'],
+  keywords: [
+    'bachata', 'bachata australia', 'bachata dance', 'bachata dancing',
+    'bachata sydney', 'bachata melbourne', 'bachata brisbane', 'bachata perth',
+    'bachata adelaide', 'bachata gold coast', 'bachata canberra',
+    'bachata classes', 'bachata classes australia', 'bachata social',
+    'latin dance australia', 'latin dance classes', 'salsa bachata',
+    'dance events australia', 'bachata events', 'bachata instructors',
+    'bachata schools', 'bachata djs', 'bachata festivals',
+  ],
   authors: [{ name: 'Bachata Hub Australia' }],
   creator: 'Bachata Hub Australia',
   publisher: 'Bachata Hub Australia',
@@ -122,6 +130,37 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#ffffff" />
         <meta name="theme-color" content="#ffffff" />
         <meta name="google-site-verification" content="your-verification-code" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                '@id': 'https://bachata.au/#website',
+                url: 'https://bachata.au',
+                name: 'Bachata Hub Australia',
+                description: 'Discover the best Bachata events, schools, instructors, and DJs across Australia.',
+                potentialAction: {
+                  '@type': 'SearchAction',
+                  target: { '@type': 'EntryPoint', urlTemplate: 'https://bachata.au/events?search={search_term_string}' },
+                  'query-input': 'required name=search_term_string',
+                },
+              },
+              {
+                '@type': 'Organization',
+                '@id': 'https://bachata.au/#organization',
+                name: 'Bachata Hub Australia',
+                url: 'https://bachata.au',
+                logo: { '@type': 'ImageObject', url: 'https://bachata.au/images/BACHATA.AU (13).png' },
+                description: 'Australia\'s leading bachata dance community. Find events, classes, instructors, DJs and schools across Sydney, Melbourne, Brisbane, Perth and more.',
+                address: { '@type': 'PostalAddress', addressCountry: 'AU' },
+                areaServed: { '@type': 'Country', name: 'Australia' },
+                knowsAbout: ['Bachata', 'Latin Dance', 'Salsa', 'Kizomba', 'Zouk'],
+              },
+            ],
+          })}}
+        />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico?v=2" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico?v=2" />
         <link rel="shortcut icon" href="/favicon.ico?v=2" />
