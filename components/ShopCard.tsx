@@ -13,16 +13,58 @@ interface ShopCardProps {
   shop: Shop
 }
 
+const DEFAULT_CODE = 'BACHATAAU'
+
+function buildShopUrl(website: string, code: string): string {
+  try {
+    const url = new URL(website)
+    // Shopify auto-applies discount codes from ?discount= param
+    url.searchParams.set('discount', code)
+    return url.toString()
+  } catch {
+    return website
+  }
+}
+
+function copyCode(code: string) {
+  try {
+    navigator.clipboard.writeText(code)
+  } catch {
+    // fallback: create a temporary input
+    const el = document.createElement('input')
+    el.value = code
+    document.body.appendChild(el)
+    el.select()
+    document.execCommand('copy')
+    document.body.removeChild(el)
+  }
+}
+
 export function ShopCard({ shop }: ShopCardProps) {
   const [isInfoOpen, setIsInfoOpen] = useState(false)
   const [isImageOpen, setIsImageOpen] = useState(false)
 
+  const discountCode = (shop.discountCode && shop.discountCode.trim()) || DEFAULT_CODE
+
+  const openShop = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (!shop.website) return
+    copyCode(discountCode)
+    toast({
+      title: `Code ${discountCode} copied!`,
+      description: 'Paste it at checkout to get your discount.',
+      duration: 4000,
+    })
+    const shopUrl = buildShopUrl(shop.website, discountCode)
+    window.open(shopUrl, '_blank', 'noopener,noreferrer')
+  }
+
   const handleImageClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
     if (shop.website) {
-      window.open(shop.website, '_blank', 'noopener,noreferrer');
+      openShop(e)
     } else {
-      setIsImageOpen(true);
+      e.stopPropagation()
+      setIsImageOpen(true)
     }
   }
 
@@ -128,17 +170,13 @@ export function ShopCard({ shop }: ShopCardProps) {
               <button
                 className="px-2.5 py-1 bg-primary/10 hover:bg-primary/20 text-primary rounded-md text-xs font-medium transition-colors duration-200"
                 onClick={(e) => {
-                  e.stopPropagation();
+                  e.stopPropagation()
+                  const shareUrl = shop.website ? buildShopUrl(shop.website, discountCode) : window.location.href
                   if (navigator.share) {
-                    navigator.share({
-                      title: shop.name,
-                      url: shop.website || window.location.href
-                    });
+                    navigator.share({ title: shop.name, url: shareUrl })
                   } else {
-                    navigator.clipboard.writeText(shop.website || window.location.href);
-                    toast({
-                      title: "Link copied to clipboard",
-                    });
+                    navigator.clipboard.writeText(shareUrl)
+                    toast({ title: 'Link copied to clipboard' })
                   }
                 }}
               >
