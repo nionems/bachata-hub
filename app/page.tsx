@@ -971,8 +971,8 @@ export default function Home() {
               </div>
             )}
             
-            {/* Add Your Event and Ticketlime Buttons */}
-            <div className="text-center mt-3 sm:mt-4">
+            {/* Add Your Event and Ticketlime Buttons — desktop only */}
+            <div className="hidden sm:block text-center mt-3 sm:mt-4">
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <Button
                   onClick={() => setIsEventSubmissionOpen(true)}
