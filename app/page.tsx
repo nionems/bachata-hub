@@ -631,7 +631,7 @@ export default function Home() {
 
         {/* Featured Shoes — shown on mobile above events */}
         {featuredShoes.length > 0 && (
-          <section className="bg-white pt-3 pb-1">
+          <section className="bg-white pt-2 pb-0">
             <div className="px-4 flex items-center justify-between mb-2">
               <h2 className="text-sm font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Dance Shoes
@@ -680,9 +680,9 @@ export default function Home() {
         )}
 
         {/* Featured Events This Week - Carousel */}
-        <section className="py-4 sm:py-8 bg-white">
+        <section className="py-2 sm:py-8 bg-white">
           <div className="container mx-auto px-4">
-            <div className="flex flex-col sm:flex-row items-center justify-between mb-3 sm:mb-4 gap-2">
+            <div className="flex flex-col sm:flex-row items-center justify-between mb-2 sm:mb-4 gap-1">
               <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Featured Events This Week
                 {!showAllEvents && selectedState !== 'all' && ` in ${selectedState}`}
@@ -1003,9 +1003,9 @@ export default function Home() {
         </section>
 
         {/* Features Section - Grid of feature cards */}
-        <section className="py-8 sm:py-12">
+        <section className="py-3 sm:py-12">
           <div className="container mx-auto px-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h2 className="text-base sm:text-2xl font-bold text-center mb-3 sm:mb-8 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               Explore Bachata Hub
             </h2>
             <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
