@@ -133,6 +133,7 @@ interface ShopItem {
   website: string
   instagramUrl: string
   condition: string
+  discountCode: string
 }
 
 export default function Home() {
@@ -575,8 +576,7 @@ export default function Home() {
     setIsImageModalOpen(true)
   }
 
-  if (loading) return <LoadingSpinner message="Loading events..." />
-  if (error) return <LoadingSpinner message={`Error: ${error}`} color="red" />
+  // Don't block the whole page on events loading — handle it inline in the events section
 
   try {
     return (
@@ -644,25 +644,35 @@ export default function Home() {
               {featuredShoes.map(shoe => (
                 <div
                   key={shoe.id}
-                  className="flex-shrink-0 w-36 cursor-pointer"
+                  className="flex-shrink-0 w-40"
                   style={{scrollSnapAlign:'start'}}
-                  onClick={() => {
-                    const link = shoe.website || shoe.instagramUrl
-                    if (link) window.open(link, '_blank')
-                  }}
                 >
-                  <div className="relative w-36 h-36 rounded-xl overflow-hidden bg-gray-100 mb-1.5">
+                  <div className="relative w-40 h-40 rounded-xl overflow-hidden bg-gray-100 mb-1.5">
                     <Image
                       src={shoe.imageUrl}
                       alt={shoe.name}
                       fill
                       className="object-cover"
-                      sizes="144px"
+                      sizes="160px"
                       onError={(e) => { (e.target as HTMLImageElement).src = '/images/placeholder.svg' }}
                     />
                   </div>
                   <p className="text-xs font-semibold text-gray-900 truncate">{shoe.name}</p>
-                  {shoe.price && <p className="text-xs text-primary font-bold">{shoe.price}</p>}
+                  {shoe.price && <p className="text-xs text-primary font-bold mb-1">{shoe.price}</p>}
+                  {shoe.discountCode && (
+                    <p className="text-xs bg-yellow-100 text-yellow-800 font-mono px-1.5 py-0.5 rounded mb-1 truncate">
+                      {shoe.discountCode}
+                    </p>
+                  )}
+                  <button
+                    className="w-full text-xs font-semibold text-white bg-gradient-to-r from-emerald-500 to-violet-500 rounded-lg py-1.5 hover:from-emerald-600 hover:to-violet-600 transition-all"
+                    onClick={() => {
+                      const link = shoe.website || shoe.instagramUrl
+                      if (link) window.open(link, '_blank')
+                    }}
+                  >
+                    Get Deal
+                  </button>
                 </div>
               ))}
             </div>
