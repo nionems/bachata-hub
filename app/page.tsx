@@ -125,11 +125,22 @@ function convertGoogleDriveUrl(url: string): string {
  * - Feature cards for different sections
  * - Featured events from Google Calendar
  */
+interface ShopItem {
+  id: string
+  name: string
+  price: string
+  imageUrl: string
+  website: string
+  instagramUrl: string
+  condition: string
+}
+
 export default function Home() {
   const [schools, setSchools] = useState<SchoolType[]>([])
   const [events, setEvents] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [featuredShoes, setFeaturedShoes] = useState<ShopItem[]>([])
   const router = useRouter()
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [selectedImage, setSelectedImage] = useState<{ url: string; title: string } | null>(null)
@@ -231,6 +242,24 @@ export default function Home() {
     }
 
     fetchEvents()
+  }, [])
+
+  // Fetch featured shoes for homepage strip
+  useEffect(() => {
+    fetch('/api/shops')
+      .then(r => r.ok ? r.json() : [])
+      .then((shops: ShopItem[]) => {
+        const BRAND_ORDER = ['bailaz', 'pulse', 'fuego']
+        const priority = (s: ShopItem) => {
+          const idx = BRAND_ORDER.findIndex(b => s.name.toLowerCase().includes(b))
+          return idx === -1 ? BRAND_ORDER.length : idx
+        }
+        const withImage = shops
+          .filter(s => s.condition === 'New' && s.imageUrl)
+          .sort((a, b) => priority(a) - priority(b))
+        setFeaturedShoes(withImage.slice(0, 8))
+      })
+      .catch(() => {})
   }, [])
 
   // Load calendar likes — backend is source of truth, localStorage is cache
@@ -553,57 +582,92 @@ export default function Home() {
     return (
       <main className="min-h-screen">
         
-        {/* Hero Section */}
-        <section className="relative h-[28vh] sm:h-[38vh] md:h-[32vh] lg:h-[38vh] overflow-hidden">
+        {/* Hero Section — hidden on mobile, desktop only */}
+        <section className="relative overflow-hidden hidden sm:block">
           {/* Background gradient */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary"></div>
-          {/* Animated depth orbs */}
-          <div className="absolute top-[-15%] left-[10%] w-72 h-72 bg-white/10 rounded-full blur-3xl animate-pulse pointer-events-none" style={{animationDuration:'4s'}} />
-          <div className="absolute bottom-[-15%] right-[10%] w-80 h-80 bg-violet-400/20 rounded-full blur-3xl animate-pulse pointer-events-none" style={{animationDuration:'5s',animationDelay:'1.5s'}} />
-          <div className="absolute top-[20%] right-[28%] w-40 h-40 bg-emerald-200/15 rounded-full blur-2xl animate-pulse pointer-events-none" style={{animationDuration:'3.5s',animationDelay:'0.8s'}} />
-          <div className="container mx-auto px-0 relative z-10 h-full flex flex-col items-center justify-center">
-            <div className="w-full flex flex-col items-center justify-center">
-              <p className="text-xs sm:text-base md:text-lg lg:text-xl text-white/90 text-center comic-neue px-4 mt-2 sm:mt-4 md:mt-6 lg:mt-8">
-                Your Bachata Guide in Australia & more...
-              </p>
-              <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4 relative w-full px-2 sm:px-4 md:px-8">
-                <Link href="/events" className="w-24 sm:w-28 md:w-36 ml-4 sm:ml-12 md:ml-24">
-                  <Button size="sm" className="w-full bg-white text-primary hover:bg-gray-100 text-xs sm:text-sm whitespace-nowrap font-semibold shadow-md animate-wiggle">
-                    Explore Events
-                  </Button>
-                </Link>
-                <Image
-                  src="/images/BACHATA.AU (13).png"
-                  alt="Bachata Australia Logo"
-                  width={400}
-                  height={400}
-                  quality={90} // Keep high quality for hero/priority images
-                  priority
-                  fetchPriority="high"
-                  className="w-40 h-40 sm:w-48 sm:h-48 md:w-80 md:h-80 relative z-10 -mt-2 sm:-mt-4 md:-mt-6"
-                  style={{ 
-                    objectFit: 'contain', 
-                    mixBlendMode: 'multiply',
-                    maxWidth: '100%',
-                    height: 'auto'
-                  }}
-                />
-                <Link href="/community" className="w-24 sm:w-28 md:w-36 mr-4 sm:mr-12 md:mr-24">
-                  <Button size="sm" className="w-full bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white text-xs sm:text-sm whitespace-nowrap shadow-lg hover:shadow-xl transition-all duration-200">
-                    Join Community
-                  </Button>
-                </Link>
+          {/* Animated depth orbs — hidden on mobile to save space */}
+          <div className="hidden sm:block absolute top-[-15%] left-[10%] w-72 h-72 bg-white/10 rounded-full blur-3xl animate-pulse pointer-events-none" style={{animationDuration:'4s'}} />
+          <div className="hidden sm:block absolute bottom-[-15%] right-[10%] w-80 h-80 bg-violet-400/20 rounded-full blur-3xl animate-pulse pointer-events-none" style={{animationDuration:'5s',animationDelay:'1.5s'}} />
+
+          {/* Desktop-only hero with logo */}
+          <div className="hidden sm:block relative z-10">
+            <div className="container mx-auto px-0 h-[38vh] flex flex-col items-center justify-center">
+              <div className="w-full flex flex-col items-center justify-center">
+                <p className="text-base md:text-lg lg:text-xl text-white/90 text-center comic-neue px-4 mt-4 md:mt-6">
+                  Your Bachata Guide in Australia & more...
+                </p>
+                <div className="flex items-center justify-center gap-2 md:gap-4 relative w-full px-4 md:px-8">
+                  <Link href="/events" className="w-28 md:w-36 ml-12 md:ml-24">
+                    <Button size="sm" className="w-full bg-white text-primary hover:bg-gray-100 text-sm whitespace-nowrap font-semibold shadow-md animate-wiggle">
+                      Explore Events
+                    </Button>
+                  </Link>
+                  <Image
+                    src="/images/BACHATA.AU (13).png"
+                    alt="Bachata Australia Logo"
+                    width={400}
+                    height={400}
+                    quality={90}
+                    priority
+                    fetchPriority="high"
+                    className="w-48 h-48 md:w-80 md:h-80 relative z-10 -mt-4 md:-mt-6"
+                    style={{ objectFit: 'contain', mixBlendMode: 'multiply', maxWidth: '100%', height: 'auto' }}
+                  />
+                  <Link href="/community" className="w-28 md:w-36 mr-12 md:mr-24">
+                    <Button size="sm" className="w-full bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white text-sm whitespace-nowrap shadow-lg hover:shadow-xl transition-all duration-200">
+                      Join Community
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
-            <div className="max-w-3xl mx-auto text-center mt-2 sm:mt-4">
-              {/* Social media and support links - Hidden on mobile */}
-              <div className="mt-2 sm:mt-4 hidden sm:flex flex-col items-center gap-1">
-              </div>
-            </div>
-            {/* Sticky Event Bar - Last element in gradient header */}
-            <StickyEventBar />
           </div>
+
         </section>
+
+        {/* Sticky Event Bar — visible on all screen sizes */}
+        <StickyEventBar />
+
+        {/* Featured Shoes — shown on mobile above events */}
+        {featuredShoes.length > 0 && (
+          <section className="bg-white pt-3 pb-1">
+            <div className="px-4 flex items-center justify-between mb-2">
+              <h2 className="text-sm font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Dance Shoes
+              </h2>
+              <Link href="/shop" className="text-xs text-primary font-medium flex items-center gap-1">
+                See all <ChevronRight className="w-3 h-3" />
+              </Link>
+            </div>
+            <div className="flex gap-3 overflow-x-auto px-4 pb-3 scrollbar-hide" style={{scrollSnapType:'x mandatory'}}>
+              {featuredShoes.map(shoe => (
+                <div
+                  key={shoe.id}
+                  className="flex-shrink-0 w-36 cursor-pointer"
+                  style={{scrollSnapAlign:'start'}}
+                  onClick={() => {
+                    const link = shoe.website || shoe.instagramUrl
+                    if (link) window.open(link, '_blank')
+                  }}
+                >
+                  <div className="relative w-36 h-36 rounded-xl overflow-hidden bg-gray-100 mb-1.5">
+                    <Image
+                      src={shoe.imageUrl}
+                      alt={shoe.name}
+                      fill
+                      className="object-cover"
+                      sizes="144px"
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/images/placeholder.svg' }}
+                    />
+                  </div>
+                  <p className="text-xs font-semibold text-gray-900 truncate">{shoe.name}</p>
+                  {shoe.price && <p className="text-xs text-primary font-bold">{shoe.price}</p>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Featured Events This Week - Carousel */}
         <section className="py-4 sm:py-8 bg-white">
