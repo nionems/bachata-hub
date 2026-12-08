@@ -688,14 +688,16 @@ export default function Home() {
                 {!showAllEvents && selectedState !== 'all' && ` in ${selectedState}`}
                 {showAllEvents && ' - All Events'}
               </h2>
-              <Button
-                onClick={() => setShowAllEvents(!showAllEvents)}
-                variant="outline"
-                size="sm"
-                className="hidden sm:inline-flex text-xs sm:text-sm"
-              >
-                {showAllEvents ? `Show ${selectedState !== 'all' ? selectedState : 'Local'} Events` : 'Show All Events'}
-              </Button>
+              <div className="hidden sm:block">
+                <Button
+                  onClick={() => setShowAllEvents(!showAllEvents)}
+                  variant="outline"
+                  size="sm"
+                  className="text-xs sm:text-sm"
+                >
+                  {showAllEvents ? `Show ${selectedState !== 'all' ? selectedState : 'Local'} Events` : 'Show All Events'}
+                </Button>
+              </div>
             </div>
             {loading ? (
               <div className="flex justify-center items-center py-8">
