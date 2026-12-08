@@ -692,7 +692,7 @@ export default function Home() {
                 onClick={() => setShowAllEvents(!showAllEvents)}
                 variant="outline"
                 size="sm"
-                className="text-xs sm:text-sm"
+                className="hidden sm:inline-flex text-xs sm:text-sm"
               >
                 {showAllEvents ? `Show ${selectedState !== 'all' ? selectedState : 'Local'} Events` : 'Show All Events'}
               </Button>
