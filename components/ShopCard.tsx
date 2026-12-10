@@ -119,7 +119,7 @@ export function ShopCard({ shop }: ShopCardProps) {
         {/* Info Section */}
         <div className="p-2.5 sm:p-3 flex flex-col gap-2">
           <div className="flex items-start justify-between gap-1">
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1 leading-snug">
+            <h3 className="text-sm font-semibold text-amber-900 dark:text-white line-clamp-1 leading-snug">
               {shop.name}
             </h3>
             {shop.comment && (

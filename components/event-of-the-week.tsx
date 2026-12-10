@@ -28,7 +28,7 @@ export default function EventOfTheWeek({
     <div className="mb-8">
       <div className="flex items-center gap-2 mb-4">
         <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
-        <h2 className="text-xl font-bold text-gray-900">Event of the Week</h2>
+        <h2 className="text-xl font-bold text-amber-900 dark:text-amber-200">Event of the Week</h2>
       </div>
 
       <Card className="overflow-hidden border-0 shadow-lg">
@@ -43,7 +43,7 @@ export default function EventOfTheWeek({
                 Featured
               </span>
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">{title}</h3>
+            <h3 className="text-2xl font-bold text-amber-900 dark:text-amber-200 mb-2">{title}</h3>
 
             <div className="space-y-2 mb-4">
               <div className="flex items-center text-gray-700">

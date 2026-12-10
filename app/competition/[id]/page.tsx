@@ -41,7 +41,7 @@ export default function CompetitionDetailPage({ params }: { params: { id: string
     return (
       <div className="container mx-auto py-12 px-4">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Competition not found</h1>
+          <h1 className="text-2xl font-bold text-amber-900 dark:text-amber-200 mb-4">Competition not found</h1>
           <Link href="/competition">
             <Button className="bg-green-600 hover:bg-green-700">
               <ArrowLeft className="h-4 w-4 mr-2" />

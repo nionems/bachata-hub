@@ -180,7 +180,7 @@ export default function BachataShoes() {
           <div className="flex flex-col gap-4">
             {FAQS.map(({ q, a }) => (
               <details key={q} className="group border border-gray-100 rounded-xl overflow-hidden shadow-sm">
-                <summary className="flex justify-between items-center p-5 cursor-pointer font-semibold text-gray-900 hover:bg-gray-50 transition-colors list-none">
+                <summary className="flex justify-between items-center p-5 cursor-pointer font-semibold text-amber-900 dark:text-amber-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors list-none">
                   <span>{q}</span>
                   <span className="text-primary group-open:rotate-45 transition-transform text-2xl leading-none flex-shrink-0 ml-3">+</span>
                 </summary>
