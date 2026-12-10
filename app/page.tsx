@@ -136,7 +136,7 @@ export default async function Home() {
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
       <section className="bg-white dark:bg-gray-950 pt-10 pb-6 border-b border-gray-100 dark:border-gray-800">
         <div className="mx-auto max-w-4xl px-4 text-center mb-8">
-          <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-3 leading-tight tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold text-amber-900 dark:text-white mb-3 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-6 max-w-lg mx-auto">
@@ -188,7 +188,7 @@ export default async function Home() {
                       />
                     )}
                   </div>
-                  <p className="text-xs font-semibold text-gray-900 dark:text-gray-100 truncate">{shoe.name}</p>
+                  <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 truncate">{shoe.name}</p>
                   {shoe.price && <p className="text-xs font-bold text-emerald-600">{shoe.price}</p>}
                   <p className="text-[10px] text-gray-400 mt-0.5">Use: BACHATAAU</p>
                 </a>
@@ -211,7 +211,7 @@ export default async function Home() {
       <section className="py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+            <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">
               Events this week{userCity ? ` near ${userCity}` : ''}
             </h2>
             <Link href="/events" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
@@ -347,7 +347,7 @@ export default async function Home() {
       {/* ── EXPLORE GRID (6 cards) ─────────────────────────────────────────── */}
       <section className="py-8 sm:py-10 bg-gray-50 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-5">Explore</h2>
+          <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100 mb-5">Explore</h2>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
             {[
               { icon: <Calendar className="h-6 w-6 text-emerald-600" />, label: 'Events', href: '/events', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
@@ -377,7 +377,7 @@ export default async function Home() {
         <section className="py-8 sm:py-10">
           <div className="mx-auto max-w-6xl px-4">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Schools near you</h2>
+              <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">Schools near you</h2>
               <Link href="/schools" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
                 See all <ChevronRight className="h-4 w-4" />
               </Link>
@@ -397,7 +397,7 @@ export default async function Home() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">{school.name}</p>
+                    <p className="text-sm font-semibold text-amber-900 dark:text-gray-100 truncate">{school.name}</p>
                     <p className="text-xs text-gray-500 truncate">{school.location || school.state}</p>
                   </div>
                 </Link>
