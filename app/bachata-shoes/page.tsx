@@ -21,23 +21,39 @@ export const metadata: Metadata = {
   },
 }
 
-const BRANDS = [
+const FEATURED_SHOES = [
   {
-    name: 'Bailaz',
-    description: 'Premium Latin dance shoes designed for bachata and salsa. Known for exceptional grip, flexibility and comfort on the dance floor.',
-    features: ['Suede soles for smooth turns', 'Flexible cushioned insole', 'Available in heels and flats'],
+    brand: 'Bailaz',
+    tagline: 'Premium Latin Dance Shoes',
+    description: 'Designed for bachata and salsa. Exceptional grip, flexibility and comfort on the dance floor.',
+    features: ['Suede soles for smooth turns', 'Flexible cushioned insole', 'Heels & flats available'],
+    affiliateUrl: 'https://dancesneakersaustralia.com.au/?dt_id=2387970',
+    imagePlaceholder: 'bg-amber-100',
+    accentColor: 'text-amber-700',
+    btnColor: 'bg-amber-700 hover:bg-amber-800',
   },
   {
-    name: 'Pulse',
-    description: 'Professional dance footwear trusted by instructors and dancers across Australia. Stylish designs that hold up to hours of social dancing.',
+    brand: 'Pulse',
+    tagline: 'Professional Dance Footwear',
+    description: 'Trusted by instructors and dancers across Australia. Stylish designs built for hours of social dancing.',
     features: ['Durable construction', 'Wide range of sizes', 'Ankle strap support'],
+    affiliateUrl: 'https://www.pulsedanceshoes.com.au/discount/BACHATAAU?redirect=/collections/bachata-dance-sneakers-premium-shoes-for-bachata-dancers&sca_ref=8956627.gPEuv2OI8D&utm_source=standard-affiliate-commission&utm_medium=232543&utm_campaign=lionel-coevoet&utm_term=8956627',
+    imagePlaceholder: 'bg-emerald-100',
+    accentColor: 'text-emerald-700',
+    btnColor: 'bg-emerald-600 hover:bg-emerald-700',
   },
   {
-    name: 'Fuego',
+    brand: 'Fuego',
+    tagline: 'Bold Bachata Dance Shoes',
     description: 'Bold and comfortable dance shoes built for the bachata lifestyle. Great for beginners and advanced dancers alike.',
-    features: ['Lightweight design', 'Non-slip suede sole', 'Open-toe and closed-toe options'],
+    features: ['Lightweight design', 'Non-slip suede sole', 'Open-toe & closed-toe options'],
+    affiliateUrl: 'https://fuegodance.com/?rfsn=8658985.03b004&utm_source=refersion&utm_medium=affiliate&utm_campaign=8658985.03b004',
+    imagePlaceholder: 'bg-rose-100',
+    accentColor: 'text-rose-700',
+    btnColor: 'bg-rose-600 hover:bg-rose-700',
   },
 ]
+
 
 const FAQS = [
   {
@@ -77,12 +93,12 @@ const jsonLd = {
       '@type': 'ItemList',
       name: 'Bachata Dance Shoes Brands in Australia',
       description: 'Top bachata and latin dance shoe brands available in Australia',
-      itemListElement: BRANDS.map((brand, i) => ({
+      itemListElement: FEATURED_SHOES.map((shoe, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: brand.name,
-        description: brand.description,
-        url: 'https://bachata.au/shop',
+        name: shoe.brand,
+        description: shoe.description,
+        url: shoe.affiliateUrl,
       })),
     },
   ],
@@ -112,6 +128,54 @@ export default function BachataShoes() {
             Browse Dance Shoes
           </Link>
         </div>
+      </div>
+
+      {/* Featured Shoes */}
+      <div className="container mx-auto px-4 py-10 sm:py-16">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-2">
+            Shop Popular Bachata Shoes
+          </h2>
+          <p className="text-gray-600">Click any shoe to shop — our trusted partners ship across Australia</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {FEATURED_SHOES.map((shoe) => (
+            <a
+              key={shoe.brand}
+              href={shoe.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              {/* Image area — replace src with real product image */}
+              <div className={`relative h-56 ${shoe.imagePlaceholder} flex items-center justify-center overflow-hidden`}>
+                <div className="text-center opacity-40">
+                  <svg className="w-16 h-16 mx-auto mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <p className="text-xs text-gray-400">Add product image</p>
+                </div>
+                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-xs font-bold px-2 py-1 rounded-full text-gray-600 shadow-sm">
+                  {shoe.brand}
+                </div>
+              </div>
+              <div className="p-5">
+                <p className={`text-xs font-semibold uppercase tracking-wide mb-1 ${shoe.accentColor}`}>{shoe.tagline}</p>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{shoe.brand} Dance Shoes</h3>
+                <p className="text-sm text-gray-600 mb-4 leading-relaxed">{shoe.description}</p>
+                <ul className="flex flex-wrap gap-1.5 mb-4">
+                  {shoe.features.map(f => (
+                    <li key={f} className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">{f}</li>
+                  ))}
+                </ul>
+                <div className={`w-full text-center text-white text-sm font-semibold py-2.5 rounded-xl transition-colors ${shoe.btnColor}`}>
+                  Shop {shoe.brand} →
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p className="text-center text-xs text-gray-400 mt-4">Affiliate links — we may earn a commission at no extra cost to you</p>
       </div>
 
       <div className="container mx-auto px-4 py-10 sm:py-16 max-w-4xl">
@@ -144,31 +208,25 @@ export default function BachataShoes() {
             Popular Bachata Shoe Brands in Australia
           </h2>
           <div className="flex flex-col gap-5">
-            {BRANDS.map(brand => (
-              <div key={brand.name} className="border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-amber-900 dark:text-amber-200 mb-2">{brand.name}</h3>
-                    <p className="text-gray-600 mb-3">{brand.description}</p>
-                    <ul className="flex flex-wrap gap-2">
-                      {brand.features.map(f => (
-                        <li key={f} className="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+            {FEATURED_SHOES.map(brand => (
+              <a
+                key={brand.brand}
+                href={brand.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow hover:border-primary/30"
+              >
+                <h3 className="text-xl font-bold text-amber-900 dark:text-amber-200 mb-2">{brand.brand}</h3>
+                <p className="text-gray-600 mb-3">{brand.description}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {brand.features.map(f => (
+                    <li key={f} className="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </a>
             ))}
-          </div>
-          <div className="text-center mt-8">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full font-semibold transition-colors shadow-md"
-            >
-              Shop Dance Shoes — Use Code BACHATAAU
-            </Link>
           </div>
         </section>
 
