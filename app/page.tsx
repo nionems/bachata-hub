@@ -151,14 +151,11 @@ export default async function Home() {
       <StickyEventBar />
 
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
-      <section className="bg-white dark:bg-gray-950 pt-10 pb-6 border-b border-gray-100 dark:border-gray-800">
-        <div className="mx-auto max-w-4xl px-4 text-center mb-8">
-          <h1 className="text-3xl sm:text-5xl font-bold text-amber-900 dark:text-white mb-3 leading-tight tracking-tight">
+      <section className="bg-white dark:bg-gray-950 pt-4 pb-6 border-b border-gray-100 dark:border-gray-800">
+        <div className="mx-auto max-w-4xl px-4 text-center mb-6">
+          <h1 className="text-3xl sm:text-5xl font-bold text-amber-900 dark:text-white mb-4 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-6 max-w-lg mx-auto">
-            Events, schools and dance shoes — all in one place, Australia-wide.
-          </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/events"
