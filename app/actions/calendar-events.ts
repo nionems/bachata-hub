@@ -238,6 +238,46 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
         }
       }
       
+      // Merge Firestore events (same as the all-calendars path below)
+      try {
+        const db = getDb()
+        const [scrapedSnap, manualSnap] = await Promise.all([
+          db.collection('events').where('autoScraped', '==', true).where('published', '==', true).get(),
+          db.collection('events').where('status', '==', 'approved').get(),
+        ])
+        const calendarTitles = new Set(allEvents.map((e: any) => (e.summary || '').toLowerCase().trim()))
+        const firestoreEvents: any[] = []
+        const seenIds = new Set<string>()
+        const convertDoc = (doc: any) => {
+          if (seenIds.has(doc.id)) return
+          seenIds.add(doc.id)
+          const d = doc.data()
+          const dateStr = d.eventDate || d.startDate || ''
+          if (!d.name || !dateStr) return
+          if (calendarTitles.has(d.name.toLowerCase().trim())) return
+          const start = new Date(`${dateStr}T${d.startTime || '00:00'}:00+10:00`)
+          if (start < now) return
+          firestoreEvents.push({
+            id: `fs_${doc.id}`,
+            summary: d.name,
+            image: d.imageUrl || '',
+            description: d.imageUrl ? `[image:${d.imageUrl}]\n${d.description || ''}` : (d.description || ''),
+            location: d.location || '',
+            start: { dateTime: start.toISOString() },
+            end: { dateTime: new Date(`${dateStr}T${d.endTime || d.startTime || '02:00'}:00+10:00`).toISOString() },
+            htmlLink: d.eventLink || d.ticketLink || '',
+          })
+        }
+        scrapedSnap.docs.forEach(convertDoc)
+        manualSnap.docs.forEach(convertDoc)
+        if (firestoreEvents.length > 0) {
+          allEvents.push(...firestoreEvents)
+          allEvents.sort((a: any, b: any) => new Date(a.start?.dateTime || a.start?.date || 0).getTime() - new Date(b.start?.dateTime || b.start?.date || 0).getTime())
+        }
+      } catch (e) {
+        console.error('[getWeekEvents/state] Failed to merge Firestore events:', e)
+      }
+
       return allEvents
     }
 
