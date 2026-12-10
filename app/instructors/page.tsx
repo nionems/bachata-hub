@@ -17,7 +17,22 @@ let _instructorsCacheAt = 0
 export const metadata: Metadata = {
   title: 'Bachata Instructors in Australia - Find a Teacher Near You',
   description: 'Connect with professional bachata instructors across Sydney, Melbourne, Brisbane, Perth and Adelaide. Private lessons, group classes and workshops.',
-  keywords: ['bachata instructor Australia', 'bachata teacher Sydney', 'bachata lessons Melbourne', 'latin dance instructor Australia'],
+  keywords: [
+    'bachata instructor australia',
+    'bachata teacher sydney',
+    'bachata teacher melbourne',
+    'bachata teacher brisbane',
+    'bachata private lessons australia',
+    'bachata lessons near me',
+    'learn bachata instructor',
+    'latin dance instructor australia',
+    'bachata classes near me',
+    'bachata teacher near me',
+    'private bachata lessons sydney',
+    'private bachata lessons melbourne',
+    'bachata dance teacher',
+    'hire bachata instructor',
+  ],
   openGraph: {
     title: 'Bachata Instructors in Australia',
     description: 'Find professional bachata instructors for private lessons and group classes near you.',
