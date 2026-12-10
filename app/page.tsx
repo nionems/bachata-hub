@@ -118,39 +118,35 @@ export default async function Home() {
       <StickyEventBar />
 
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-500 via-teal-600 to-violet-700 py-14 sm:py-20">
-        {/* Soft radial glow */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(255,255,255,0.12),transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_50%,rgba(124,58,237,0.25),transparent_55%)]" />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
+      <section className="bg-gray-950 py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 text-center">
           <Image
             src="/images/BACHATA.AU (13).png"
             alt="Bachata Australia"
             width={160}
             height={160}
             priority
-            className="mx-auto mb-4 w-28 sm:w-36"
-            style={{ objectFit: 'contain', mixBlendMode: 'screen' }}
+            className="mx-auto mb-5 w-28 sm:w-36"
+            style={{ objectFit: 'contain' }}
           />
-          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
-          <p className="text-white/75 text-base sm:text-lg mb-7 max-w-lg mx-auto">
+          <p className="text-gray-400 text-base sm:text-lg mb-7 max-w-lg mx-auto">
             Events, schools and dance shoes — all in one place, Australia-wide.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/events"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 shadow hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600 transition-colors"
             >
               <Calendar className="h-4 w-4" /> Upcoming Events
             </Link>
             <Link
               href="/bachata-shoes"
-              className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-5 py-2.5 text-sm font-semibold text-white border border-white/30 hover:bg-white/25 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-300 hover:border-gray-500 hover:text-white transition-colors"
             >
-              🥿 Shop Bachata Shoes
+              🥿 Bachata Shoes
             </Link>
           </div>
         </div>
@@ -174,7 +170,7 @@ export default async function Home() {
                   href={event.eventLink || '#'}
                   target={event.eventLink ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group relative rounded-xl overflow-hidden bg-gradient-to-br from-emerald-400 to-violet-600 aspect-[3/4] flex flex-col justify-end shadow hover:shadow-lg transition-shadow"
+                  className="group relative rounded-xl overflow-hidden bg-gray-900 aspect-[3/4] flex flex-col justify-end shadow hover:shadow-lg transition-shadow"
                 >
                   {event.imageUrl && (
                     <Image
@@ -237,7 +233,7 @@ export default async function Home() {
 
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:shadow-emerald-500/25 transition-shadow"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600 transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" /> Shop Bachata Shoes
               </Link>
@@ -276,7 +272,7 @@ export default async function Home() {
                 // Placeholder cards when no shoes loaded yet
                 ['Bailaz Zara Heel', 'Pulse Pro Flat', 'Fuego Men\'s', 'More styles'].map((name, i) => (
                   <div key={i} className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
-                    <div className="h-28 bg-gradient-to-br from-emerald-900/40 to-violet-900/40 flex items-center justify-center text-3xl">
+                    <div className="h-28 bg-gray-800 flex items-center justify-center text-3xl">
                       🥿
                     </div>
                     <div className="p-3">
@@ -337,7 +333,7 @@ export default async function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-emerald-400 transition-colors shadow-sm"
                 >
-                  <div className="relative h-11 w-11 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-emerald-400 to-violet-500">
+                  <div className="relative h-11 w-11 rounded-xl overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700">
                     {school.imageUrl && (
                       <Image src={school.imageUrl} alt={school.name} fill className="object-cover" sizes="44px" />
                     )}
@@ -354,15 +350,15 @@ export default async function Home() {
       )}
 
       {/* ── FOOTER CTA ────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-emerald-500 to-violet-700 py-12 text-center">
+      <section className="bg-emerald-600 py-12 text-center">
         <div className="px-4">
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Ready to dance?</h2>
-          <p className="text-white/75 text-sm mb-6">Find an event near you this week — free listing for all organisers.</p>
+          <p className="text-emerald-100 text-sm mb-6">Find an event near you this week — free listing for all organisers.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/events" className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors">
+            <Link href="/events" className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors">
               Browse events →
             </Link>
-            <Link href="/events" className="rounded-full bg-white/15 border border-white/30 backdrop-blur px-6 py-2.5 text-sm font-semibold text-white hover:bg-white/25 transition-colors">
+            <Link href="/events" className="rounded-full border border-white/40 px-6 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
               Add your event
             </Link>
           </div>
