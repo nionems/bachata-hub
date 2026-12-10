@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, MapPin, ChevronRight, ShoppingBag, School, Users, Music, Trophy, Headphones, Film } from 'lucide-react'
+import { headers } from 'next/headers'
+import { Calendar, MapPin, ChevronRight, ShoppingBag, School, Users, Music } from 'lucide-react'
 import { getWeekEvents } from './actions/calendar-events'
 import { getDb } from '@/lib/firebase-admin'
 import { Shop } from '@/types/shop'
@@ -8,7 +9,14 @@ import { School as SchoolType } from '@/types/school'
 import { CopyCodeButton } from '@/components/home/CopyCodeButton'
 import { StickyEventBar } from '@/components/StickyEventBar'
 
-export const revalidate = 300
+// Force dynamic so geo headers are read per-request.
+// getWeekEvents has its own in-memory cache so Calendar API calls stay low.
+export const dynamic = 'force-dynamic'
+
+const AU_STATES: Record<string, string> = {
+  NSW: 'NSW', VIC: 'VIC', QLD: 'QLD',
+  WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
+}
 
 // ── Data helpers ──────────────────────────────────────────────────────────────
 
@@ -94,8 +102,16 @@ async function getFeaturedSchools(): Promise<SchoolType[]> {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default async function Home() {
+  // Read Vercel geo headers — available in production, absent in local dev
+  const hdrs = await headers()
+  const region = hdrs.get('x-vercel-ip-country-region') ?? ''
+  const rawCity = hdrs.get('x-vercel-ip-city') ?? ''
+  const userCity = rawCity ? decodeURIComponent(rawCity) : ''
+  const userState = AU_STATES[region] ?? ''
+
   const [rawEvents, featuredShops, featuredSchools] = await Promise.all([
-    getWeekEvents().catch(() => []),
+    // Filter by state when we have one; falls back to all events otherwise
+    getWeekEvents(undefined, userState || undefined).catch(() => []),
     getFeaturedShops(),
     getFeaturedSchools(),
   ])
@@ -156,7 +172,9 @@ export default async function Home() {
       <section className="py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Events this week</h2>
+            <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+              Events this week{userCity ? ` near ${userCity}` : ''}
+            </h2>
             <Link href="/events" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
               See all <ChevronRight className="h-4 w-4" />
             </Link>
@@ -198,7 +216,8 @@ export default async function Home() {
             </div>
           ) : (
             <div className="text-center py-10 text-gray-500 text-sm">
-              No events found this week. <Link href="/events" className="text-emerald-600 font-semibold">Browse all events →</Link>
+              {userCity ? `No events found near ${userCity} this week. ` : 'No events found this week. '}
+              <Link href="/events" className="text-emerald-600 font-semibold">Browse all events →</Link>
             </div>
           )}
         </div>
