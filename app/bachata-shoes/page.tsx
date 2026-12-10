@@ -1,5 +1,29 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
+
+export const revalidate = 604800 // refresh product images weekly
+
+interface ShopifyProduct {
+  id: number
+  title: string
+  handle: string
+  images: { src: string; alt: string | null }[]
+  variants: { price: string }[]
+}
+
+async function fetchProducts(storeUrl: string, limit = 3): Promise<ShopifyProduct[]> {
+  try {
+    const res = await fetch(`${storeUrl}/products.json?limit=${limit}`, {
+      next: { revalidate: 604800 },
+    })
+    if (!res.ok) return []
+    const data = await res.json()
+    return data.products ?? []
+  } catch {
+    return []
+  }
+}
 
 export const metadata: Metadata = {
   title: 'Bachata Shoes Australia - Buy & Sell Dance Shoes',
@@ -192,7 +216,54 @@ const jsonLd = {
   ],
 }
 
-export default function BachataShoes() {
+export default async function BachataShoes() {
+  const [pulseProducts, bailazProducts, fuegoProducts] = await Promise.all([
+    fetchProducts('https://www.pulsedanceshoes.com.au', 3),
+    fetchProducts('https://dancesneakersaustralia.com.au', 3),
+    fetchProducts('https://fuegodance.com', 3),
+  ])
+
+  const liveShoes = [
+    ...bailazProducts.map(p => ({
+      brand: 'Bailaz',
+      model: p.title,
+      price: p.variants[0]?.price ? `$${p.variants[0].price}` : null,
+      image: p.images[0]?.src ?? null,
+      affiliateUrl: BAILAZ_URL,
+      accentColor: 'text-amber-700',
+      btnColor: 'bg-amber-700 hover:bg-amber-800',
+    })),
+    ...pulseProducts.map(p => ({
+      brand: 'Pulse',
+      model: p.title,
+      price: p.variants[0]?.price ? `$${p.variants[0].price}` : null,
+      image: p.images[0]?.src ?? null,
+      affiliateUrl: PULSE_URL,
+      accentColor: 'text-emerald-700',
+      btnColor: 'bg-emerald-600 hover:bg-emerald-700',
+    })),
+    ...fuegoProducts.map(p => ({
+      brand: 'Fuego',
+      model: p.title,
+      price: p.variants[0]?.price ? `$${p.variants[0].price}` : null,
+      image: p.images[0]?.src ?? null,
+      affiliateUrl: FUEGO_URL,
+      accentColor: 'text-rose-700',
+      btnColor: 'bg-rose-600 hover:bg-rose-700',
+    })),
+  ]
+
+  // Fall back to static placeholders if all fetches failed
+  const displayShoes = liveShoes.length > 0 ? liveShoes : FEATURED_SHOES.map(s => ({
+    brand: s.brand,
+    model: s.model,
+    price: null,
+    image: null,
+    affiliateUrl: s.affiliateUrl,
+    accentColor: s.accentColor,
+    btnColor: s.btnColor,
+  }))
+
   return (
     <div className="min-h-screen bg-white">
       <script
@@ -227,28 +298,35 @@ export default function BachataShoes() {
           <p className="text-gray-600">Click any shoe to shop — our trusted partners ship across Australia</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {FEATURED_SHOES.map((shoe, i) => (
+          {displayShoes.map((shoe, i) => (
             <a
-              key={`${shoe.brand}-${shoe.model}`}
+              key={`${shoe.brand}-${shoe.model}-${i}`}
               href={shoe.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-              {/* Image — replace this div with <img src="..." /> when you have product photos */}
-              <div className={`relative h-44 ${shoe.imagePlaceholder} flex items-center justify-center overflow-hidden`}>
-                <div className="text-center opacity-30">
-                  <svg className="w-12 h-12 mx-auto mb-1 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </div>
+              <div className="relative h-44 bg-gray-100 overflow-hidden">
+                {shoe.image ? (
+                  <img
+                    src={shoe.image}
+                    alt={`${shoe.brand} ${shoe.model}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center opacity-30">
+                    <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                )}
                 <span className={`absolute top-2 left-2 text-xs font-bold px-2 py-0.5 rounded-full bg-white/90 ${shoe.accentColor} shadow-sm`}>
                   {shoe.brand}
                 </span>
               </div>
               <div className="p-3">
-                <p className="text-xs text-gray-500 mb-0.5">{shoe.tagline}</p>
-                <h3 className="text-sm font-bold text-gray-900 mb-2">{shoe.model}</h3>
+                <h3 className="text-sm font-bold text-gray-900 mb-1 line-clamp-2">{shoe.model}</h3>
+                {shoe.price && <p className={`text-sm font-semibold mb-2 ${shoe.accentColor}`}>{shoe.price}</p>}
                 <div className={`w-full text-center text-white text-xs font-semibold py-2 rounded-lg transition-colors ${shoe.btnColor}`}>
                   Shop Now →
                 </div>
