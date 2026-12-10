@@ -134,21 +134,12 @@ export default async function Home() {
       <StickyEventBar />
 
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
-      <section className="bg-white dark:bg-gray-950 py-14 sm:py-20 border-b border-gray-100 dark:border-gray-800">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <Image
-            src="/images/BACHATA.AU (13).png"
-            alt="Bachata Australia"
-            width={160}
-            height={160}
-            priority
-            className="mx-auto mb-5 w-28 sm:w-36"
-            style={{ objectFit: 'contain', mixBlendMode: 'multiply' }}
-          />
+      <section className="bg-white dark:bg-gray-950 pt-10 pb-6 border-b border-gray-100 dark:border-gray-800">
+        <div className="mx-auto max-w-4xl px-4 text-center mb-8">
           <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-3 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-7 max-w-lg mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-6 max-w-lg mx-auto">
             Events, schools and dance shoes — all in one place, Australia-wide.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
@@ -166,6 +157,54 @@ export default async function Home() {
             </Link>
           </div>
         </div>
+
+        {/* Shoes strip */}
+        {featuredShops.length > 0 && (
+          <div>
+            <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
+              <Link href="/shop" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                See all <ChevronRight className="h-3 w-3" />
+              </Link>
+            </div>
+            <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
+              {featuredShops.map(shoe => (
+                <a
+                  key={shoe.id}
+                  href={shoe.website || shoe.instagramUrl || '/shop'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-36"
+                  style={{ scrollSnapAlign: 'start' }}
+                >
+                  <div className="relative h-36 w-36 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-2">
+                    {shoe.imageUrl && (
+                      <Image
+                        src={shoe.imageUrl}
+                        alt={shoe.name}
+                        fill
+                        className="object-cover"
+                        sizes="144px"
+                      />
+                    )}
+                  </div>
+                  <p className="text-xs font-semibold text-gray-900 dark:text-gray-100 truncate">{shoe.name}</p>
+                  {shoe.price && <p className="text-xs font-bold text-emerald-600">{shoe.price}</p>}
+                  <p className="text-[10px] text-gray-400 mt-0.5">Use: BACHATAAU</p>
+                </a>
+              ))}
+              {/* See all card */}
+              <Link
+                href="/shop"
+                className="flex-shrink-0 w-36 flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 text-gray-400 hover:border-emerald-400 hover:text-emerald-500 transition-colors"
+                style={{ scrollSnapAlign: 'start' }}
+              >
+                <ShoppingBag className="h-6 w-6 mb-1" />
+                <span className="text-xs font-semibold">View all</span>
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ── EVENTS THIS WEEK ───────────────────────────────────────────────── */}
