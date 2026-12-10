@@ -9,6 +9,7 @@ interface HasState {
 
 interface StateFilterOptions {
   useGeolocation?: boolean
+  initialState?: string
 }
 
 /**
@@ -19,11 +20,14 @@ interface StateFilterOptions {
  * @returns An object with the selectedState, a setter, and the filtered items
  */
 export function useStateFilter<T extends HasState>(items: T[], options?: StateFilterOptions) {
-  const { useGeolocation: shouldUseGeolocation = true } = options || {}
+  const { useGeolocation: shouldUseGeolocation = true, initialState } = options || {}
+  // Skip client-side geo fetch when the server already resolved the state
+  const skipGeo = !!initialState
   const { state: geoState, isLoading: isGeoLoading, error: geoError } = useGeolocation()
-  const [selectedState, setSelectedState] = useState<string>('all')
+  const [selectedState, setSelectedState] = useState<string>(initialState || 'all')
 
   useEffect(() => {
+    if (skipGeo) return
     if (shouldUseGeolocation && !isGeoLoading) {
       setSelectedState(geoState)
     }
@@ -38,7 +42,7 @@ export function useStateFilter<T extends HasState>(items: T[], options?: StateFi
     selectedState,
     setSelectedState,
     filteredItems,
-    isGeoLoading: shouldUseGeolocation ? isGeoLoading : false,
+    isGeoLoading: skipGeo ? false : (shouldUseGeolocation ? isGeoLoading : false),
     error: shouldUseGeolocation ? geoError : null
   }
 }

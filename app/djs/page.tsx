@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import DJsPage from './DjsPageClient'
 import { getDb } from '@/lib/firebase-admin'
 import { Dj } from '@/types/dj'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
+
+const AU_STATES: Record<string, string> = {
+  NSW: 'NSW', VIC: 'VIC', QLD: 'QLD',
+  WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
+}
 
 export const metadata: Metadata = {
   title: 'Bachata DJs in Australia - Book for Events & Festivals',
@@ -28,6 +34,10 @@ async function getDJs(): Promise<Dj[]> {
 }
 
 export default async function Page() {
+  const hdrs = await headers()
+  const userState = AU_STATES[hdrs.get('x-vercel-ip-country-region') ?? ''] ?? ''
+  const rawCity = hdrs.get('x-vercel-ip-city') ?? ''
+  const userCity = rawCity ? decodeURIComponent(rawCity) : ''
   const initialData = await getDJs()
-  return <DJsPage initialData={initialData} />
+  return <DJsPage initialData={initialData} userState={userState} userCity={userCity} />
 }

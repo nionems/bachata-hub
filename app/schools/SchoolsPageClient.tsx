@@ -37,7 +37,7 @@ function seedLikes(name: string): number {
   return 4 + (Math.abs(h) % 24) // 4–27
 }
 
-export default function SchoolsPage({ initialData = [] }: { initialData?: School[] }) {
+export default function SchoolsPage({ initialData = [], userState = '', userCity = '' }: { initialData?: School[]; userState?: string; userCity?: string }) {
   const [schools, setSchools] = useState<School[]>(initialData)
   const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
@@ -49,7 +49,7 @@ export default function SchoolsPage({ initialData = [] }: { initialData?: School
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
   const [likedSchools, setLikedSchools] = useState<Set<string>>(new Set())
   
-  const { selectedState, setSelectedState, filteredItems: filteredSchools, isGeoLoading } = useStateFilter(schools, { useGeolocation: true })
+  const { selectedState, setSelectedState, filteredItems: filteredSchools, isGeoLoading } = useStateFilter(schools, { useGeolocation: !userState, initialState: userState || undefined })
 
   // Filter schools based on search term and dance style
   const searchFilteredSchools = filteredSchools.filter(school => {
@@ -179,11 +179,11 @@ export default function SchoolsPage({ initialData = [] }: { initialData?: School
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
         <div className="text-center mb-4 sm:mb-12">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2 sm:mb-4">
-            Bachata Schools
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 dark:text-amber-200 mb-2 sm:mb-4">
+            Bachata Schools{userCity ? ` near ${userCity}` : ''}
           </h1>
           <p className="text-base sm:text-xl text-gray-600">
-            Find Bachata schools and classes near you.
+            {userCity ? `Showing schools in ${userCity}. ` : ''}Find bachata classes and schools across Australia.
           </p>
         </div>
 

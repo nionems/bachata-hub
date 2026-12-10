@@ -23,7 +23,7 @@ import { Dj } from '@/types/dj'
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export default function DJsPage({ initialData = [] }: { initialData?: Dj[] }) {
+export default function DJsPage({ initialData = [], userState = '', userCity = '' }: { initialData?: Dj[]; userState?: string; userCity?: string }) {
   const [djs, setDJs] = useState<Dj[]>(initialData)
   const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
@@ -35,7 +35,7 @@ export default function DJsPage({ initialData = [] }: { initialData?: Dj[] }) {
   const [selectedDanceStyle, setSelectedDanceStyle] = useState("all")
   const [availableDanceStyles, setAvailableDanceStyles] = useState<string[]>([])
   
-  const { selectedState, setSelectedState, filteredItems: filteredDJs, isGeoLoading } = useStateFilter(djs, { useGeolocation: true })
+  const { selectedState, setSelectedState, filteredItems: filteredDJs, isGeoLoading } = useStateFilter(djs, { useGeolocation: !userState, initialState: userState || undefined })
 
   // Filter DJs based on search term and dance style
   const searchFilteredDJs = filteredDJs.filter(dj => {
@@ -119,11 +119,11 @@ export default function DJsPage({ initialData = [] }: { initialData?: Dj[] }) {
       <div className="min-h-screen bg-gray-50">
         <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
           <div className="text-center mb-4 sm:mb-12">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2 sm:mb-4">
-              Bachata DJs
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 dark:text-amber-200 mb-2 sm:mb-4">
+              Bachata DJs{userCity ? ` near ${userCity}` : ''}
             </h1>
             <p className="text-base sm:text-xl text-gray-600">
-              Find Bachata DJs near you.
+              {userCity ? `Showing DJs in ${userCity}. ` : ''}Find bachata DJs across Australia.
             </p>
           </div>
           <div className="mb-4 sm:mb-8">
@@ -179,11 +179,11 @@ export default function DJsPage({ initialData = [] }: { initialData?: Dj[] }) {
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
         <div className="text-center mb-4 sm:mb-12">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2 sm:mb-4">
-            Bachata DJs
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 dark:text-amber-200 mb-2 sm:mb-4">
+            Bachata DJs{userCity ? ` near ${userCity}` : ''}
           </h1>
           <p className="text-base sm:text-xl text-gray-600">
-            Find Bachata DJs near you.
+            {userCity ? `Showing DJs in ${userCity}. ` : ''}Find bachata DJs across Australia.
           </p>
         </div>
 

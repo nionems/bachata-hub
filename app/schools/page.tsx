@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import SchoolsPage from './SchoolsPageClient'
 import { getDb } from '@/lib/firebase-admin'
 import { School } from '@/types/school'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
+
+const AU_STATES: Record<string, string> = {
+  NSW: 'NSW', VIC: 'VIC', QLD: 'QLD',
+  WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
+}
 
 export const metadata: Metadata = {
   title: 'Bachata Dance Schools in Australia - Find Classes Near You',
@@ -28,6 +34,10 @@ async function getSchools(): Promise<School[]> {
 }
 
 export default async function Page() {
+  const hdrs = await headers()
+  const userState = AU_STATES[hdrs.get('x-vercel-ip-country-region') ?? ''] ?? ''
+  const rawCity = hdrs.get('x-vercel-ip-city') ?? ''
+  const userCity = rawCity ? decodeURIComponent(rawCity) : ''
   const initialData = await getSchools()
-  return <SchoolsPage initialData={initialData} />
+  return <SchoolsPage initialData={initialData} userState={userState} userCity={userCity} />
 }
