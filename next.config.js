@@ -71,7 +71,22 @@ const nextConfig = {
         source: '/www/:path*',
         destination: '/:path*',
         permanent: true,
-      }
+      },
+      {
+        source: '/accommodations',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/accommodations/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/music',
+        destination: '/',
+        permanent: true,
+      },
     ]
   },
   async rewrites() {
