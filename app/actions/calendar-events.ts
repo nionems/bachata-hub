@@ -305,31 +305,33 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
       console.log(`Calendar "${city}": ${events.length} events`)
     })
 
-    // Merge auto-scraped Firestore events into the results
+    // Merge Firestore events (both auto-scraped and manually submitted) into the results
     try {
       const db = getDb()
-      const scraped = await db.collection('events')
-        .where('autoScraped', '==', true)
-        .where('published', '==', true)
-        .get()
+      // Fetch all upcoming approved/published events from Firestore
+      const [scrapedSnap, manualSnap] = await Promise.all([
+        db.collection('events').where('autoScraped', '==', true).where('published', '==', true).get(),
+        db.collection('events').where('status', '==', 'approved').get(),
+      ])
 
       const calendarTitles = new Set(allEvents.map((e: any) => (e.summary || '').toLowerCase().trim()))
       const firestoreEvents: any[] = []
+      const seenIds = new Set<string>()
 
-      scraped.docs.forEach(doc => {
+      const convertDoc = (doc: any) => {
+        if (seenIds.has(doc.id)) return
+        seenIds.add(doc.id)
         const d = doc.data()
-        if (!d.name || !d.eventDate) return
-        // Skip duplicates already in calendar
+        const dateStr = d.eventDate || d.startDate || ''
+        if (!d.name || !dateStr) return
         if (calendarTitles.has(d.name.toLowerCase().trim())) return
-        // Skip past events
-        const start = new Date(`${d.eventDate}T${d.startTime || '00:00'}:00+10:00`)
+        const start = new Date(`${dateStr}T${d.startTime || '00:00'}:00+10:00`)
         if (start < now) return
-
-        const end = new Date(`${d.eventDate}T${d.endTime || d.startTime || '02:00'}:00+10:00`)
-        // Convert to Google Calendar event shape so formatEvents works unchanged
+        const end = new Date(`${dateStr}T${d.endTime || d.startTime || '02:00'}:00+10:00`)
         firestoreEvents.push({
           id: `fs_${doc.id}`,
           summary: d.name,
+          image: d.imageUrl || '',
           description: d.imageUrl
             ? `[image:${d.imageUrl}]\n${d.description || ''}`
             : (d.description || ''),
@@ -338,10 +340,13 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
           end: { dateTime: end.toISOString() },
           htmlLink: d.eventLink || d.ticketLink || '',
         })
-      })
+      }
+
+      scrapedSnap.docs.forEach(convertDoc)
+      manualSnap.docs.forEach(convertDoc)
 
       if (firestoreEvents.length > 0) {
-        console.log(`Merged ${firestoreEvents.length} auto-scraped Firestore events into carousel`)
+        console.log(`Merged ${firestoreEvents.length} Firestore events`)
         allEvents.push(...firestoreEvents)
         allEvents.sort((a: any, b: any) => {
           const aStart = a.start?.dateTime || a.start?.date || ''

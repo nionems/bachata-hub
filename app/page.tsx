@@ -39,8 +39,14 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
 
   let imageUrl = ev.image || ''
   if (!imageUrl && ev.description) {
-    const m = ev.description.match(/\/d\/([^\/\s"']+)/)
-    if (m) imageUrl = `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600`
+    // [image:URL] pattern — set by Firestore event conversion
+    const imgTag = ev.description.match(/\[image:(https?:\/\/[^\]]+)\]/)
+    if (imgTag) imageUrl = imgTag[1]
+    // Google Drive thumbnail embedded in description
+    if (!imageUrl) {
+      const driveMatch = ev.description.match(/\/d\/([^\/\s"'\]]+)/)
+      if (driveMatch) imageUrl = `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w600`
+    }
   }
 
   const loc = ev.location || ''
