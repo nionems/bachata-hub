@@ -2,10 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { Media } from '@/types/media'
-import { collection, getDocs } from 'firebase/firestore'
-import { db } from '@/firebase/config'
 import { StateFilter } from '@/components/StateFilter'
 import { useStateFilter } from '@/hooks/useStateFilter'
 import { MediaCard } from '@/components/MediaCard'

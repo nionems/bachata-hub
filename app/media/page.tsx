@@ -31,7 +31,15 @@ async function getMedia(): Promise<Media[]> {
     const db = getDb()
     const snap = await db.collection('medias').get()
     _mediaCache = snap.docs
-      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .map(doc => {
+        const data = doc.data()
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate?.()?.toISOString?.() ?? data.createdAt ?? null,
+          updatedAt: data.updatedAt?.toDate?.()?.toISOString?.() ?? data.updatedAt ?? null,
+        }
+      })
       .filter((m: any) => !m.status || m.status === 'approved')
       .sort((a: any, b: any) => (a.name || '').localeCompare(b.name || '')) as Media[]
     _mediaCacheAt = Date.now()
