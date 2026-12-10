@@ -396,11 +396,11 @@ export default function FestivalsPage({ initialData = [] }: { initialData?: Fest
     
     // Apply remaining filters
     filtered = filtered
-      .filter((festival) => dateHelpers.isFutureDate(festival.startDate))
+      .filter((festival) => dateHelpers.isFutureDate(festival.startDate ?? ''))
       .filter((festival) => selectedState === "all" || festival.state === selectedState)
       .filter((festival) => {
         if (selectedDanceStyle === 'all') return true;
-        
+
         if (Array.isArray(festival.danceStyles)) {
           return festival.danceStyles.includes(selectedDanceStyle);
         } else if (typeof festival.danceStyles === 'string') {
@@ -408,7 +408,7 @@ export default function FestivalsPage({ initialData = [] }: { initialData?: Fest
         }
         return false;
       })
-      .sort((a, b) => dateHelpers.getDateSortValue(a.startDate) - dateHelpers.getDateSortValue(b.startDate));
+      .sort((a, b) => dateHelpers.getDateSortValue(a.startDate ?? '') - dateHelpers.getDateSortValue(b.startDate ?? ''));
 
     const featured = filtered.filter(festival => festival.featured === 'yes');
     const regular = filtered.filter(festival => festival.featured !== 'yes');
