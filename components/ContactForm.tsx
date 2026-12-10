@@ -79,7 +79,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[600px] bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl sm:rounded-2xl">
+      <DialogContent className="max-w-[95vw] sm:max-w-[600px] bg-white dark:bg-gray-900 rounded-xl sm:rounded-2xl">
         <DialogHeader className="rounded-t-xl sm:rounded-t-2xl">
           <DialogTitle className="text-primary">Contact Us</DialogTitle>
           <DialogDescription>

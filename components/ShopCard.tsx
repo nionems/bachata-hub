@@ -109,7 +109,7 @@ export function ShopCard({ shop }: ShopCardProps) {
 
           {/* Discount badge - top right */}
           {hasDiscount && (
-            <div className="absolute top-2 right-2 bg-gradient-to-r from-primary to-secondary text-white px-2 py-0.5 rounded-full text-xs font-bold shadow-md flex items-center gap-1">
+            <div className="absolute top-2 right-2 bg-emerald-600 text-white px-2 py-0.5 rounded-full text-xs font-bold shadow-md flex items-center gap-1">
               <Tag className="h-3 w-3" />
               {shop.discountCode!.trim()}
             </div>

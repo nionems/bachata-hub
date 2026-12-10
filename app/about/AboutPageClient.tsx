@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Community Header */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-2 sm:py-4">
+      <section className="bg-emerald-700 text-white py-2 sm:py-4">
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
             <Button
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       {/* Hero Section */}
       <section className="relative py-4 sm:py-8 md:py-10 lg:py-12">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-10"></div>
+        <div className="absolute inset-0 bg-emerald-600 opacity-10"></div>
         <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-amber-900 dark:text-amber-200 mb-1 sm:mb-3">
@@ -156,7 +156,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center items-center">
               <Link href="/community">
-                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white shadow-lg hover:shadow-xl transition-all duration-200">
+                <Button size="lg" className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-200">
                   Join the Community
                 </Button>
               </Link>

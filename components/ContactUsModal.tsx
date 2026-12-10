@@ -69,7 +69,7 @@ export function ContactUsModal({ isOpen, onClose }: ContactUsModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] bg-gradient-to-br from-primary/10 to-secondary/10">
+      <DialogContent className="sm:max-w-[600px] bg-white dark:bg-gray-900">
         <DialogHeader>
           <DialogTitle className="text-primary">Contact Us</DialogTitle>
           <DialogDescription>

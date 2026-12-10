@@ -97,7 +97,7 @@ export default function BachataShoes() {
       />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-primary/10 to-secondary/10 py-10 sm:py-16">
+      <div className="bg-emerald-50 dark:bg-gray-900 py-10 sm:py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-200 mb-4">
             Bachata Shoes Australia
@@ -107,7 +107,7 @@ export default function BachataShoes() {
           </p>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity shadow-lg"
+            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full font-semibold text-lg transition-colors shadow-lg"
           >
             Browse Dance Shoes
           </Link>
@@ -165,7 +165,7 @@ export default function BachataShoes() {
           <div className="text-center mt-8">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition-opacity shadow-md"
+              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full font-semibold transition-colors shadow-md"
             >
               Shop Dance Shoes — Use Code BACHATAAU
             </Link>
@@ -193,7 +193,7 @@ export default function BachataShoes() {
         </section>
 
         {/* CTA */}
-        <section className="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-center text-white shadow-xl">
+        <section className="bg-emerald-600 rounded-2xl p-8 text-center text-white shadow-xl">
           <h2 className="text-2xl sm:text-3xl font-bold mb-3">Ready to Find Your Perfect Dance Shoes?</h2>
           <p className="text-white/90 mb-6 text-lg">
             Browse new and second-hand bachata shoes in our marketplace. Use code <strong>BACHATAAU</strong> to support the Australian dance community.

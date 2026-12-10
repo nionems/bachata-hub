@@ -50,7 +50,7 @@ export function SubmitButton({
   const getVariantClasses = () => {
     switch (variant) {
       case 'gradient':
-        return 'bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white shadow-lg hover:shadow-xl'
+        return 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg hover:shadow-xl'
       case 'outline':
         return 'border-2 border-emerald-500 text-emerald-600 hover:bg-emerald-50 hover:border-emerald-600'
       default:
@@ -84,7 +84,7 @@ export function SubmitButton({
     >
       {/* Animated background for gradient variant */}
       {variant === 'gradient' && (
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-violet-400 opacity-0 hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-emerald-500 opacity-0 hover:opacity-100 transition-opacity duration-300" />
       )}
       
       {/* Content */}

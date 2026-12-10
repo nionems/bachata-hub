@@ -74,14 +74,14 @@ export function CommunityJoinPopup({ isOpen, onClose }: CommunityJoinPopupProps)
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[450px] bg-gradient-to-br from-emerald-50 to-violet-50 rounded-xl sm:rounded-2xl border-2 border-emerald-200">
+      <DialogContent className="max-w-[95vw] sm:max-w-[450px] bg-white dark:bg-gray-900 rounded-xl sm:rounded-2xl border-2 border-emerald-200">
         <DialogHeader className="rounded-t-xl sm:rounded-t-2xl text-center">
           <div className="flex justify-center mb-3">
-            <div className="bg-gradient-to-r from-emerald-400 to-violet-500 p-2 rounded-full">
+            <div className="bg-emerald-500 p-2 rounded-full">
               <Gift className="h-6 w-6 text-white" />
             </div>
           </div>
-          <DialogTitle className="text-xl font-bold bg-gradient-to-r from-emerald-600 to-violet-600 bg-clip-text text-transparent">
+          <DialogTitle className="text-xl font-bold text-emerald-700 dark:text-emerald-300 ">
             Win Tickets, Shoes, & more...
           </DialogTitle>
         </DialogHeader>
@@ -134,7 +134,7 @@ export function CommunityJoinPopup({ isOpen, onClose }: CommunityJoinPopupProps)
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
             >
               {isLoading ? 'Joining...' : 'Join & Enter to Win! 🎁'}
             </Button>

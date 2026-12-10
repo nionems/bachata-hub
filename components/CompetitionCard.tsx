@@ -64,7 +64,7 @@ export function CompetitionCard({ competition }: CompetitionCardProps) {
           )}
           
           {/* Competition Name Sticker - Top Center */}
-          <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-20 bg-gradient-to-r from-primary/40 via-primary/30 to-primary/40 backdrop-blur-md border border-white/30 text-white text-sm font-bold px-2 py-0.5 shadow-2xl max-w-[calc(100%-0.5rem)] hover:shadow-primary/25 transition-all duration-300 rounded-full">
+          <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-20 bg-emerald-600/70 backdrop-blur-md border border-white/30 text-white text-sm font-bold px-2 py-0.5 shadow-2xl max-w-[calc(100%-0.5rem)] hover:shadow-emerald-200 transition-all duration-300 rounded-full">
             <span className="truncate block drop-shadow-sm">{competition.name}</span>
           </div>
 
@@ -157,7 +157,7 @@ export function CompetitionCard({ competition }: CompetitionCardProps) {
           </div>
 
           <Button
-            className="w-full mt-1 bg-gradient-to-r from-primary/40 via-primary/30 to-primary/40 backdrop-blur-md border border-white/30 text-white text-sm font-bold py-0.5 rounded-full shadow-2xl hover:shadow-primary/25 transition-all duration-300 transform hover:scale-105"
+            className="w-full mt-1 bg-emerald-600/70 backdrop-blur-md border border-white/30 text-white text-sm font-bold py-0.5 rounded-full shadow-2xl hover:shadow-emerald-200 transition-all duration-300 transform hover:scale-105"
             onClick={(e) => {
               e.stopPropagation()
               window.open(competition.eventLink, '_blank')

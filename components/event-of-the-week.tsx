@@ -34,10 +34,10 @@ export default function EventOfTheWeek({
       <Card className="overflow-hidden border-0 shadow-lg">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
           <div className="md:col-span-1 h-64 md:h-full overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-green-600/20 to-yellow-500/20 z-10" />
+            <div className="absolute inset-0 bg-black/10 z-10" />
             <img src={image || "/placeholder.svg"} alt={title} className="w-full h-full object-cover" />
           </div>
-          <div className="md:col-span-2 p-6 bg-gradient-to-br from-green-50 to-yellow-50">
+          <div className="md:col-span-2 p-6 bg-gray-50 dark:bg-gray-800">
             <div className="mb-2 flex items-center">
               <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
                 Featured

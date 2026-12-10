@@ -169,7 +169,7 @@ export function StickyEventBar() {
   }
 
   return (
-    <div className={`absolute bottom-0 left-0 right-0 md:bottom-6 md:left-auto md:right-6 md:transform-none bg-gradient-to-r from-primary/90 to-secondary/90 text-white shadow-lg backdrop-blur-sm md:rounded-full ${isExpanded ? 'md:max-w-xl' : 'md:max-w-md'}`}>
+    <div className={`absolute bottom-0 left-0 right-0 md:bottom-6 md:left-auto md:right-6 md:transform-none bg-emerald-600/90 text-white shadow-lg backdrop-blur-sm md:rounded-full ${isExpanded ? 'md:max-w-xl' : 'md:max-w-md'}`}>
       {/* Collapsed State */}
       {!isExpanded && (
         <div 

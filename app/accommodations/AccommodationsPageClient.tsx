@@ -220,7 +220,7 @@ export default function AccommodationsPage({ initialData = [] }: { initialData?:
           ))}
         </div>
 
-        <div className="mt-8 sm:mt-16 bg-gradient-to-r from-primary to-secondary rounded-xl shadow-xl overflow-hidden">
+        <div className="mt-8 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
           <div className="p-4 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
             <div className="text-white mb-4 sm:mb-6 md:mb-0 md:mr-8">
               <h2 className="text-xl sm:text-3xl font-bold mb-2 sm:mb-4">

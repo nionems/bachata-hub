@@ -146,7 +146,7 @@ export default function EventDetailClient({ id }: { id: string }) {
                 href={externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-violet-500 hover:from-emerald-600 hover:to-violet-600 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg text-sm"
+                className="flex-1 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg text-sm"
               >
                 <ExternalLink className="h-4 w-4" />
                 {event.ticketLink ? 'Get Tickets' : 'View Event'}

@@ -42,7 +42,7 @@ export default function TopBachataPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-3">
-            <div className="bg-gradient-to-r from-emerald-400 to-violet-500 p-3 rounded-full">
+            <div className="bg-emerald-500 p-3 rounded-full">
               <Music className="h-8 w-8 text-white" />
             </div>
           </div>

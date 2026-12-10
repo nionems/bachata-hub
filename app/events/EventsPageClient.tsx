@@ -596,7 +596,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 px-2 py-1 rounded-full shadow-sm transition-opacity ml-auto"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2 py-1 rounded-full shadow-sm transition-colors ml-auto"
                           >
                             <Ticket className="h-3 w-3" />
                             Ticket
@@ -699,7 +699,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
         <CalendarMenu />
 
         {/* Submit event CTA */}
-        <div className="mt-8 sm:mt-16 bg-gradient-to-r from-primary to-secondary rounded-xl shadow-xl overflow-hidden">
+        <div className="mt-8 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
           <div className="p-4 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
             <div className="text-white mb-4 sm:mb-6 md:mb-0 md:mr-8">
               <h2 className="text-xl sm:text-3xl font-bold mb-2 sm:mb-4">Submit Your Event</h2>

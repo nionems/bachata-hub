@@ -232,7 +232,7 @@ export default function DJsPage({ initialData = [], userState = '', userCity = '
           <div className="mt-4 flex justify-center">
             <Button
               onClick={() => setIsSubmissionFormOpen(true)}
-              className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-full font-semibold hover:from-primary/90 hover:to-secondary/90 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-full font-semibold transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
             >
               Add Your DJ
             </Button>
@@ -263,7 +263,7 @@ export default function DJsPage({ initialData = [], userState = '', userCity = '
         />
 
         {/* Submit Your DJ Card */}
-        <div className="mt-12 sm:mt-16 bg-gradient-to-r from-primary to-secondary rounded-xl shadow-xl overflow-hidden">
+        <div className="mt-12 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
           <div className="p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
             <div className="text-white mb-6 md:mb-0 md:mr-8">
               <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">

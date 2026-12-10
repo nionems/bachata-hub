@@ -86,14 +86,14 @@ export default function ShopPageContent() {
             Marketplace
           </h1>
           <p className="text-base sm:text-xl text-gray-600">
-          Use code <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-bold">BACHATAAU</span> at checkout — every purchase helps support and grow Bachata.au for the Australian dance community!
+          Use code <span className="text-amber-900 dark:text-amber-200 font-bold">BACHATAAU</span> at checkout — every purchase helps support and grow Bachata.au for the Australian dance community!
           </p>
         </div>
         <div className="mb-6 sm:mb-8">
           {/* Stats and Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg p-4 border border-primary/10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-lg p-4 border border-emerald-200">
             <div className="text-center sm:text-left">
-              <p className="text-sm font-medium bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <p className="text-sm font-medium text-amber-900 dark:text-amber-200">
                 Always Mention ❤️ BACHATAAU ❤️
               </p>
               <p className="text-xs text-gray-600 mt-1">
@@ -103,7 +103,7 @@ export default function ShopPageContent() {
             <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
               <Button
                 onClick={() => setIsSubmissionFormOpen(true)}
-                className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-semibold hover:opacity-90 transition-all duration-200 shadow-lg w-full sm:w-auto"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-full font-semibold transition-all duration-200 shadow-lg w-full sm:w-auto"
               >
                 Add Listing
               </Button>
@@ -124,10 +124,10 @@ export default function ShopPageContent() {
         </div>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-6 sm:mb-8">
-            <TabsTrigger value="new" className="text-sm sm:text-base font-semibold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-secondary data-[state=active]:bg-clip-text data-[state=active]:text-transparent">
+            <TabsTrigger value="new" className="text-sm sm:text-base font-semibold text-amber-900 dark:text-amber-200 data-[state=active]:bg-emerald-600 data-[state=active]:text-white">
               New ({newShops.length})
             </TabsTrigger>
-            <TabsTrigger value="second-hand" className="text-sm sm:text-base font-semibold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-secondary data-[state=active]:bg-clip-text data-[state=active]:text-transparent">
+            <TabsTrigger value="second-hand" className="text-sm sm:text-base font-semibold text-amber-900 dark:text-amber-200 data-[state=active]:bg-emerald-600 data-[state=active]:text-white">
               Second Hand ({secondHandShops.length})
             </TabsTrigger>
           </TabsList>
@@ -176,7 +176,7 @@ export default function ShopPageContent() {
         </Tabs>
 
         {/* Submit Your Shop Card */}
-        <div className="mt-8 sm:mt-16 bg-gradient-to-r from-primary to-secondary rounded-xl shadow-xl overflow-hidden">
+        <div className="mt-8 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
           <div className="p-4 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
             <div className="text-white mb-2 sm:mb-6 md:mb-0 md:mr-8">
               <h2 className="text-xl sm:text-3xl font-bold mb-2 sm:mb-4">

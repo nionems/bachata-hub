@@ -97,7 +97,7 @@ export default function CalendarMenu() {
 
           <TabsContent value="calendar" className="w-full">
             <div className="rounded-lg overflow-hidden border border-gray-200 shadow-lg">
-              <div className="bg-gradient-to-r from-[#14b8a6] to-[#a855f7] p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div className="bg-emerald-600 p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                   <h3 className="text-white font-bold text-sm sm:text-lg">
@@ -184,7 +184,7 @@ export default function CalendarMenu() {
 
           <TabsContent value="agenda" className="w-full">
             <div className="rounded-lg overflow-hidden border border-gray-200 shadow-lg">
-              <div className="bg-gradient-to-r from-[#14b8a6] to-[#a855f7] p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div className="bg-emerald-600 p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                   <h3 className="text-white font-bold text-sm sm:text-lg">

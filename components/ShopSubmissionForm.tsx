@@ -97,7 +97,7 @@ export function ShopSubmissionForm({ isOpen, onClose }: ShopSubmissionFormProps)
   return (
     <>
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-[95vw] sm:max-w-[600px] bg-gradient-to-br from-primary/10 to-secondary/10 max-h-[90vh] overflow-y-auto rounded-xl sm:rounded-2xl">
+        <DialogContent className="max-w-[95vw] sm:max-w-[600px] bg-white dark:bg-gray-900 max-h-[90vh] overflow-y-auto rounded-xl sm:rounded-2xl">
         <DialogHeader className="sticky top-0 z-10 bg-white/80 backdrop-blur-sm rounded-t-xl sm:rounded-t-2xl">
           <DialogTitle className="text-primary text-lg sm:text-xl">
             Add Listing
@@ -270,7 +270,7 @@ export function ShopSubmissionForm({ isOpen, onClose }: ShopSubmissionFormProps)
           </div>
 
           {/* Contact Methods Group */}
-          <div className="space-y-1 bg-gradient-to-r from-blue-50 to-indigo-50 p-2 rounded-lg border border-blue-200/50">
+          <div className="space-y-1 bg-blue-50 p-2 rounded-lg border border-blue-200/50">
             <div className="text-xs text-gray-600 font-medium">
               📞 Contact Methods: Provide at least one way for buyers to contact you
             </div>
