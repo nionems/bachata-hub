@@ -128,7 +128,7 @@ export default async function Home() {
 
   const [rawEvents, affiliateShoes, featuredSchools, hotEventIds] = await Promise.all([
     getWeekEvents(undefined, userState || undefined).catch(() => []),
-    fetchAffiliateShoes(3),
+    fetchAffiliateShoes(1),
     getFeaturedSchools(userState || undefined),
     getHotEventIds(),
   ])
@@ -176,25 +176,24 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Shoes strip */}
-        <div>
-          <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
+        {/* Shoes — 3-column grid, one brand per card */}
+        <div className="px-4 mx-auto max-w-6xl">
+          <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
             <Link href="/bachata-shoes" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
               See all <ChevronRight className="h-3 w-3" />
             </Link>
           </div>
-          <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
-            {affiliateShoes.map((shoe, idx) => (
+          <div className="grid grid-cols-3 gap-2">
+            {affiliateShoes.slice(0, 3).map((shoe, idx) => (
               <a
-                key={`${shoe.brand}-${shoe.model}-${idx}`}
+                key={`${shoe.brand}-${idx}`}
                 href={shoe.affiliateUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="flex-shrink-0 w-36 group"
-                style={{ scrollSnapAlign: 'start' }}
+                className="group"
               >
-                <div className="relative h-36 w-36 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-2">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-1.5">
                   {shoe.image ? (
                     <img
                       src={shoe.image}
@@ -210,19 +209,10 @@ export default async function Home() {
                     {shoe.brand}
                   </span>
                 </div>
-                <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 truncate">{shoe.model}</p>
-                {shoe.price && <p className="text-xs font-bold text-emerald-600">{shoe.price}</p>}
+                <p className="text-[11px] font-semibold text-amber-900 dark:text-gray-100 truncate leading-tight">{shoe.model}</p>
+                {shoe.price && <p className="text-[11px] font-bold text-emerald-600">{shoe.price}</p>}
               </a>
             ))}
-            {/* See all card */}
-            <Link
-              href="/bachata-shoes"
-              className="flex-shrink-0 w-36 flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 text-gray-400 hover:border-emerald-400 hover:text-emerald-500 transition-colors"
-              style={{ scrollSnapAlign: 'start' }}
-            >
-              <ShoppingBag className="h-6 w-6 mb-1" />
-              <span className="text-xs font-semibold">View all</span>
-            </Link>
           </div>
         </div>
       </section>
