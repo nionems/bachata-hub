@@ -207,6 +207,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
   const [selectedCity, setSelectedCity] = useState(defaultCity || "all")
   const [selectedDanceStyle, setSelectedDanceStyle] = useState("all")
   const [geoApplied, setGeoApplied] = useState(!!defaultCity)
+  const [featuredIds, setFeaturedIds] = useState<Set<string>>(new Set())
 
   // ── Auto-select city calendar based on user's detected location ───────────
   const { city: geoCity, state: geoState, isLoading: isGeoLoading } = useGeolocation()
@@ -217,6 +218,14 @@ export default function EventsPageContent({ defaultCity }: Props) {
     if (calCity) setSelectedCity(calCity)
     setGeoApplied(true)
   }, [isGeoLoading, geoCity, geoState, geoApplied])
+
+  // ── Fetch featured (hot) event IDs ───────────────────────────────────────
+  useEffect(() => {
+    fetch('/api/featured-events')
+      .then(r => r.json())
+      .then((ids: string[]) => setFeaturedIds(new Set(ids)))
+      .catch(() => {})
+  }, [])
 
   // ── Fetch calendar events ─────────────────────────────────────────────────
 
@@ -527,6 +536,12 @@ export default function EventsPageContent({ defaultCity }: Props) {
                           </span>
                         )}
                       </div>
+                      {/* Hot badge */}
+                      {featuredIds.has(event.id) && (
+                        <span className="absolute bottom-2 left-2 rounded-full bg-orange-500 text-white text-[11px] font-bold px-2 py-0.5 flex items-center gap-1 shadow-lg">
+                          🔥 Hot
+                        </span>
+                      )}
                     </div>
 
                     {/* Content */}
