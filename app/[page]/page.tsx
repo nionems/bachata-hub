@@ -50,7 +50,7 @@ export default function PageName() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="text-center mb-12">
-        <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
+        <h1 className="text-2xl font-bold text-amber-900 dark:text-amber-200 mb-4">
           {pageType.charAt(0).toUpperCase() + pageType.slice(1)}
         </h1>
         <p className="text-base sm:text-xl text-gray-600">

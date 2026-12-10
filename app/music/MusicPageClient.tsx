@@ -46,7 +46,7 @@ export default function TopBachataPage() {
               <Music className="h-8 w-8 text-white" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
+          <h1 className="text-3xl font-bold text-amber-900 dark:text-amber-200 mb-2">
             Top 20 Bachata Songs
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">

@@ -49,7 +49,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto py-8 sm:py-2 px-2 sm:px-2 lg:px-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div className="col-span-1 md:col-span-1">
-            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-amber-300 mb-4">
                 Bachata Australia
               </h2>
             </div>

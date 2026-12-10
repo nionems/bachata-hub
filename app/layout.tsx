@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Fredoka } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import "./globals.css"
 import { Toaster } from "sonner"
 import Navbar from "@/components/navbar"
@@ -10,11 +10,11 @@ import { Analytics } from '@vercel/analytics/react'
 import { ThemeProvider } from "@/components/ThemeProvider"
 import Script from 'next/script'
 
-const fredoka = Fredoka({
-  weight: ['300', '400', '500', '600', '700'],
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ['300', '400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-fredoka',
+  variable: '--font-jakarta',
   preload: true,
   fallback: ['system-ui', 'arial'],
 })
@@ -115,7 +115,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={fredoka.variable} suppressHydrationWarning>
+    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -168,7 +168,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico?v=2" />
 
       </head>
-      <body className={`${fredoka.className} antialiased min-h-screen flex flex-col`}>
+      <body className={`${plusJakartaSans.className} antialiased min-h-screen flex flex-col`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <Navbar />
           <main className="flex-grow">

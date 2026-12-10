@@ -99,7 +99,7 @@ export default function BachataShoes() {
       {/* Hero */}
       <div className="bg-gradient-to-br from-primary/10 to-secondary/10 py-10 sm:py-16">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-200 mb-4">
             Bachata Shoes Australia
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-8">
@@ -118,7 +118,7 @@ export default function BachataShoes() {
 
         {/* What to look for */}
         <section className="mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-4">
             What to Look for in Bachata Dancing Shoes
           </h2>
           <p className="text-gray-600 leading-relaxed mb-4">
@@ -140,7 +140,7 @@ export default function BachataShoes() {
 
         {/* Brands */}
         <section className="mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-6">
             Popular Bachata Shoe Brands in Australia
           </h2>
           <div className="flex flex-col gap-5">
@@ -148,7 +148,7 @@ export default function BachataShoes() {
               <div key={brand.name} className="border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{brand.name}</h3>
+                    <h3 className="text-xl font-bold text-amber-900 dark:text-amber-200 mb-2">{brand.name}</h3>
                     <p className="text-gray-600 mb-3">{brand.description}</p>
                     <ul className="flex flex-wrap gap-2">
                       {brand.features.map(f => (
@@ -174,7 +174,7 @@ export default function BachataShoes() {
 
         {/* FAQ */}
         <section className="mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-6">
             Frequently Asked Questions About Bachata Shoes
           </h2>
           <div className="flex flex-col gap-4">

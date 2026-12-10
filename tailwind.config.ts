@@ -18,7 +18,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-fredoka)'],
+        sans: ['var(--font-jakarta)', 'system-ui', 'arial'],
       },
       colors: {
         border: "hsl(var(--border))",

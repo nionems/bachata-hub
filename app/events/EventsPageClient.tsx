@@ -423,7 +423,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
       <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
 
         <div className="text-center mb-4 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 dark:text-amber-200 mb-2">
             Upcoming Bachata Events
           </h1>
           <p className="text-base sm:text-xl text-gray-600">Events across Australia, straight from the calendar</p>
@@ -534,7 +534,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
 
                       {/* Name */}
                       <Link href={`/events/${event.id}`} className="hover:text-primary transition-colors">
-                        <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{event.name}</h3>
+                        <h3 className="font-bold text-amber-900 dark:text-amber-200 text-sm leading-snug line-clamp-2">{event.name}</h3>
                       </Link>
 
                       {/* Location */}
@@ -651,7 +651,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
                 <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
                   <Clock className="h-6 w-6 text-amber-500" />
                 </div>
-                <h2 className="text-lg font-bold text-gray-900 text-center">Not happening today</h2>
+                <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200 text-center">Not happening today</h2>
                 {ev && (
                   <p className="text-sm text-gray-500 text-center">
                     <span className="font-semibold text-gray-700">{ev.name}</span>
@@ -673,7 +673,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
             <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setGoingConfirmEventId(null)}>
               <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 flex flex-col items-center gap-4" onClick={e => e.stopPropagation()}>
                 <UserCheck className="h-10 w-10 text-green-500" />
-                <h2 className="text-lg font-bold text-gray-900 text-center">Are you at the venue?</h2>
+                <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200 text-center">Are you at the venue?</h2>
                 {ev && <p className="text-sm text-gray-500 text-center">Confirm you're currently at <span className="font-semibold text-gray-700">{ev.name}</span></p>}
                 <div className="flex gap-3 w-full mt-1">
                   <button className="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 font-semibold text-sm hover:bg-gray-200 transition-colors" onClick={() => setGoingConfirmEventId(null)}>Cancel</button>
