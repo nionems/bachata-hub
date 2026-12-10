@@ -208,6 +208,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
   const [selectedDanceStyle, setSelectedDanceStyle] = useState("all")
   const [geoApplied, setGeoApplied] = useState(!!defaultCity)
   const [featuredIds, setFeaturedIds] = useState<Set<string>>(new Set())
+  const [isAdmin, setIsAdmin] = useState(false)
 
   // ── Auto-select city calendar based on user's detected location ───────────
   const { city: geoCity, state: geoState, isLoading: isGeoLoading } = useGeolocation()
@@ -219,13 +220,39 @@ export default function EventsPageContent({ defaultCity }: Props) {
     setGeoApplied(true)
   }, [isGeoLoading, geoCity, geoState, geoApplied])
 
-  // ── Fetch featured (hot) event IDs ───────────────────────────────────────
+  // ── Fetch featured (hot) event IDs + check admin session ─────────────────
   useEffect(() => {
     fetch('/api/featured-events')
       .then(r => r.json())
       .then((ids: string[]) => setFeaturedIds(new Set(ids)))
       .catch(() => {})
+    fetch('/api/auth/check')
+      .then(r => { if (r.ok) setIsAdmin(true) })
+      .catch(() => {})
   }, [])
+
+  async function toggleHot(eventId: string) {
+    const nowHot = !featuredIds.has(eventId)
+    setFeaturedIds(prev => {
+      const next = new Set(prev)
+      nowHot ? next.add(eventId) : next.delete(eventId)
+      return next
+    })
+    try {
+      await fetch('/api/featured-events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ eventId, hot: nowHot }),
+      })
+    } catch {
+      // revert on error
+      setFeaturedIds(prev => {
+        const next = new Set(prev)
+        nowHot ? next.delete(eventId) : next.add(eventId)
+        return next
+      })
+    }
+  }
 
   // ── Fetch calendar events ─────────────────────────────────────────────────
 
@@ -541,6 +568,16 @@ export default function EventsPageContent({ defaultCity }: Props) {
                         <span className="absolute bottom-2 left-2 rounded-full bg-orange-500 text-white text-[11px] font-bold px-2 py-0.5 flex items-center gap-1 shadow-lg">
                           🔥 Hot
                         </span>
+                      )}
+                      {/* Admin: toggle hot button */}
+                      {isAdmin && (
+                        <button
+                          onClick={e => { e.stopPropagation(); toggleHot(event.id) }}
+                          title={featuredIds.has(event.id) ? 'Remove hot badge' : 'Mark as hot'}
+                          className={`absolute bottom-2 right-2 rounded-full text-[13px] w-7 h-7 flex items-center justify-center shadow-lg transition-opacity ${featuredIds.has(event.id) ? 'bg-orange-500 opacity-100' : 'bg-black/40 opacity-70 hover:opacity-100'}`}
+                        >
+                          🔥
+                        </button>
                       )}
                     </div>
 
