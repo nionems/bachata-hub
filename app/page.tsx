@@ -261,19 +261,19 @@ export default async function Home() {
       </section>
 
       {/* ── SHOES — revenue section ────────────────────────────────────────── */}
-      <section className="bg-gray-950 py-10 sm:py-14">
+      <section className="bg-amber-50 dark:bg-gray-900 py-10 sm:py-14 border-t border-amber-100 dark:border-gray-800">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid sm:grid-cols-2 gap-8 items-center">
 
             {/* Copy */}
             <div>
-              <span className="inline-block text-xs font-bold tracking-wider uppercase text-emerald-400 mb-3">
+              <span className="inline-block text-xs font-bold tracking-wider uppercase text-emerald-600 mb-3">
                 Official Bachata Shoes
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3 leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-3 leading-tight">
                 Dance better in the right shoes
               </h2>
-              <p className="text-gray-400 text-sm leading-relaxed mb-5">
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">
                 We've curated Australia's best latin dance shoe brands — trusted by instructors and dancers nationwide.
                 Use our exclusive code for an instant discount at checkout.
               </p>
@@ -281,7 +281,7 @@ export default async function Home() {
               {/* Discount code */}
               <div className="flex items-center gap-3 mb-6">
                 <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Your discount</span>
-                <span className="font-mono text-xl font-bold text-white bg-white/8 border border-dashed border-white/20 px-4 py-1.5 rounded-lg tracking-wider">
+                <span className="font-mono text-xl font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-gray-800 border border-dashed border-amber-300 dark:border-amber-700 px-4 py-1.5 rounded-lg tracking-wider">
                   {DEFAULT_CODE}
                 </span>
                 <CopyCodeButton code={DEFAULT_CODE} />
@@ -289,7 +289,7 @@ export default async function Home() {
 
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" /> Shop Bachata Shoes
               </Link>
@@ -303,9 +303,9 @@ export default async function Home() {
                   href={shoe.website || shoe.instagramUrl || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-colors"
+                  className="group bg-white dark:bg-gray-800 border border-amber-100 dark:border-gray-700 rounded-xl overflow-hidden hover:border-emerald-400 hover:shadow-sm transition-all"
                 >
-                  <div className="relative h-28 bg-white/5">
+                  <div className="relative h-28 bg-amber-50 dark:bg-gray-700">
                     {shoe.imageUrl && (
                       <Image
                         src={shoe.imageUrl}
@@ -317,22 +317,22 @@ export default async function Home() {
                     )}
                   </div>
                   <div className="p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-0.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-0.5">
                       {shoe.name.split(' ')[0]}
                     </p>
-                    <p className="text-xs font-semibold text-white leading-tight truncate">{shoe.name}</p>
-                    {shoe.price && <p className="text-xs font-bold text-emerald-400 mt-0.5">{shoe.price}</p>}
+                    <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 leading-tight truncate">{shoe.name}</p>
+                    {shoe.price && <p className="text-xs font-bold text-emerald-600 mt-0.5">{shoe.price}</p>}
                   </div>
                 </a>
               )) : (
                 // Placeholder cards when no shoes loaded yet
                 ['Bailaz Zara Heel', 'Pulse Pro Flat', 'Fuego Men\'s', 'More styles'].map((name, i) => (
-                  <div key={i} className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
-                    <div className="h-28 bg-gray-800 flex items-center justify-center text-3xl">
+                  <div key={i} className="bg-white dark:bg-gray-800 border border-amber-100 dark:border-gray-700 rounded-xl overflow-hidden">
+                    <div className="h-28 bg-amber-50 dark:bg-gray-700 flex items-center justify-center text-3xl">
                       🥿
                     </div>
                     <div className="p-3">
-                      <p className="text-xs font-semibold text-white/80 leading-tight">{name}</p>
+                      <p className="text-xs font-semibold text-amber-900 dark:text-gray-200 leading-tight">{name}</p>
                     </div>
                   </div>
                 ))
