@@ -3,9 +3,16 @@ import { getDb } from '@/lib/firebase-admin'
 
 export const dynamic = 'force-dynamic'
 
+const ADMIN_SECRET = process.env.ADMIN_SECRET
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
+
+    const token = searchParams.get('token')
+    if (!ADMIN_SECRET || token !== ADMIN_SECRET) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
     
     // Extract parameters from the URL
     const name = searchParams.get('name')

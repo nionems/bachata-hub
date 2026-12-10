@@ -4,11 +4,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'www.trybooking.com',
         pathname: '/**',
       },
@@ -40,6 +35,16 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'mosaic.scdn.co',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.myshopify.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.shopify.com',
         pathname: '/**',
       },
     ],
@@ -89,6 +94,22 @@ const nextConfig = {
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=31536000; includeSubDomains'
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin'
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(self)'
           },
         ],
       },

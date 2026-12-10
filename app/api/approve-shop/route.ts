@@ -5,10 +5,17 @@ import { db } from '@/lib/firebase'
 // Force dynamic rendering for this route
 export const dynamic = 'force-dynamic'
 
+const ADMIN_SECRET = process.env.ADMIN_SECRET
+
 export async function GET(request: Request) {
   try {
     console.log('Approval request received')
     const { searchParams } = new URL(request.url)
+
+    const token = searchParams.get('token')
+    if (!ADMIN_SECRET || token !== ADMIN_SECRET) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
     
     // Extract all shop data from URL parameters
     const shopData = {
