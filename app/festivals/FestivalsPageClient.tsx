@@ -21,34 +21,7 @@ import { LoadingSpinner } from "@/components/loading-spinner"
 import { DANCE_STYLES } from "@/lib/constants"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { PerformanceMonitor } from "@/components/PerformanceMonitor"
-
-interface Festival {
-  id: string
-  name: string
-  startDate: string
-  endDate: string
-  location: string
-  state: string
-  country?: string
-  address: string
-  eventLink: string
-  price: string
-  ticketLink: string
-  danceStyles: string[] | string
-  imageUrl: string
-  description?: string
-  ambassadorCode?: string
-  googleMapLink: string
-  festivalLink: string
-  date: string
-  startTime: string
-  endTime: string
-  time: string
-  featured?: 'yes' | 'no'
-  published?: boolean
-  instagramLink?: string
-  facebookLink?: string
-}
+import { Festival } from "@/types/festival"
 
 // Lazy load festival cards to improve initial render
 const LazyFestivalCard = ({ festival, onImageClick, expandedDescriptions, toggleDescription, dateHelpers, isFeatured = false }: any) => {

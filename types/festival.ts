@@ -3,16 +3,20 @@ export interface Festival {
   name: string;
   date: string;
   time: string;
+  startTime?: string;
+  endTime?: string;
+  startDate?: string;
+  endDate?: string;
   location: string;
   state: string;
   country?: string;
+  address?: string;
   imageUrl?: string;
   websiteUrl?: string;
   ticketLink?: string;
-  googleMapLink?: string;
-  startDate?: string;
-  endDate?: string;
   eventLink?: string;
+  festivalLink?: string;
+  googleMapLink?: string;
   description?: string;
   price?: string;
   ambassadorCode?: string;
@@ -22,4 +26,4 @@ export interface Festival {
   status?: 'pending' | 'approved' | 'rejected';
   instagramLink?: string;
   facebookLink?: string;
-} 
+}
