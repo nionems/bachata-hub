@@ -226,7 +226,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
       .then(r => r.json())
       .then((ids: string[]) => setFeaturedIds(new Set(ids)))
       .catch(() => {})
-    fetch('/api/auth/check')
+    fetch('/api/auth/check', { credentials: 'include' })
       .then(r => { if (r.ok) setIsAdmin(true) })
       .catch(() => {})
   }, [])
@@ -241,6 +241,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
     try {
       await fetch('/api/featured-events', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ eventId, hot: nowHot }),
       })
