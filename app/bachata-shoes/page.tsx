@@ -21,36 +21,124 @@ export const metadata: Metadata = {
   },
 }
 
+const PULSE_URL = 'https://www.pulsedanceshoes.com.au/discount/BACHATAAU?redirect=/collections/bachata-dance-sneakers-premium-shoes-for-bachata-dancers&sca_ref=8956627.gPEuv2OI8D&utm_source=standard-affiliate-commission&utm_medium=232543&utm_campaign=lionel-coevoet&utm_term=8956627'
+const BAILAZ_URL = 'https://dancesneakersaustralia.com.au/?dt_id=2387970'
+const FUEGO_URL = 'https://fuegodance.com/?rfsn=8658985.03b004&utm_source=refersion&utm_medium=affiliate&utm_campaign=8658985.03b004'
+
 const FEATURED_SHOES = [
+  // Bailaz
   {
     brand: 'Bailaz',
-    tagline: 'Premium Latin Dance Shoes',
-    description: 'Designed for bachata and salsa. Exceptional grip, flexibility and comfort on the dance floor.',
-    features: ['Suede soles for smooth turns', 'Flexible cushioned insole', 'Heels & flats available'],
-    affiliateUrl: 'https://dancesneakersaustralia.com.au/?dt_id=2387970',
-    imagePlaceholder: 'bg-amber-100',
+    model: 'Black Heels',
+    tagline: '3" Latin Heel',
+    affiliateUrl: BAILAZ_URL,
+    imagePlaceholder: 'bg-gray-900',
+    textColor: 'text-white',
+    accentColor: 'text-amber-400',
+    btnColor: 'bg-amber-700 hover:bg-amber-800',
+  },
+  {
+    brand: 'Bailaz',
+    model: 'Nude Heels',
+    tagline: '2.5" Latin Heel',
+    affiliateUrl: BAILAZ_URL,
+    imagePlaceholder: 'bg-amber-50',
+    textColor: 'text-gray-800',
     accentColor: 'text-amber-700',
     btnColor: 'bg-amber-700 hover:bg-amber-800',
   },
   {
+    brand: 'Bailaz',
+    model: 'Dance Sneakers',
+    tagline: 'Flat — All Levels',
+    affiliateUrl: BAILAZ_URL,
+    imagePlaceholder: 'bg-amber-100',
+    textColor: 'text-gray-800',
+    accentColor: 'text-amber-700',
+    btnColor: 'bg-amber-700 hover:bg-amber-800',
+  },
+  // Pulse
+  {
     brand: 'Pulse',
-    tagline: 'Professional Dance Footwear',
-    description: 'Trusted by instructors and dancers across Australia. Stylish designs built for hours of social dancing.',
-    features: ['Durable construction', 'Wide range of sizes', 'Ankle strap support'],
-    affiliateUrl: 'https://www.pulsedanceshoes.com.au/discount/BACHATAAU?redirect=/collections/bachata-dance-sneakers-premium-shoes-for-bachata-dancers&sca_ref=8956627.gPEuv2OI8D&utm_source=standard-affiliate-commission&utm_medium=232543&utm_campaign=lionel-coevoet&utm_term=8956627',
-    imagePlaceholder: 'bg-emerald-100',
+    model: 'Black Sneakers',
+    tagline: 'Bachata Sneaker',
+    affiliateUrl: PULSE_URL,
+    imagePlaceholder: 'bg-gray-800',
+    textColor: 'text-white',
+    accentColor: 'text-emerald-400',
+    btnColor: 'bg-emerald-600 hover:bg-emerald-700',
+  },
+  {
+    brand: 'Pulse',
+    model: 'White Sneakers',
+    tagline: 'Bachata Sneaker',
+    affiliateUrl: PULSE_URL,
+    imagePlaceholder: 'bg-gray-100',
+    textColor: 'text-gray-800',
     accentColor: 'text-emerald-700',
     btnColor: 'bg-emerald-600 hover:bg-emerald-700',
   },
   {
+    brand: 'Pulse',
+    model: 'Classic Heels',
+    tagline: '3" Latin Heel',
+    affiliateUrl: PULSE_URL,
+    imagePlaceholder: 'bg-emerald-50',
+    textColor: 'text-gray-800',
+    accentColor: 'text-emerald-700',
+    btnColor: 'bg-emerald-600 hover:bg-emerald-700',
+  },
+  // Fuego
+  {
     brand: 'Fuego',
-    tagline: 'Bold Bachata Dance Shoes',
-    description: 'Bold and comfortable dance shoes built for the bachata lifestyle. Great for beginners and advanced dancers alike.',
-    features: ['Lightweight design', 'Non-slip suede sole', 'Open-toe & closed-toe options'],
-    affiliateUrl: 'https://fuegodance.com/?rfsn=8658985.03b004&utm_source=refersion&utm_medium=affiliate&utm_campaign=8658985.03b004',
+    model: 'Black Heels',
+    tagline: '3" Latin Heel',
+    affiliateUrl: FUEGO_URL,
+    imagePlaceholder: 'bg-gray-950',
+    textColor: 'text-white',
+    accentColor: 'text-rose-400',
+    btnColor: 'bg-rose-600 hover:bg-rose-700',
+  },
+  {
+    brand: 'Fuego',
+    model: 'Rose Gold Heels',
+    tagline: '2.5" Latin Heel',
+    affiliateUrl: FUEGO_URL,
     imagePlaceholder: 'bg-rose-100',
+    textColor: 'text-gray-800',
     accentColor: 'text-rose-700',
     btnColor: 'bg-rose-600 hover:bg-rose-700',
+  },
+  {
+    brand: 'Fuego',
+    model: 'Dance Sneakers',
+    tagline: 'Flat — Beginners',
+    affiliateUrl: FUEGO_URL,
+    imagePlaceholder: 'bg-rose-50',
+    textColor: 'text-gray-800',
+    accentColor: 'text-rose-700',
+    btnColor: 'bg-rose-600 hover:bg-rose-700',
+  },
+]
+
+const BRAND_INFO = [
+  {
+    brand: 'Bailaz',
+    description: 'Designed for bachata and salsa. Exceptional grip, flexibility and comfort on the dance floor.',
+    features: ['Suede soles for smooth turns', 'Flexible cushioned insole', 'Heels & flats available'],
+    affiliateUrl: BAILAZ_URL,
+  },
+  {
+    brand: 'Pulse',
+    description: 'Trusted by instructors and dancers across Australia. Stylish designs built for hours of social dancing.',
+    features: ['Durable construction', 'Wide range of sizes', 'Ankle strap support'],
+    affiliateUrl: PULSE_URL,
+  },
+  {
+    brand: 'Fuego',
+    description: 'Bold and comfortable dance shoes built for the bachata lifestyle. Great for beginners and advanced dancers alike.',
+    features: ['Lightweight design', 'Non-slip suede sole', 'Open-toe & closed-toe options'],
+    affiliateUrl: FUEGO_URL,
   },
 ]
 
@@ -93,12 +181,12 @@ const jsonLd = {
       '@type': 'ItemList',
       name: 'Bachata Dance Shoes Brands in Australia',
       description: 'Top bachata and latin dance shoe brands available in Australia',
-      itemListElement: FEATURED_SHOES.map((shoe, i) => ({
+      itemListElement: BRAND_INFO.map((brand, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: shoe.brand,
-        description: shoe.description,
-        url: shoe.affiliateUrl,
+        name: brand.brand,
+        description: brand.description,
+        url: brand.affiliateUrl,
       })),
     },
   ],
@@ -138,44 +226,37 @@ export default function BachataShoes() {
           </h2>
           <p className="text-gray-600">Click any shoe to shop — our trusted partners ship across Australia</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {FEATURED_SHOES.map((shoe) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {FEATURED_SHOES.map((shoe, i) => (
             <a
-              key={shoe.brand}
+              key={`${shoe.brand}-${shoe.model}`}
               href={shoe.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-              {/* Image area — replace src with real product image */}
-              <div className={`relative h-56 ${shoe.imagePlaceholder} flex items-center justify-center overflow-hidden`}>
-                <div className="text-center opacity-40">
-                  <svg className="w-16 h-16 mx-auto mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {/* Image — replace this div with <img src="..." /> when you have product photos */}
+              <div className={`relative h-44 ${shoe.imagePlaceholder} flex items-center justify-center overflow-hidden`}>
+                <div className="text-center opacity-30">
+                  <svg className="w-12 h-12 mx-auto mb-1 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  <p className="text-xs text-gray-400">Add product image</p>
                 </div>
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-xs font-bold px-2 py-1 rounded-full text-gray-600 shadow-sm">
+                <span className={`absolute top-2 left-2 text-xs font-bold px-2 py-0.5 rounded-full bg-white/90 ${shoe.accentColor} shadow-sm`}>
                   {shoe.brand}
-                </div>
+                </span>
               </div>
-              <div className="p-5">
-                <p className={`text-xs font-semibold uppercase tracking-wide mb-1 ${shoe.accentColor}`}>{shoe.tagline}</p>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{shoe.brand} Dance Shoes</h3>
-                <p className="text-sm text-gray-600 mb-4 leading-relaxed">{shoe.description}</p>
-                <ul className="flex flex-wrap gap-1.5 mb-4">
-                  {shoe.features.map(f => (
-                    <li key={f} className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">{f}</li>
-                  ))}
-                </ul>
-                <div className={`w-full text-center text-white text-sm font-semibold py-2.5 rounded-xl transition-colors ${shoe.btnColor}`}>
-                  Shop {shoe.brand} →
+              <div className="p-3">
+                <p className="text-xs text-gray-500 mb-0.5">{shoe.tagline}</p>
+                <h3 className="text-sm font-bold text-gray-900 mb-2">{shoe.model}</h3>
+                <div className={`w-full text-center text-white text-xs font-semibold py-2 rounded-lg transition-colors ${shoe.btnColor}`}>
+                  Shop Now →
                 </div>
               </div>
             </a>
           ))}
         </div>
-        <p className="text-center text-xs text-gray-400 mt-4">Affiliate links — we may earn a commission at no extra cost to you</p>
+        <p className="text-center text-xs text-gray-400 mt-4">Affiliate links — we may earn a small commission at no extra cost to you</p>
       </div>
 
       <div className="container mx-auto px-4 py-10 sm:py-16 max-w-4xl">
@@ -208,7 +289,7 @@ export default function BachataShoes() {
             Popular Bachata Shoe Brands in Australia
           </h2>
           <div className="flex flex-col gap-5">
-            {FEATURED_SHOES.map(brand => (
+            {BRAND_INFO.map(brand => (
               <a
                 key={brand.brand}
                 href={brand.affiliateUrl}
