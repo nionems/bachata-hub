@@ -129,7 +129,7 @@ export default async function Home() {
   ])
 
   const today = new Date(); today.setHours(0, 0, 0, 0)
-  const events = rawEvents
+  const allFormattedEvents = rawEvents
     .filter((e: any) => {
       const s = e.start?.dateTime || e.start?.date
       return s && new Date(s) >= today
@@ -140,6 +140,12 @@ export default async function Home() {
       return aTime - bTime
     })
     .map((e: any) => formatCalEvent(e))
+
+  // Filter to user's state when known; fall back to all if fewer than 3 local results
+  const stateEvents = userState
+    ? allFormattedEvents.filter(e => e.city.includes(userState))
+    : allFormattedEvents
+  const events = stateEvents.length >= 3 ? stateEvents : allFormattedEvents
 
   const DEFAULT_CODE = 'BACHATAAU'
 
