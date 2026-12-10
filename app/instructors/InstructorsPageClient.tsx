@@ -135,7 +135,7 @@ export default function InstructorsPage({ initialData = [], userState = '', user
             Bachata Instructors{userCity ? ` near ${userCity}` : ''}
           </h1>
           <p className="text-base sm:text-xl text-gray-600">
-            {userCity ? `Showing instructors in ${userCity}. ` : ''}Find bachata instructors across Australia.
+            {userCity ? `Showing bachata instructors in ${userCity}. ` : ''}Find bachata instructors across Sydney, Melbourne, Brisbane, Perth and Adelaide. Private lessons and group classes for all levels.
           </p>
         </div>
 

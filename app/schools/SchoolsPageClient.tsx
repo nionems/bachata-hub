@@ -183,7 +183,7 @@ export default function SchoolsPage({ initialData = [], userState = '', userCity
             Bachata Schools{userCity ? ` near ${userCity}` : ''}
           </h1>
           <p className="text-base sm:text-xl text-gray-600">
-            {userCity ? `Showing schools in ${userCity}. ` : ''}Find bachata classes and schools across Australia.
+            {userCity ? `Showing bachata dance schools in ${userCity}. ` : ''}Browse bachata schools and classes across Sydney, Melbourne, Brisbane, Perth and Adelaide. Beginner to advanced levels welcome.
           </p>
         </div>
 

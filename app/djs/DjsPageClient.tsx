@@ -123,7 +123,7 @@ export default function DJsPage({ initialData = [], userState = '', userCity = '
               Bachata DJs{userCity ? ` near ${userCity}` : ''}
             </h1>
             <p className="text-base sm:text-xl text-gray-600">
-              {userCity ? `Showing DJs in ${userCity}. ` : ''}Find bachata DJs across Australia.
+              {userCity ? `Showing bachata DJs in ${userCity}. ` : ''}Find and book bachata DJs across Sydney, Melbourne, Brisbane, Perth and Adelaide for events, socials and festivals.
             </p>
           </div>
           <div className="mb-4 sm:mb-8">

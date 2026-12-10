@@ -445,7 +445,7 @@ export default function FestivalsPage({ initialData = [] }: { initialData?: Fest
             Bachata Festivals
           </h1>
           <p className="text-base sm:text-xl text-gray-600 mb-6">
-            Discover amazing Bachata festivals around the world.
+            Upcoming bachata festivals across Australia and worldwide. Find events in Sydney, Melbourne, Brisbane and beyond — full schedules, artist line-ups and ticket links.
           </p>
           
           {/* Country Tabs */}

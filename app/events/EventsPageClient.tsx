@@ -426,7 +426,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 dark:text-amber-200 mb-2">
             Upcoming Bachata Events
           </h1>
-          <p className="text-base sm:text-xl text-gray-600">Events across Australia, straight from the calendar</p>
+          <p className="text-base sm:text-xl text-gray-600">Bachata socials, workshops and classes across Sydney, Melbourne, Brisbane, Perth and all of Australia</p>
         </div>
 
         {/* Filters */}
