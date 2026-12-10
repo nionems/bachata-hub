@@ -228,9 +228,9 @@ const LazyFestivalCard = ({ festival, onImageClick, expandedDescriptions, toggle
   )
 }
 
-export default function FestivalsPage() {
-  const [festivals, setFestivals] = useState<Festival[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export default function FestivalsPage({ initialData = [] }: { initialData?: Festival[] }) {
+  const [festivals, setFestivals] = useState<Festival[]>(initialData)
+  const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
   const [isSubmissionFormOpen, setIsSubmissionFormOpen] = useState(false)
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
@@ -271,6 +271,7 @@ export default function FestivalsPage() {
 
   // Optimized data fetching with error handling and timeout
   useEffect(() => {
+    if (initialData.length > 0) return
     const fetchFestivals = async () => {
       setIsLoading(true)
       setError(null)

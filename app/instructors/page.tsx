@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import InstructorsPage from './InstructorsPageClient'
+import { getDb } from '@/lib/firebase-admin'
+import { Instructor } from '@/types/instructor'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Bachata Instructors in Australia - Find a Teacher Near You',
@@ -11,4 +15,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default InstructorsPage
+async function getInstructors(): Promise<Instructor[]> {
+  try {
+    const db = getDb()
+    const snap = await db.collection('instructors').get()
+    return snap.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter((i: any) => !i.status || i.status === 'approved') as Instructor[]
+  } catch {
+    return []
+  }
+}
+
+export default async function Page() {
+  const initialData = await getInstructors()
+  return <InstructorsPage initialData={initialData} />
+}

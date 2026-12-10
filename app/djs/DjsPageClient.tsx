@@ -23,9 +23,9 @@ import { Dj } from '@/types/dj'
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export default function DJsPage() {
-  const [djs, setDJs] = useState<Dj[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export default function DJsPage({ initialData = [] }: { initialData?: Dj[] }) {
+  const [djs, setDJs] = useState<Dj[]>(initialData)
+  const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
   const [isSubmissionFormOpen, setIsSubmissionFormOpen] = useState(false)
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
@@ -48,6 +48,7 @@ export default function DJsPage() {
   })
 
   useEffect(() => {
+    if (initialData.length > 0) return
     const fetchDJs = async () => {
       setIsLoading(true)
       setError(null)

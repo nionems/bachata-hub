@@ -37,9 +37,9 @@ function seedLikes(name: string): number {
   return 4 + (Math.abs(h) % 24) // 4–27
 }
 
-export default function SchoolsPage() {
-  const [schools, setSchools] = useState<School[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export default function SchoolsPage({ initialData = [] }: { initialData?: School[] }) {
+  const [schools, setSchools] = useState<School[]>(initialData)
+  const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
   const [isSubmissionFormOpen, setIsSubmissionFormOpen] = useState(false)
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
@@ -62,6 +62,7 @@ export default function SchoolsPage() {
   })
 
   useEffect(() => {
+    if (initialData.length > 0) return // server already provided data
     const fetchSchools = async () => {
       setIsLoading(true)
       setError(null)

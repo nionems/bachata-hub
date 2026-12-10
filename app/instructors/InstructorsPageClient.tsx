@@ -23,9 +23,9 @@ import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export default function InstructorsPage() {
-  const [instructors, setInstructors] = useState<Instructor[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export default function InstructorsPage({ initialData = [] }: { initialData?: Instructor[] }) {
+  const [instructors, setInstructors] = useState<Instructor[]>(initialData)
+  const [isLoading, setIsLoading] = useState(initialData.length === 0)
   const [error, setError] = useState<string | null>(null)
   const [isSubmissionFormOpen, setIsSubmissionFormOpen] = useState(false)
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
@@ -46,6 +46,7 @@ export default function InstructorsPage() {
   })
 
   useEffect(() => {
+    if (initialData.length > 0) return
     const fetchInstructors = async () => {
       setIsLoading(true)
       setError(null)

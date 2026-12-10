@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import FestivalsPage from './FestivalsPageClient'
+import { getDb } from '@/lib/firebase-admin'
+import { Festival } from '@/types/festival'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Bachata Festivals in Australia & Worldwide - Dates & Tickets',
@@ -11,4 +15,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default FestivalsPage
+async function getFestivals(): Promise<Festival[]> {
+  try {
+    const db = getDb()
+    const snap = await db.collection('festivals').get()
+    return snap.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter((f: any) => f.published !== false && (!f.status || f.status === 'approved')) as Festival[]
+  } catch {
+    return []
+  }
+}
+
+export default async function Page() {
+  const initialData = await getFestivals()
+  return <FestivalsPage initialData={initialData} />
+}

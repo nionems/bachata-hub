@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import DJsPage from './DjsPageClient'
+import { getDb } from '@/lib/firebase-admin'
+import { Dj } from '@/types/dj'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Bachata DJs in Australia - Book for Events & Festivals',
@@ -11,4 +15,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default DJsPage
+async function getDJs(): Promise<Dj[]> {
+  try {
+    const db = getDb()
+    const snap = await db.collection('djs').get()
+    return snap.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter((d: any) => !d.status || d.status === 'approved') as Dj[]
+  } catch {
+    return []
+  }
+}
+
+export default async function Page() {
+  const initialData = await getDJs()
+  return <DJsPage initialData={initialData} />
+}
