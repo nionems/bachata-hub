@@ -4,11 +4,11 @@ import { headers } from 'next/headers'
 import { Calendar, MapPin, ChevronRight, ShoppingBag, School, Users, Music } from 'lucide-react'
 import { getWeekEvents } from './actions/calendar-events'
 import { getDb } from '@/lib/firebase-admin'
-import { Shop } from '@/types/shop'
 import { School as SchoolType } from '@/types/school'
 import { CopyCodeButton } from '@/components/home/CopyCodeButton'
 import { HomeEventCard } from '@/components/home/HomeEventCard'
 import { StickyEventBar } from '@/components/StickyEventBar'
+import { fetchAffiliateShoes } from '@/lib/shoe-affiliates'
 
 // Force dynamic so geo headers are read per-request.
 // getWeekEvents has its own in-memory cache so Calendar API calls stay low.
@@ -16,7 +16,6 @@ export const dynamic = 'force-dynamic'
 
 // 5-minute in-memory cache for Firestore data — avoids a cold read on every request
 const CACHE_TTL = 5 * 60 * 1000
-let _shopsCache: Shop[] | null = null; let _shopsCacheAt = 0
 let _schoolsCache: SchoolType[] | null = null; let _schoolsCacheAt = 0
 
 const AU_STATES: Record<string, string> = {
@@ -86,21 +85,6 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
   }
 }
 
-async function getFeaturedShops(): Promise<Shop[]> {
-  if (_shopsCache && Date.now() - _shopsCacheAt < CACHE_TTL) return _shopsCache
-  try {
-    const db = getDb()
-    const snap = await db.collection('shops').where('status', '==', 'approved').where('condition', '==', 'New').get()
-    const shops = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Shop[]
-    const BRANDS = ['bailaz', 'pulse', 'fuego']
-    const rank = (s: Shop) => { const i = BRANDS.findIndex(b => s.name.toLowerCase().includes(b)); return i === -1 ? BRANDS.length : i }
-    _shopsCache = shops.filter(s => s.imageUrl).sort((a, b) => rank(a) - rank(b)).slice(0, 4)
-    _shopsCacheAt = Date.now()
-    return _shopsCache
-  } catch {
-    return _shopsCache ?? []
-  }
-}
 
 async function getFeaturedSchools(userState?: string): Promise<SchoolType[]> {
   if (!_schoolsCache || Date.now() - _schoolsCacheAt >= CACHE_TTL) {
@@ -132,11 +116,9 @@ export default async function Home() {
   const userCity = rawCity ? decodeURIComponent(rawCity) : ''
   const userState = AU_STATES[region] ?? ''
 
-  const [rawEvents, featuredShops, featuredSchools] = await Promise.all([
-    // When state is known, fetch only that state's calendars + main calendar.
-    // Falls back to all calendars when state is unknown (e.g. local dev, VPN).
+  const [rawEvents, affiliateShoes, featuredSchools] = await Promise.all([
     getWeekEvents(undefined, userState || undefined).catch(() => []),
-    getFeaturedShops(),
+    fetchAffiliateShoes(3),
     getFeaturedSchools(userState || undefined),
   ])
 
@@ -184,53 +166,54 @@ export default async function Home() {
         </div>
 
         {/* Shoes strip */}
-        {featuredShops.length > 0 && (
-          <div>
-            <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
-              <Link href="/shop" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                See all <ChevronRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
-              {featuredShops.map((shoe, idx) => (
-                <a
-                  key={shoe.id}
-                  href={shoe.website || shoe.instagramUrl || '/shop'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 w-36"
-                  style={{ scrollSnapAlign: 'start' }}
-                >
-                  <div className="relative h-36 w-36 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-2">
-                    {shoe.imageUrl && (
-                      <Image
-                        src={shoe.imageUrl}
-                        alt={shoe.name}
-                        fill
-                        className="object-cover"
-                        sizes="144px"
-                        priority={idx === 0}
-                      />
-                    )}
-                  </div>
-                  <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 truncate">{shoe.name}</p>
-                  {shoe.price && <p className="text-xs font-bold text-emerald-600">{shoe.price}</p>}
-                  <p className="text-[10px] text-gray-400 mt-0.5">Use: BACHATAAU</p>
-                </a>
-              ))}
-              {/* See all card */}
-              <Link
-                href="/shop"
-                className="flex-shrink-0 w-36 flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 text-gray-400 hover:border-emerald-400 hover:text-emerald-500 transition-colors"
+        <div>
+          <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
+            <Link href="/bachata-shoes" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
+              See all <ChevronRight className="h-3 w-3" />
+            </Link>
+          </div>
+          <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
+            {affiliateShoes.map((shoe, idx) => (
+              <a
+                key={`${shoe.brand}-${shoe.model}-${idx}`}
+                href={shoe.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="flex-shrink-0 w-36 group"
                 style={{ scrollSnapAlign: 'start' }}
               >
-                <ShoppingBag className="h-6 w-6 mb-1" />
-                <span className="text-xs font-semibold">View all</span>
-              </Link>
-            </div>
+                <div className="relative h-36 w-36 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-2">
+                  {shoe.image ? (
+                    <img
+                      src={shoe.image}
+                      alt={`${shoe.brand} ${shoe.model}`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <ShoppingBag className="h-8 w-8 text-gray-300" />
+                    </div>
+                  )}
+                  <span className={`absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/90 ${shoe.accentColor}`}>
+                    {shoe.brand}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 truncate">{shoe.model}</p>
+                {shoe.price && <p className="text-xs font-bold text-emerald-600">{shoe.price}</p>}
+              </a>
+            ))}
+            {/* See all card */}
+            <Link
+              href="/bachata-shoes"
+              className="flex-shrink-0 w-36 flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 text-gray-400 hover:border-emerald-400 hover:text-emerald-500 transition-colors"
+              style={{ scrollSnapAlign: 'start' }}
+            >
+              <ShoppingBag className="h-6 w-6 mb-1" />
+              <span className="text-xs font-semibold">View all</span>
+            </Link>
           </div>
-        )}
+        </div>
       </section>
 
       {/* ── EVENTS THIS WEEK ───────────────────────────────────────────────── */}
@@ -297,46 +280,32 @@ export default async function Home() {
 
             {/* Shoe cards */}
             <div className="grid grid-cols-2 gap-3">
-              {featuredShops.length > 0 ? featuredShops.map(shoe => (
+              {affiliateShoes.slice(0, 4).map((shoe, idx) => (
                 <a
-                  key={shoe.id}
-                  href={shoe.website || shoe.instagramUrl || '#'}
+                  key={`grid-${shoe.brand}-${idx}`}
+                  href={shoe.affiliateUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer sponsored"
                   className="group bg-white dark:bg-gray-800 border border-amber-100 dark:border-gray-700 rounded-xl overflow-hidden hover:border-emerald-400 hover:shadow-sm transition-all"
                 >
-                  <div className="relative h-28 bg-amber-50 dark:bg-gray-700">
-                    {shoe.imageUrl && (
-                      <Image
-                        src={shoe.imageUrl}
-                        alt={shoe.name}
-                        fill
-                        className="object-cover"
-                        sizes="160px"
+                  <div className="relative h-28 bg-amber-50 dark:bg-gray-700 overflow-hidden">
+                    {shoe.image ? (
+                      <img
+                        src={shoe.image}
+                        alt={`${shoe.brand} ${shoe.model}`}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-3xl">🥿</div>
                     )}
                   </div>
                   <div className="p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-0.5">
-                      {shoe.name.split(' ')[0]}
-                    </p>
-                    <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 leading-tight truncate">{shoe.name}</p>
+                    <p className={`text-[10px] font-semibold uppercase tracking-wider mb-0.5 ${shoe.accentColor}`}>{shoe.brand}</p>
+                    <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 leading-tight truncate">{shoe.model}</p>
                     {shoe.price && <p className="text-xs font-bold text-emerald-600 mt-0.5">{shoe.price}</p>}
                   </div>
                 </a>
-              )) : (
-                // Placeholder cards when no shoes loaded yet
-                ['Bailaz Zara Heel', 'Pulse Pro Flat', 'Fuego Men\'s', 'More styles'].map((name, i) => (
-                  <div key={i} className="bg-white dark:bg-gray-800 border border-amber-100 dark:border-gray-700 rounded-xl overflow-hidden">
-                    <div className="h-28 bg-amber-50 dark:bg-gray-700 flex items-center justify-center text-3xl">
-                      🥿
-                    </div>
-                    <div className="p-3">
-                      <p className="text-xs font-semibold text-amber-900 dark:text-gray-200 leading-tight">{name}</p>
-                    </div>
-                  </div>
-                ))
-              )}
+              ))}
             </div>
           </div>
         </div>
