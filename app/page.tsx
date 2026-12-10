@@ -134,7 +134,7 @@ export default async function Home() {
       <StickyEventBar />
 
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
-      <section className="bg-gray-950 py-14 sm:py-20">
+      <section className="bg-white dark:bg-gray-950 py-14 sm:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="mx-auto max-w-4xl px-4 text-center">
           <Image
             src="/images/BACHATA.AU (13).png"
@@ -143,12 +143,12 @@ export default async function Home() {
             height={160}
             priority
             className="mx-auto mb-5 w-28 sm:w-36"
-            style={{ objectFit: 'contain' }}
+            style={{ objectFit: 'contain', mixBlendMode: 'multiply' }}
           />
-          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 leading-tight tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-3 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
-          <p className="text-gray-400 text-base sm:text-lg mb-7 max-w-lg mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-7 max-w-lg mx-auto">
             Events, schools and dance shoes — all in one place, Australia-wide.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
@@ -160,7 +160,7 @@ export default async function Home() {
             </Link>
             <Link
               href="/bachata-shoes"
-              className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-300 hover:border-gray-500 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:border-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               🥿 Bachata Shoes
             </Link>
