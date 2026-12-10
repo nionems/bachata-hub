@@ -220,7 +220,7 @@ function AdminDashboardContent() {
   // Check for tab query parameter on mount and when searchParams change
   useEffect(() => {
     const tab = searchParams?.get('tab')
-    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users'].includes(tab)) {
+    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events'].includes(tab)) {
       setActiveTab(tab)
       // If refresh parameter is present, force refresh the data
       if (searchParams?.get('refresh') === 'true') {
@@ -1365,7 +1365,8 @@ function AdminDashboardContent() {
     { id: 'pending-items', label: 'Pending Items' },
     { id: 'submissions', label: 'Email Submissions' },
     { id: 'users', label: 'Community Users' },
-    { id: 'notifications', label: 'Notifications' }
+    { id: 'notifications', label: 'Notifications' },
+    { id: 'featured-events', label: '🔥 Hot Events' }
   ]
 
   const EventCard = ({ event }: { event: Event }) => (
@@ -1786,6 +1787,70 @@ function AdminDashboardContent() {
 
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>
   if (isLoading) return <div className="p-4">Loading...</div>
+
+  function FeaturedEventsTab() {
+    const [calEvents, setCalEvents] = useState<{ id: string; title: string; start: string; imageUrl?: string }[]>([])
+    const [featuredIds, setFeaturedIds] = useState<Set<string>>(new Set())
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+      Promise.all([
+        fetch('/api/calendar/upcoming').then(r => r.json()).catch(() => []),
+        fetch('/api/featured-events', { credentials: 'include' }).then(r => r.json()).catch(() => []),
+      ]).then(([events, ids]) => {
+        setCalEvents(Array.isArray(events) ? events.slice(0, 50) : [])
+        setFeaturedIds(new Set(Array.isArray(ids) ? ids : []))
+        setLoading(false)
+      })
+    }, [])
+
+    async function toggle(eventId: string) {
+      const nowHot = !featuredIds.has(eventId)
+      setFeaturedIds(prev => {
+        const next = new Set(prev)
+        nowHot ? next.add(eventId) : next.delete(eventId)
+        return next
+      })
+      await fetch('/api/featured-events', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ eventId, hot: nowHot }),
+      }).catch(() => {
+        setFeaturedIds(prev => {
+          const next = new Set(prev)
+          nowHot ? next.delete(eventId) : next.add(eventId)
+          return next
+        })
+      })
+    }
+
+    if (loading) return <div className="p-6 text-gray-500">Loading events...</div>
+    if (!calEvents.length) return <div className="p-6 text-gray-500">No upcoming events found.</div>
+
+    return (
+      <div className="p-4 max-w-2xl">
+        <p className="text-sm text-gray-500 mb-4">Toggle 🔥 to promote an event. It shows a Hot badge on the events page and homepage for all visitors.</p>
+        <div className="space-y-2">
+          {calEvents.map(ev => (
+            <div key={ev.id} className="flex items-center gap-3 bg-white border border-gray-100 rounded-xl px-4 py-3 shadow-sm">
+              {ev.imageUrl && <img src={ev.imageUrl} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />}
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-amber-900 truncate">{ev.title}</p>
+                <p className="text-xs text-gray-400">{ev.start ? new Date(ev.start).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) : ''}</p>
+              </div>
+              <button
+                onClick={() => toggle(ev.id)}
+                className={`flex-shrink-0 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${featuredIds.has(ev.id) ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-400 hover:bg-orange-100 hover:text-orange-500'}`}
+              >
+                🔥 {featuredIds.has(ev.id) ? 'Hot' : 'Off'}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -2965,6 +3030,10 @@ function AdminDashboardContent() {
         )}
         {activeTab === 'notifications' && (
           <NotificationsTab />
+        )}
+
+        {activeTab === 'featured-events' && (
+          <FeaturedEventsTab />
         )}
       </div>
 
