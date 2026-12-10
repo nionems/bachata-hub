@@ -11,6 +11,9 @@ const AU_STATES: Record<string, string> = {
   WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
 }
 
+let _djsCache: Dj[] | null = null
+let _djsCacheAt = 0
+
 export const metadata: Metadata = {
   title: 'Bachata DJs in Australia - Book for Events & Festivals',
   description: 'Find and book bachata DJs across Australia for events, festivals and social nights. Browse DJ profiles, music styles and availability.',
@@ -21,15 +24,19 @@ export const metadata: Metadata = {
   },
 }
 
+const CACHE_TTL = 5 * 60 * 1000
 async function getDJs(): Promise<Dj[]> {
+  if (_djsCache && Date.now() - _djsCacheAt < CACHE_TTL) return _djsCache
   try {
     const db = getDb()
     const snap = await db.collection('djs').get()
-    return snap.docs
+    _djsCache = snap.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter((d: any) => !d.status || d.status === 'approved') as Dj[]
+    _djsCacheAt = Date.now()
+    return _djsCache
   } catch {
-    return []
+    return _djsCache ?? []
   }
 }
 

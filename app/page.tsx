@@ -14,6 +14,11 @@ import { StickyEventBar } from '@/components/StickyEventBar'
 // getWeekEvents has its own in-memory cache so Calendar API calls stay low.
 export const dynamic = 'force-dynamic'
 
+// 5-minute in-memory cache for Firestore data — avoids a cold read on every request
+const CACHE_TTL = 5 * 60 * 1000
+let _shopsCache: Shop[] | null = null; let _shopsCacheAt = 0
+let _schoolsCache: SchoolType[] | null = null; let _schoolsCacheAt = 0
+
 const AU_STATES: Record<string, string> = {
   NSW: 'NSW', VIC: 'VIC', QLD: 'QLD',
   WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
@@ -82,33 +87,39 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
 }
 
 async function getFeaturedShops(): Promise<Shop[]> {
+  if (_shopsCache && Date.now() - _shopsCacheAt < CACHE_TTL) return _shopsCache
   try {
     const db = getDb()
     const snap = await db.collection('shops').where('status', '==', 'approved').where('condition', '==', 'New').get()
     const shops = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Shop[]
     const BRANDS = ['bailaz', 'pulse', 'fuego']
     const rank = (s: Shop) => { const i = BRANDS.findIndex(b => s.name.toLowerCase().includes(b)); return i === -1 ? BRANDS.length : i }
-    return shops.filter(s => s.imageUrl).sort((a, b) => rank(a) - rank(b)).slice(0, 4)
+    _shopsCache = shops.filter(s => s.imageUrl).sort((a, b) => rank(a) - rank(b)).slice(0, 4)
+    _shopsCacheAt = Date.now()
+    return _shopsCache
   } catch {
-    return []
+    return _shopsCache ?? []
   }
 }
 
 async function getFeaturedSchools(userState?: string): Promise<SchoolType[]> {
-  try {
-    const db = getDb()
-    const snap = await db.collection('schools').get()
-    const all = (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as SchoolType[])
-      .filter(s => !s.status || s.status === 'approved')
-    // Prefer schools in the user's state; fall back to all if none found
-    if (userState) {
-      const inState = all.filter(s => s.state === userState)
-      if (inState.length > 0) return inState.slice(0, 6)
+  if (!_schoolsCache || Date.now() - _schoolsCacheAt >= CACHE_TTL) {
+    try {
+      const db = getDb()
+      const snap = await db.collection('schools').get()
+      _schoolsCache = (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as SchoolType[])
+        .filter(s => !s.status || s.status === 'approved')
+      _schoolsCacheAt = Date.now()
+    } catch {
+      _schoolsCache = _schoolsCache ?? []
     }
-    return all.slice(0, 6)
-  } catch {
-    return []
   }
+  const all = _schoolsCache!
+  if (userState) {
+    const inState = all.filter(s => s.state === userState)
+    if (inState.length > 0) return inState.slice(0, 6)
+  }
+  return all.slice(0, 6)
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -182,7 +193,7 @@ export default async function Home() {
               </Link>
             </div>
             <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
-              {featuredShops.map(shoe => (
+              {featuredShops.map((shoe, idx) => (
                 <a
                   key={shoe.id}
                   href={shoe.website || shoe.instagramUrl || '/shop'}
@@ -199,6 +210,7 @@ export default async function Home() {
                         fill
                         className="object-cover"
                         sizes="144px"
+                        priority={idx === 0}
                       />
                     )}
                   </div>

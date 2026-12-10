@@ -163,6 +163,9 @@ let weekEventsCache: any[] | null = null
 let weekEventsCacheTimestamp: number = 0
 const WEEK_EVENTS_CACHE_DURATION = 10 * 60 * 1000 // 10 minutes
 
+// Per-state cache so geo-filtered homepage requests don't hit the API every time
+const stateEventsCache: Record<string, { events: any[]; ts: number }> = {}
+
 // Get events for the current week
 export async function getWeekEvents(calendarId?: string, state?: string) {
   try {
@@ -194,8 +197,11 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
     }
 
     // If a state is provided, fetch from calendars in that state PLUS main calendar
-    // Main calendar events will be filtered by state based on location in formatEvents
     if (state) {
+      const cached = stateEventsCache[state]
+      if (cached && Date.now() - cached.ts < WEEK_EVENTS_CACHE_DURATION) {
+        return cached.events
+      }
       const stateCalendars = Object.values(cityCalendarMap).filter(cal => cal.state === state)
       const allEvents = []
       
@@ -278,6 +284,7 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
         console.error('[getWeekEvents/state] Failed to merge Firestore events:', e)
       }
 
+      stateEventsCache[state] = { events: allEvents, ts: Date.now() }
       return allEvents
     }
 

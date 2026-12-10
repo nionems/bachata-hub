@@ -11,6 +11,9 @@ const AU_STATES: Record<string, string> = {
   WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
 }
 
+let _instructorsCache: Instructor[] | null = null
+let _instructorsCacheAt = 0
+
 export const metadata: Metadata = {
   title: 'Bachata Instructors in Australia - Find a Teacher Near You',
   description: 'Connect with professional bachata instructors across Sydney, Melbourne, Brisbane, Perth and Adelaide. Private lessons, group classes and workshops.',
@@ -21,15 +24,19 @@ export const metadata: Metadata = {
   },
 }
 
+const CACHE_TTL = 5 * 60 * 1000
 async function getInstructors(): Promise<Instructor[]> {
+  if (_instructorsCache && Date.now() - _instructorsCacheAt < CACHE_TTL) return _instructorsCache
   try {
     const db = getDb()
     const snap = await db.collection('instructors').get()
-    return snap.docs
+    _instructorsCache = snap.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter((i: any) => !i.status || i.status === 'approved') as Instructor[]
+    _instructorsCacheAt = Date.now()
+    return _instructorsCache
   } catch {
-    return []
+    return _instructorsCache ?? []
   }
 }
 

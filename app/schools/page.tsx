@@ -11,6 +11,9 @@ const AU_STATES: Record<string, string> = {
   WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
 }
 
+let _schoolsCache: School[] | null = null
+let _schoolsCacheAt = 0
+
 export const metadata: Metadata = {
   title: 'Bachata Dance Schools in Australia - Find Classes Near You',
   description: 'Find bachata dance schools across Sydney, Melbourne, Brisbane, Perth, Adelaide and more. Compare classes, styles and pricing. Start dancing today.',
@@ -21,15 +24,19 @@ export const metadata: Metadata = {
   },
 }
 
+const CACHE_TTL = 5 * 60 * 1000
 async function getSchools(): Promise<School[]> {
+  if (_schoolsCache && Date.now() - _schoolsCacheAt < CACHE_TTL) return _schoolsCache
   try {
     const db = getDb()
     const snap = await db.collection('schools').get()
-    return snap.docs
+    _schoolsCache = snap.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter((s: any) => !s.status || s.status === 'approved') as School[]
+    _schoolsCacheAt = Date.now()
+    return _schoolsCache
   } catch {
-    return []
+    return _schoolsCache ?? []
   }
 }
 

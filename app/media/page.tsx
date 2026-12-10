@@ -6,6 +6,9 @@ import { Media } from '@/types/media'
 
 export const dynamic = 'force-dynamic'
 
+let _mediaCache: Media[] | null = null
+let _mediaCacheAt = 0
+
 export const metadata: Metadata = {
   title: 'Bachata Videographers & Photographers in Australia',
   description: 'Find bachata videographers and photographers across Australia. Book media professionals for events, festivals and dance performances.',
@@ -21,16 +24,20 @@ const AU_STATES: Record<string, string> = {
   WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'ACT', NT: 'NT',
 }
 
+const CACHE_TTL = 5 * 60 * 1000
 async function getMedia(): Promise<Media[]> {
+  if (_mediaCache && Date.now() - _mediaCacheAt < CACHE_TTL) return _mediaCache
   try {
     const db = getDb()
     const snap = await db.collection('medias').get()
-    return snap.docs
+    _mediaCache = snap.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter((m: any) => !m.status || m.status === 'approved')
       .sort((a: any, b: any) => (a.name || '').localeCompare(b.name || '')) as Media[]
+    _mediaCacheAt = Date.now()
+    return _mediaCache
   } catch {
-    return []
+    return _mediaCache ?? []
   }
 }
 
