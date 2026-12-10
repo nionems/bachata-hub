@@ -15,7 +15,7 @@ interface HomeEvent {
   likes: number
 }
 
-export function HomeEventCard({ event }: { event: HomeEvent }) {
+export function HomeEventCard({ event, hot }: { event: HomeEvent; hot?: boolean }) {
   const [liked, setLiked] = useState(false)
   const [likeCount, setLikeCount] = useState(event.likes)
 
@@ -47,6 +47,11 @@ export function HomeEventCard({ event }: { event: HomeEvent }) {
         {event.time !== 'All day' && (
           <span className="absolute top-2 right-2 rounded-full bg-emerald-500/80 text-white text-[10px] font-semibold px-2 py-0.5">
             {event.time}
+          </span>
+        )}
+        {hot && (
+          <span className="absolute bottom-2 left-2 rounded-full bg-orange-500 text-white text-[11px] font-bold px-2 py-0.5 flex items-center gap-1 shadow-lg">
+            🔥 Hot
           </span>
         )}
       </div>

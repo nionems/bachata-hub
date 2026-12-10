@@ -86,6 +86,16 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
 }
 
 
+async function getHotEventIds(): Promise<Set<string>> {
+  try {
+    const db = getDb()
+    const snap = await db.collection('featuredEvents').get()
+    return new Set(snap.docs.map(doc => doc.id))
+  } catch {
+    return new Set()
+  }
+}
+
 async function getFeaturedSchools(userState?: string): Promise<SchoolType[]> {
   if (!_schoolsCache || Date.now() - _schoolsCacheAt >= CACHE_TTL) {
     try {
@@ -116,10 +126,11 @@ export default async function Home() {
   const userCity = rawCity ? decodeURIComponent(rawCity) : ''
   const userState = AU_STATES[region] ?? ''
 
-  const [rawEvents, affiliateShoes, featuredSchools] = await Promise.all([
+  const [rawEvents, affiliateShoes, featuredSchools, hotEventIds] = await Promise.all([
     getWeekEvents(undefined, userState || undefined).catch(() => []),
     fetchAffiliateShoes(3),
     getFeaturedSchools(userState || undefined),
+    getHotEventIds(),
   ])
 
   const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -231,7 +242,7 @@ export default async function Home() {
           {events.length > 0 ? (
             <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
               {(events as ReturnType<typeof formatCalEvent>[]).map(event => (
-                <HomeEventCard key={event.id} event={event} />
+                <HomeEventCard key={event.id} event={event} hot={hotEventIds.has(event.id)} />
               ))}
             </div>
           ) : (
