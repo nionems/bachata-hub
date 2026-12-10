@@ -124,10 +124,10 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 160 84% 39%; /* Mint green (was secondary) */
+    --primary: 160 84% 39%; /* Emerald-500 */
     --primary-foreground: 210 40% 98%;
-    --secondary: 270 91% 65%; /* Lavender purple (was primary) */
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 32 95% 36%; /* Amber-700 */
+    --secondary-foreground: 210 40% 98%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 210 40% 96.1%;

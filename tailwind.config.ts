@@ -26,8 +26,8 @@ module.exports = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        primary: '#14b8a6', // Mint green (was secondary)
-        secondary: '#a855f7', // Lavender purple (was primary)
+        primary: '#10b981',   // Emerald-500 — matches new button/link color
+        secondary: '#b45309', // Amber-700 — matches new heading/accent color
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
