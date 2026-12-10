@@ -88,13 +88,18 @@ async function getFeaturedShops(): Promise<Shop[]> {
   }
 }
 
-async function getFeaturedSchools(): Promise<SchoolType[]> {
+async function getFeaturedSchools(userState?: string): Promise<SchoolType[]> {
   try {
     const db = getDb()
     const snap = await db.collection('schools').get()
-    return (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as SchoolType[])
+    const all = (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as SchoolType[])
       .filter(s => !s.status || s.status === 'approved')
-      .slice(0, 6)
+    // Prefer schools in the user's state; fall back to all if none found
+    if (userState) {
+      const inState = all.filter(s => s.state === userState)
+      if (inState.length > 0) return inState.slice(0, 6)
+    }
+    return all.slice(0, 6)
   } catch {
     return []
   }
@@ -111,10 +116,10 @@ export default async function Home() {
   const userState = AU_STATES[region] ?? ''
 
   const [rawEvents, featuredShops, featuredSchools] = await Promise.all([
-    // Filter by state when we have one; falls back to all events otherwise
-    getWeekEvents(undefined, userState || undefined).catch(() => []),
+    // Fetch all calendars — homepage shows every event, not just the user's state
+    getWeekEvents().catch(() => []),
     getFeaturedShops(),
-    getFeaturedSchools(),
+    getFeaturedSchools(userState || undefined),
   ])
 
   const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -354,7 +359,9 @@ export default async function Home() {
         <section className="py-8 sm:py-10">
           <div className="mx-auto max-w-6xl px-4">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">Schools near you</h2>
+              <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">
+                {userState ? `Bachata Schools in ${userState}` : 'Schools near you'}
+              </h2>
               <Link href="/schools" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
                 See all <ChevronRight className="h-4 w-4" />
               </Link>
