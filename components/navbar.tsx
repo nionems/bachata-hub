@@ -55,7 +55,7 @@ export default function Navbar() {
     { name: "Top 20", href: "/music" },
     { name: "Media", href: "/media" },
     { name: "Competitions", href: "/competitions" },
-    { name: "Shop", href: "/shop" },
+    { name: "Shop", href: "/bachata-shoes" },
     { name: "Accommodations", href: "/accommodations" },
     { name: "Calendar", href: "/calendar" },
   ]
