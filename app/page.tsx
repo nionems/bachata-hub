@@ -7,6 +7,7 @@ import { getDb } from '@/lib/firebase-admin'
 import { Shop } from '@/types/shop'
 import { School as SchoolType } from '@/types/school'
 import { CopyCodeButton } from '@/components/home/CopyCodeButton'
+import { HomeEventCard } from '@/components/home/HomeEventCard'
 import { StickyEventBar } from '@/components/StickyEventBar'
 
 // Force dynamic so geo headers are read per-request.
@@ -122,7 +123,11 @@ export default async function Home() {
       const s = e.start?.dateTime || e.start?.date
       return s && new Date(s) >= today
     })
-    .slice(0, 4)
+    .sort((a: any, b: any) => {
+      const aTime = new Date(a.start?.dateTime || a.start?.date || 0).getTime()
+      const bTime = new Date(b.start?.dateTime || b.start?.date || 0).getTime()
+      return aTime - bTime
+    })
     .map((e: any) => formatCalEvent(e))
 
   const DEFAULT_CODE = 'BACHATAAU'
@@ -220,37 +225,9 @@ export default async function Home() {
           </div>
 
           {events.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
               {(events as ReturnType<typeof formatCalEvent>[]).map(event => (
-                <a
-                  key={event.id}
-                  href={event.eventLink || '#'}
-                  target={event.eventLink ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  className="group relative rounded-xl overflow-hidden bg-gray-900 aspect-[3/4] flex flex-col justify-end shadow hover:shadow-lg transition-shadow"
-                >
-                  {event.imageUrl && (
-                    <Image
-                      src={event.imageUrl}
-                      alt={event.name}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width:640px) 50vw, 25vw"
-                    />
-                  )}
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  {/* Date pill */}
-                  <span className="absolute top-2 left-2 rounded-full bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium px-2 py-0.5">
-                    {event.date}{event.time !== 'All day' ? ` · ${event.time}` : ''}
-                  </span>
-                  <div className="relative p-3">
-                    <p className="text-white text-xs font-semibold leading-tight mb-1 line-clamp-2">{event.name}</p>
-                    <p className="text-white/70 text-[11px] flex items-center gap-1">
-                      <MapPin className="h-3 w-3 flex-shrink-0" />{event.city}
-                    </p>
-                  </div>
-                </a>
+                <HomeEventCard key={event.id} event={event} />
               ))}
             </div>
           ) : (
