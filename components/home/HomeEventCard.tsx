@@ -50,7 +50,7 @@ export function HomeEventCard({ event, hot }: { event: HomeEvent; hot?: boolean 
           </span>
         )}
         {hot && (
-          <span className="absolute bottom-2 left-2 rounded-full bg-orange-500 text-white text-[11px] font-bold px-2 py-0.5 flex items-center gap-1 shadow-lg">
+          <span className="absolute bottom-2 left-2 rounded-full bg-orange-500 text-white text-xs font-bold px-2.5 py-1 flex items-center gap-1 shadow-lg z-10">
             🔥 Hot
           </span>
         )}

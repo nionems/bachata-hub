@@ -176,54 +176,55 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Shoes — horizontal scroll, up to 15 shoes */}
-        <div>
-          <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
-            <Link href="/bachata-shoes" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-              See all <ChevronRight className="h-3 w-3" />
-            </Link>
-          </div>
-          <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory' }}>
-            {affiliateShoes.map((shoe, idx) => (
-              <a
-                key={`${shoe.brand}-${shoe.model}-${idx}`}
-                href={shoe.affiliateUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="flex-shrink-0 w-28 group"
-                style={{ scrollSnapAlign: 'start' }}
-              >
-                <div className="relative w-28 h-28 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-1.5">
-                  {shoe.image ? (
-                    <img
-                      src={shoe.image}
-                      alt={`${shoe.brand} ${shoe.model}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <ShoppingBag className="h-8 w-8 text-gray-300" />
+        {/* Shoes — 3 brands visible at once, scroll to see more */}
+        {(() => {
+          // Interleave brands: B0,P0,F0, B1,P1,F1, B2,P2,F2 …
+          const perBrand = 5
+          const interleaved = Array.from({ length: perBrand }, (_, i) =>
+            [affiliateShoes[i], affiliateShoes[perBrand + i], affiliateShoes[perBrand * 2 + i]]
+          ).flat().filter(Boolean)
+          return (
+            <div>
+              <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
+                <Link href="/bachata-shoes" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                  See all <ChevronRight className="h-3 w-3" />
+                </Link>
+              </div>
+              <div className="flex overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory', gap: '8px' }}>
+                {interleaved.map((shoe, idx) => (
+                  <a
+                    key={`${shoe.brand}-${shoe.model}-${idx}`}
+                    href={shoe.affiliateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="flex-shrink-0 group"
+                    style={{ width: 'calc((100vw - 48px) / 3)', scrollSnapAlign: idx % 3 === 0 ? 'start' : 'none' }}
+                  >
+                    <div className="relative rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-1.5" style={{ aspectRatio: '1', width: '100%' }}>
+                      {shoe.image ? (
+                        <img
+                          src={shoe.image}
+                          alt={`${shoe.brand} ${shoe.model}`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <ShoppingBag className="h-6 w-6 text-gray-300" />
+                        </div>
+                      )}
+                      <span className={`absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/90 ${shoe.accentColor}`}>
+                        {shoe.brand}
+                      </span>
                     </div>
-                  )}
-                  <span className={`absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/90 ${shoe.accentColor}`}>
-                    {shoe.brand}
-                  </span>
-                </div>
-                <p className="text-[11px] font-semibold text-amber-900 dark:text-gray-100 truncate leading-tight">{shoe.model}</p>
-                {shoe.price && <p className="text-[11px] font-bold text-emerald-600">{shoe.price}</p>}
-              </a>
-            ))}
-            <Link
-              href="/bachata-shoes"
-              className="flex-shrink-0 w-28 flex flex-col items-center justify-center h-28 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 text-gray-400 hover:border-emerald-400 hover:text-emerald-500 transition-colors"
-              style={{ scrollSnapAlign: 'start' }}
-            >
-              <ShoppingBag className="h-5 w-5 mb-1" />
-              <span className="text-[11px] font-semibold">View all</span>
-            </Link>
-          </div>
-        </div>
+                    <p className="text-[11px] font-semibold text-amber-900 dark:text-gray-100 truncate leading-tight">{shoe.model}</p>
+                    {shoe.price && <p className="text-[11px] font-bold text-emerald-600">{shoe.price}</p>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        })()}
       </section>
 
       {/* ── EVENTS THIS WEEK ───────────────────────────────────────────────── */}
