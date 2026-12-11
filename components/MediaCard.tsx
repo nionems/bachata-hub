@@ -3,8 +3,10 @@
 import { Card } from "@/components/ui/card"
 import { MapPin, ExternalLink, Instagram, Facebook, Mail, ChevronDown, ChevronUp, X } from "lucide-react"
 import { useState } from "react"
+import Link from "next/link"
 import { Media } from "@/types/media"
 import { useRouter } from 'next/navigation'
+import { schoolToSlug } from "@/lib/school-slug"
 
 interface MediaCardProps {
   media: Media
@@ -164,6 +166,13 @@ export function MediaCard({ media, layout = 'grid', onDelete, onApprove, onRejec
                 <Mail className="h-4 w-4" />
               </a>
             )}
+            <Link
+              href={`/media/${schoolToSlug(media.name)}`}
+              onClick={(e) => e.stopPropagation()}
+              className="px-2 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-[10px] font-medium transition-colors duration-200"
+            >
+              View Profile
+            </Link>
           </div>
 
           {isAdmin && (

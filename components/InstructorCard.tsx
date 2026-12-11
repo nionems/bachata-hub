@@ -3,7 +3,9 @@
 import { Card } from "@/components/ui/card"
 import { MapPin, ChevronDown, ChevronUp, X, Instagram, Facebook } from "lucide-react"
 import { useState } from "react"
+import Link from "next/link"
 import { Instructor } from "@/types/instructor"
+import { schoolToSlug } from "@/lib/school-slug"
 
 interface InstructorCardProps {
   instructor: Instructor
@@ -122,6 +124,13 @@ export function InstructorCard({ instructor }: InstructorCardProps) {
                   <Facebook className="h-4 w-4" />
                 </a>
               )}
+              <Link
+                href={`/instructors/${schoolToSlug(instructor.name)}`}
+                onClick={(e) => e.stopPropagation()}
+                className="px-2 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-[10px] font-medium transition-colors duration-200"
+              >
+                View Profile
+              </Link>
             </div>
             <div className="flex flex-wrap gap-1">
               {instructor.danceStyles.map((style) => (

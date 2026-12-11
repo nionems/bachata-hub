@@ -8,10 +8,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://bachata.au'
 
   let schoolSlugs: string[] = []
+  let instructorSlugs: string[] = []
+  let djSlugs: string[] = []
+  let mediaSlugs: string[] = []
   try {
     const db = getDb()
-    const snap = await db.collection('schools').get()
-    schoolSlugs = snap.docs
+    const [schoolsSnap, instructorsSnap, djsSnap, mediaSnap] = await Promise.all([
+      db.collection('schools').get(),
+      db.collection('instructors').get(),
+      db.collection('djs').get(),
+      db.collection('media').get(),
+    ])
+    schoolSlugs = schoolsSnap.docs
+      .map(doc => doc.data())
+      .filter((s: any) => !s.status || s.status === 'approved')
+      .map((s: any) => schoolToSlug(s.name as string))
+    instructorSlugs = instructorsSnap.docs
+      .map(doc => doc.data())
+      .filter((s: any) => !s.status || s.status === 'approved')
+      .map((s: any) => schoolToSlug(s.name as string))
+    djSlugs = djsSnap.docs
+      .map(doc => doc.data())
+      .filter((s: any) => !s.status || s.status === 'approved')
+      .map((s: any) => schoolToSlug(s.name as string))
+    mediaSlugs = mediaSnap.docs
       .map(doc => doc.data())
       .filter((s: any) => !s.status || s.status === 'approved')
       .map((s: any) => schoolToSlug(s.name as string))
@@ -116,6 +136,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.75,
+    })),
+    // Individual instructor pages
+    ...instructorSlugs.map(slug => ({
+      url: `${baseUrl}/instructors/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    // Individual DJ pages
+    ...djSlugs.map(slug => ({
+      url: `${baseUrl}/djs/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    // Individual media pages
+    ...mediaSlugs.map(slug => ({
+      url: `${baseUrl}/media/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.65,
     })),
   ]
 } 

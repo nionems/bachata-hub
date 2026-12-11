@@ -3,7 +3,9 @@
 import { Card } from "@/components/ui/card"
 import { MapPin, ExternalLink, Instagram, Facebook, Music, ChevronDown, ChevronUp, X } from "lucide-react"
 import { useState } from "react"
+import Link from "next/link"
 import { Dj } from "@/types/dj"
+import { schoolToSlug } from "@/lib/school-slug"
 
 interface DJCardProps {
   dj: Dj
@@ -131,6 +133,13 @@ export function DJCard({ dj }: DJCardProps) {
                 <Music className="h-4 w-4" />
               </a>
               )}
+              <Link
+                href={`/djs/${schoolToSlug(dj.name)}`}
+                onClick={(e) => e.stopPropagation()}
+                className="px-2 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-[10px] font-medium transition-colors duration-200"
+              >
+                View Profile
+              </Link>
             </div>
             {danceStyles.length > 0 && (
               <div className="flex flex-wrap gap-1">
