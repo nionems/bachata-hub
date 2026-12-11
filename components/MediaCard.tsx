@@ -29,9 +29,12 @@ export function MediaCard({ media, layout = 'grid', onDelete, onApprove, onRejec
 
   return (
     <>
-      <Card className={`relative overflow-hidden group cursor-pointer ${
-        layout === 'grid' ? 'h-[300px]' : 'h-auto'
-      }`}>
+      <Card
+        className={`relative overflow-hidden group cursor-pointer ${
+          layout === 'grid' ? 'h-[300px]' : 'h-auto'
+        }`}
+        onClick={() => fetch(`/api/media/${media.id}/click`, { method: 'POST' }).catch(() => {})}
+      >
         <div 
           className={`relative cursor-pointer ${
             layout === 'grid' ? 'h-full' : 'h-32'

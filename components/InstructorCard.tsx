@@ -22,8 +22,11 @@ export function InstructorCard({ instructor }: InstructorCardProps) {
 
   return (
     <>
-      <Card className="relative overflow-hidden group cursor-pointer h-[300px] sm:h-[400px]">
-        <div 
+      <Card
+        className="relative overflow-hidden group cursor-pointer h-[300px] sm:h-[400px]"
+        onClick={() => fetch(`/api/instructors/${instructor.id}/click`, { method: 'POST' }).catch(() => {})}
+      >
+        <div
           className="relative h-full cursor-pointer"
           onClick={handleImageClick}
         >

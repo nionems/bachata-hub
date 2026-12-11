@@ -220,7 +220,7 @@ function AdminDashboardContent() {
   // Check for tab query parameter on mount and when searchParams change
   useEffect(() => {
     const tab = searchParams?.get('tab')
-    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events', 'school-analytics'].includes(tab)) {
+    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events', 'school-analytics', 'instructor-analytics', 'dj-analytics', 'media-analytics'].includes(tab)) {
       setActiveTab(tab)
       // If refresh parameter is present, force refresh the data
       if (searchParams?.get('refresh') === 'true') {
@@ -1367,7 +1367,10 @@ function AdminDashboardContent() {
     { id: 'users', label: 'Community Users' },
     { id: 'notifications', label: 'Notifications' },
     { id: 'featured-events', label: '🔥 Hot Events' },
-    { id: 'school-analytics', label: '📊 School Clicks' }
+    { id: 'school-analytics', label: '📊 School Clicks' },
+    { id: 'instructor-analytics', label: '📊 Teacher Clicks' },
+    { id: 'dj-analytics', label: '📊 DJ Clicks' },
+    { id: 'media-analytics', label: '📊 Media Clicks' },
   ]
 
   const EventCard = ({ event }: { event: Event }) => (
@@ -1850,6 +1853,174 @@ function AdminDashboardContent() {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-gray-400 text-xs">{updatedAt}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
+
+  function InstructorAnalyticsTab({ instructors }: { instructors: any[] }) {
+    const sorted = [...instructors].sort((a, b) => (b.clickCount ?? 0) - (a.clickCount ?? 0))
+    const total = sorted.reduce((sum, s) => sum + (s.clickCount ?? 0), 0)
+    return (
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">Teacher Click Analytics</h2>
+          <span className="text-sm text-gray-500">{sorted.length} teachers · {total} total clicks</span>
+        </div>
+        <div className="bg-white rounded-xl shadow overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">#</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Teacher</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Location</th>
+                <th className="text-right px-4 py-3 font-semibold text-gray-600">Clicks</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {sorted.map((item, i) => {
+                const clicks = item.clickCount ?? 0
+                const pct = total > 0 ? Math.round((clicks / total) * 100) : 0
+                return (
+                  <tr key={item.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3 text-gray-400 font-mono">{i + 1}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {item.imageUrl && <img src={item.imageUrl} alt={item.name} className="w-8 h-8 rounded object-cover flex-shrink-0" />}
+                        <p className="font-medium text-gray-800">{item.name}</p>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-gray-500">{item.location || item.city || '—'}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex flex-col items-end gap-1">
+                        <span className={`font-bold ${clicks > 0 ? 'text-indigo-700' : 'text-gray-300'}`}>{clicks}</span>
+                        {total > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                            </div>
+                            <span className="text-xs text-gray-400">{pct}%</span>
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
+
+  function DJAnalyticsTab({ djs }: { djs: any[] }) {
+    const sorted = [...djs].sort((a, b) => (b.clickCount ?? 0) - (a.clickCount ?? 0))
+    const total = sorted.reduce((sum, s) => sum + (s.clickCount ?? 0), 0)
+    return (
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">DJ Click Analytics</h2>
+          <span className="text-sm text-gray-500">{sorted.length} DJs · {total} total clicks</span>
+        </div>
+        <div className="bg-white rounded-xl shadow overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">#</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">DJ</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Location</th>
+                <th className="text-right px-4 py-3 font-semibold text-gray-600">Clicks</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {sorted.map((item, i) => {
+                const clicks = item.clickCount ?? 0
+                const pct = total > 0 ? Math.round((clicks / total) * 100) : 0
+                return (
+                  <tr key={item.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3 text-gray-400 font-mono">{i + 1}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {item.imageUrl && <img src={item.imageUrl} alt={item.name} className="w-8 h-8 rounded object-cover flex-shrink-0" />}
+                        <p className="font-medium text-gray-800">{item.name}</p>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-gray-500">{item.location || item.city || '—'}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex flex-col items-end gap-1">
+                        <span className={`font-bold ${clicks > 0 ? 'text-indigo-700' : 'text-gray-300'}`}>{clicks}</span>
+                        {total > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                            </div>
+                            <span className="text-xs text-gray-400">{pct}%</span>
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
+
+  function MediaAnalyticsTab({ mediaItems }: { mediaItems: any[] }) {
+    const sorted = [...mediaItems].sort((a, b) => (b.clickCount ?? 0) - (a.clickCount ?? 0))
+    const total = sorted.reduce((sum, s) => sum + (s.clickCount ?? 0), 0)
+    return (
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">Media Click Analytics</h2>
+          <span className="text-sm text-gray-500">{sorted.length} items · {total} total clicks</span>
+        </div>
+        <div className="bg-white rounded-xl shadow overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">#</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Media</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Type</th>
+                <th className="text-right px-4 py-3 font-semibold text-gray-600">Clicks</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {sorted.map((item, i) => {
+                const clicks = item.clickCount ?? 0
+                const pct = total > 0 ? Math.round((clicks / total) * 100) : 0
+                return (
+                  <tr key={item.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3 text-gray-400 font-mono">{i + 1}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {item.imageUrl && <img src={item.imageUrl} alt={item.name} className="w-8 h-8 rounded object-cover flex-shrink-0" />}
+                        <p className="font-medium text-gray-800">{item.name || item.title || '—'}</p>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-gray-500 capitalize">{item.type || '—'}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex flex-col items-end gap-1">
+                        <span className={`font-bold ${clicks > 0 ? 'text-indigo-700' : 'text-gray-300'}`}>{clicks}</span>
+                        {total > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                            </div>
+                            <span className="text-xs text-gray-400">{pct}%</span>
+                          </div>
+                        )}
+                      </div>
+                    </td>
                   </tr>
                 )
               })}
@@ -3110,6 +3281,18 @@ function AdminDashboardContent() {
 
         {activeTab === 'school-analytics' && (
           <SchoolAnalyticsTab schools={schools} />
+        )}
+
+        {activeTab === 'instructor-analytics' && (
+          <InstructorAnalyticsTab instructors={instructors} />
+        )}
+
+        {activeTab === 'dj-analytics' && (
+          <DJAnalyticsTab djs={djs} />
+        )}
+
+        {activeTab === 'media-analytics' && (
+          <MediaAnalyticsTab mediaItems={mediaList} />
         )}
       </div>
 
