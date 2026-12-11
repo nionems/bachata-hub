@@ -48,7 +48,7 @@ function detectState(location: string): string {
   return ''
 }
 
-function makeCalEventId(title: string, start: string): string {
+export function makeCalEventId(title: string, start: string): string {
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24).replace(/-$/, '')
   const date = start.slice(0, 10).replace(/-/g, '')
   return `cal_${slug}_${date}`

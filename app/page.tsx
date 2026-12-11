@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { headers } from 'next/headers'
 import { Calendar, MapPin, ChevronRight, ShoppingBag, School, Users, Music } from 'lucide-react'
 import { getWeekEvents } from './actions/calendar-events'
+import { makeCalEventId } from '@/lib/calendar-events'
 import { getDb } from '@/lib/firebase-admin'
 import { School as SchoolType } from '@/types/school'
 import { CopyCodeButton } from '@/components/home/CopyCodeButton'
@@ -74,7 +75,7 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
   }
 
   return {
-    id: ev.id || ev.iCalUID || '',
+    id: makeCalEventId(ev.summary || '', start),
     name: ev.summary || 'Bachata Event',
     date,
     time,
