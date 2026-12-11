@@ -333,8 +333,8 @@ export default async function Home() {
               { icon: <MapPin className="h-6 w-6 text-violet-500" />, label: 'Festivals', href: '/festivals', bg: 'bg-violet-100 dark:bg-violet-900/30' },
               { icon: <School className="h-6 w-6 text-amber-500" />, label: 'Schools', href: '/schools', bg: 'bg-amber-100 dark:bg-amber-900/30' },
               { icon: <Users className="h-6 w-6 text-pink-500" />, label: 'Instructors', href: '/instructors', bg: 'bg-pink-100 dark:bg-pink-900/30' },
-              { icon: <Music className="h-6 w-6 text-sky-500" />, label: 'Top 20', href: '/music', bg: 'bg-sky-100 dark:bg-sky-900/30' },
-              { icon: <ShoppingBag className="h-6 w-6 text-emerald-500" />, label: 'Shoes', href: '/shop', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+              { icon: <Music className="h-6 w-6 text-indigo-500" />, label: 'DJs', href: '/djs', bg: 'bg-indigo-100 dark:bg-indigo-900/30' },
+              { icon: <Users className="h-6 w-6 text-pink-500" />, label: 'Instructors', href: '/instructors', bg: 'bg-pink-100 dark:bg-pink-900/30' },
             ].map(({ icon, label, href, bg }) => (
               <Link
                 key={href}
