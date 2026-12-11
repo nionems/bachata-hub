@@ -1,15 +1,16 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { headers } from 'next/headers'
-import { Calendar, MapPin, ChevronRight, ShoppingBag, School, Users, Music } from 'lucide-react'
+import { Calendar, MapPin, ChevronRight, School, Users, Music2, Camera } from 'lucide-react'
 import { getWeekEvents } from './actions/calendar-events'
 import { makeCalEventId } from '@/lib/calendar-events'
 import { getDb } from '@/lib/firebase-admin'
 import { School as SchoolType } from '@/types/school'
-import { CopyCodeButton } from '@/components/home/CopyCodeButton'
+import { Instructor } from '@/types/instructor'
+import { Dj } from '@/types/dj'
 import { HomeEventCard } from '@/components/home/HomeEventCard'
 import { StickyEventBar } from '@/components/StickyEventBar'
-import { fetchAffiliateShoes } from '@/lib/shoe-affiliates'
+import { schoolToSlug } from '@/lib/school-slug'
 
 // Force dynamic so geo headers are read per-request.
 // getWeekEvents has its own in-memory cache so Calendar API calls stay low.
@@ -18,6 +19,8 @@ export const dynamic = 'force-dynamic'
 // 5-minute in-memory cache for Firestore data — avoids a cold read on every request
 const CACHE_TTL = 5 * 60 * 1000
 let _schoolsCache: SchoolType[] | null = null; let _schoolsCacheAt = 0
+let _instructorsCache: Instructor[] | null = null; let _instructorsCacheAt = 0
+let _djsCache: Dj[] | null = null; let _djsCacheAt = 0
 
 const AU_STATES: Record<string, string> = {
   NSW: 'NSW', VIC: 'VIC', QLD: 'QLD',
@@ -117,6 +120,46 @@ async function getFeaturedSchools(userState?: string): Promise<SchoolType[]> {
   return all.slice(0, 6)
 }
 
+async function getFeaturedInstructors(userState?: string): Promise<Instructor[]> {
+  if (!_instructorsCache || Date.now() - _instructorsCacheAt >= CACHE_TTL) {
+    try {
+      const db = getDb()
+      const snap = await db.collection('instructors').get()
+      _instructorsCache = (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Instructor[])
+        .filter(i => !i.status || i.status === 'approved')
+      _instructorsCacheAt = Date.now()
+    } catch {
+      _instructorsCache = _instructorsCache ?? []
+    }
+  }
+  const all = _instructorsCache!
+  if (userState) {
+    const inState = all.filter(i => i.state === userState)
+    if (inState.length > 0) return inState.slice(0, 6)
+  }
+  return all.slice(0, 6)
+}
+
+async function getFeaturedDjs(userState?: string): Promise<Dj[]> {
+  if (!_djsCache || Date.now() - _djsCacheAt >= CACHE_TTL) {
+    try {
+      const db = getDb()
+      const snap = await db.collection('djs').get()
+      _djsCache = (snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Dj[])
+        .filter(d => !d.status || d.status === 'approved')
+      _djsCacheAt = Date.now()
+    } catch {
+      _djsCache = _djsCache ?? []
+    }
+  }
+  const all = _djsCache!
+  if (userState) {
+    const inState = all.filter(d => d.state === userState)
+    if (inState.length > 0) return inState.slice(0, 6)
+  }
+  return all.slice(0, 6)
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default async function Home() {
@@ -127,10 +170,11 @@ export default async function Home() {
   const userCity = rawCity ? decodeURIComponent(rawCity) : ''
   const userState = AU_STATES[region] ?? ''
 
-  const [rawEvents, affiliateShoes, featuredSchools, hotEventIds] = await Promise.all([
+  const [rawEvents, featuredSchools, featuredInstructors, featuredDjs, hotEventIds] = await Promise.all([
     getWeekEvents(undefined, userState || undefined).catch(() => []),
-    fetchAffiliateShoes(5),
     getFeaturedSchools(userState || undefined),
+    getFeaturedInstructors(userState || undefined),
+    getFeaturedDjs(userState || undefined),
     getHotEventIds(),
   ])
 
@@ -147,8 +191,6 @@ export default async function Home() {
     })
     .map((e: any) => formatCalEvent(e))
 
-  const DEFAULT_CODE = 'BACHATAAU'
-
   return (
     <main className="min-h-screen bg-white dark:bg-gray-950">
 
@@ -157,7 +199,7 @@ export default async function Home() {
 
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
       <section className="bg-white dark:bg-gray-950 pt-4 pb-6 border-b border-gray-100 dark:border-gray-800">
-        <div className="mx-auto max-w-4xl px-4 text-center mb-6">
+        <div className="mx-auto max-w-4xl px-4 text-center">
           <h1 className="text-3xl sm:text-5xl font-bold text-amber-900 dark:text-white mb-4 leading-tight tracking-tight">
             Australia's Bachata Guide
           </h1>
@@ -169,63 +211,19 @@ export default async function Home() {
               <Calendar className="h-4 w-4" /> Upcoming Events
             </Link>
             <Link
-              href="/bachata-shoes"
+              href="/instructors"
               className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:border-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              🥿 Bachata Shoes
+              <Users className="h-4 w-4" /> Find Instructors
+            </Link>
+            <Link
+              href="/djs"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:border-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              <Music2 className="h-4 w-4" /> Find DJs
             </Link>
           </div>
         </div>
-
-        {/* Shoes — 3 brands visible at once, scroll to see more */}
-        {(() => {
-          // Interleave brands: B0,P0,F0, B1,P1,F1, B2,P2,F2 …
-          const perBrand = 5
-          const interleaved = Array.from({ length: perBrand }, (_, i) =>
-            [affiliateShoes[i], affiliateShoes[perBrand + i], affiliateShoes[perBrand * 2 + i]]
-          ).flat().filter(Boolean)
-          return (
-            <div>
-              <div className="flex items-center justify-between px-4 mb-3 mx-auto max-w-6xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Dance Shoes</span>
-                <Link href="/bachata-shoes" className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                  See all <ChevronRight className="h-3 w-3" />
-                </Link>
-              </div>
-              <div className="flex overflow-x-auto px-4 pb-2 scrollbar-hide" style={{ scrollSnapType: 'x mandatory', gap: '8px' }}>
-                {interleaved.map((shoe, idx) => (
-                  <a
-                    key={`${shoe.brand}-${shoe.model}-${idx}`}
-                    href={shoe.affiliateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="flex-shrink-0 group"
-                    style={{ width: 'calc((100vw - 48px) / 3)', scrollSnapAlign: idx % 3 === 0 ? 'start' : 'none' }}
-                  >
-                    <div className="relative rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-1.5" style={{ aspectRatio: '1', width: '100%' }}>
-                      {shoe.image ? (
-                        <img
-                          src={shoe.image}
-                          alt={`${shoe.brand} ${shoe.model}`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <ShoppingBag className="h-6 w-6 text-gray-300" />
-                        </div>
-                      )}
-                      <span className={`absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/90 ${shoe.accentColor}`}>
-                        {shoe.brand}
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-semibold text-amber-900 dark:text-gray-100 truncate leading-tight">{shoe.model}</p>
-                    {shoe.price && <p className="text-[11px] font-bold text-emerald-600">{shoe.price}</p>}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )
-        })()}
       </section>
 
       {/* ── EVENTS THIS WEEK ───────────────────────────────────────────────── */}
@@ -255,74 +253,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── SHOES — revenue section ────────────────────────────────────────── */}
-      <section className="bg-amber-50 dark:bg-gray-900 py-10 sm:py-14 border-t border-amber-100 dark:border-gray-800">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="grid sm:grid-cols-2 gap-8 items-center">
-
-            {/* Copy */}
-            <div>
-              <span className="inline-block text-xs font-bold tracking-wider uppercase text-emerald-600 mb-3">
-                Official Bachata Shoes
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 dark:text-amber-200 mb-3 leading-tight">
-                Dance better in the right shoes
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">
-                We've curated Australia's best latin dance shoe brands — trusted by instructors and dancers nationwide.
-                Use our exclusive code for an instant discount at checkout.
-              </p>
-
-              {/* Discount code */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Your discount</span>
-                <span className="font-mono text-xl font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-gray-800 border border-dashed border-amber-300 dark:border-amber-700 px-4 py-1.5 rounded-lg tracking-wider">
-                  {DEFAULT_CODE}
-                </span>
-                <CopyCodeButton code={DEFAULT_CODE} />
-              </div>
-
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
-              >
-                <ShoppingBag className="h-4 w-4" /> Shop Bachata Shoes
-              </Link>
-            </div>
-
-            {/* Shoe cards — pick 1 per brand + 1 extra for variety */}
-            <div className="grid grid-cols-2 gap-3">
-              {[affiliateShoes[0], affiliateShoes[5], affiliateShoes[10], affiliateShoes[1]].filter(Boolean).map((shoe, idx) => (
-                <a
-                  key={`grid-${shoe.brand}-${idx}`}
-                  href={shoe.affiliateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="group bg-white dark:bg-gray-800 border border-amber-100 dark:border-gray-700 rounded-xl overflow-hidden hover:border-emerald-400 hover:shadow-sm transition-all"
-                >
-                  <div className="relative h-28 bg-amber-50 dark:bg-gray-700 overflow-hidden">
-                    {shoe.image ? (
-                      <img
-                        src={shoe.image}
-                        alt={`${shoe.brand} ${shoe.model}`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl">🥿</div>
-                    )}
-                  </div>
-                  <div className="p-3">
-                    <p className={`text-[10px] font-semibold uppercase tracking-wider mb-0.5 ${shoe.accentColor}`}>{shoe.brand}</p>
-                    <p className="text-xs font-semibold text-amber-900 dark:text-gray-100 leading-tight truncate">{shoe.model}</p>
-                    {shoe.price && <p className="text-xs font-bold text-emerald-600 mt-0.5">{shoe.price}</p>}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── EXPLORE GRID (6 cards) ─────────────────────────────────────────── */}
       <section className="py-8 sm:py-10 bg-gray-50 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-4">
@@ -333,8 +263,8 @@ export default async function Home() {
               { icon: <MapPin className="h-6 w-6 text-violet-500" />, label: 'Festivals', href: '/festivals', bg: 'bg-violet-100 dark:bg-violet-900/30' },
               { icon: <School className="h-6 w-6 text-amber-500" />, label: 'Schools', href: '/schools', bg: 'bg-amber-100 dark:bg-amber-900/30' },
               { icon: <Users className="h-6 w-6 text-pink-500" />, label: 'Instructors', href: '/instructors', bg: 'bg-pink-100 dark:bg-pink-900/30' },
-              { icon: <Music className="h-6 w-6 text-sky-500" />, label: 'Top 20', href: '/music', bg: 'bg-sky-100 dark:bg-sky-900/30' },
-              { icon: <ShoppingBag className="h-6 w-6 text-emerald-500" />, label: 'Shoes', href: '/shop', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+              { icon: <Music2 className="h-6 w-6 text-indigo-500" />, label: 'DJs', href: '/djs', bg: 'bg-indigo-100 dark:bg-indigo-900/30' },
+              { icon: <Camera className="h-6 w-6 text-rose-500" />, label: 'Media', href: '/media', bg: 'bg-rose-100 dark:bg-rose-900/30' },
             ].map(({ icon, label, href, bg }) => (
               <Link
                 key={href}
@@ -380,6 +310,76 @@ export default async function Home() {
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-amber-900 dark:text-gray-100 truncate">{school.name}</p>
                     <p className="text-xs text-gray-500 truncate">{school.location || school.state}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── INSTRUCTORS ───────────────────────────────────────────────────── */}
+      {featuredInstructors.length > 0 && (
+        <section className="py-8 sm:py-10 bg-gray-50 dark:bg-gray-900">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">
+                {userState ? `Instructors in ${userState}` : 'Bachata Instructors'}
+              </h2>
+              <Link href="/instructors" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
+                See all <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {featuredInstructors.map(instructor => (
+                <Link
+                  key={instructor.id}
+                  href={`/instructors/${schoolToSlug(instructor.name)}`}
+                  className="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-pink-400 transition-colors shadow-sm"
+                >
+                  <div className="relative h-11 w-11 rounded-full overflow-hidden flex-shrink-0 bg-pink-100 dark:bg-pink-900/30">
+                    {instructor.imageUrl && (
+                      <Image src={instructor.imageUrl} alt={instructor.name} fill className="object-cover" sizes="44px" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-amber-900 dark:text-gray-100 truncate">{instructor.name}</p>
+                    <p className="text-xs text-gray-500 truncate">{instructor.location || instructor.state}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── DJs ───────────────────────────────────────────────────────────── */}
+      {featuredDjs.length > 0 && (
+        <section className="py-8 sm:py-10">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100">
+                {userState ? `Bachata DJs in ${userState}` : 'Bachata DJs'}
+              </h2>
+              <Link href="/djs" className="text-sm font-semibold text-emerald-600 flex items-center gap-1">
+                See all <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {featuredDjs.map(dj => (
+                <Link
+                  key={dj.id}
+                  href={`/djs/${schoolToSlug(dj.name)}`}
+                  className="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-indigo-400 transition-colors shadow-sm"
+                >
+                  <div className="relative h-11 w-11 rounded-full overflow-hidden flex-shrink-0 bg-indigo-100 dark:bg-indigo-900/30">
+                    {dj.imageUrl && (
+                      <Image src={dj.imageUrl} alt={dj.name} fill className="object-cover" sizes="44px" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-amber-900 dark:text-gray-100 truncate">{dj.name}</p>
+                    <p className="text-xs text-gray-500 truncate">{dj.location || dj.state}</p>
                   </div>
                 </Link>
               ))}
