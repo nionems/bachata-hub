@@ -16,22 +16,6 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
   const [isCommentExpanded, setIsCommentExpanded] = useState(false)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
 
-  // Debug logging
-  console.log('SchoolViewCard data:', {
-    name: school.name,
-    instagramUrl: school.instagramUrl,
-    facebookUrl: school.facebookUrl,
-    website: school.website
-  })
-  
-  // Log if social media links exist
-  if (school.instagramUrl || school.facebookUrl) {
-    console.log('School has social media links:', school.name, {
-      instagram: school.instagramUrl,
-      facebook: school.facebookUrl
-    })
-  }
-
   const handleImageClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (school.imageUrl) {
@@ -41,17 +25,23 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
 
   return (
     <>
-      <Card className="relative overflow-hidden group cursor-pointer h-[300px]">
-        <div 
+      <Card className="relative overflow-hidden group cursor-pointer h-[280px] sm:h-[320px]">
+        <div
           className="relative h-full cursor-pointer"
           onClick={handleImageClick}
         >
-          <img
-            src={school.imageUrl}
-            alt={school.name}
-            className="object-cover w-full h-full transition-transform hover:scale-102"
-          />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+          {school.imageUrl ? (
+            <img
+              src={school.imageUrl}
+              alt={school.name}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-emerald-800 to-emerald-600 flex items-center justify-center">
+              <span className="text-white/60 text-4xl">🎵</span>
+            </div>
+          )}
+          <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
           
 
           

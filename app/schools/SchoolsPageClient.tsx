@@ -67,15 +67,10 @@ export default function SchoolsPage({ initialData = [], userState = '', userCity
       setIsLoading(true)
       setError(null)
       try {
-        console.log('Fetching schools from API...')
         const response = await fetch('/api/schools')
         if (!response.ok) throw new Error('Failed to fetch schools')
         const schoolsList = await response.json()
-        
-        console.log('Fetched schools from API:', schoolsList.length)
-        console.log('Sample school data:', schoolsList[0])
-        console.log('Schools with social media:', schoolsList.filter((s: School) => s.instagramUrl || s.facebookUrl).map((s: School) => ({name: s.name, instagram: s.instagramUrl, facebook: s.facebookUrl})))
-        
+
         // Sort schools alphabetically by name
         const sortedSchools = schoolsList.sort((a: School, b: School) => 
           a.name.localeCompare(b.name)
