@@ -1618,6 +1618,10 @@ function AdminDashboardContent() {
               {school.status === 'approved' ? 'Approved' : school.status === 'rejected' ? 'Rejected' : 'Pending'}
             </span>
           </p>
+          <p className="text-gray-600">
+            <span className="font-medium">👆 Clicks:</span>{' '}
+            <span className="font-semibold text-indigo-700">{(school as any).clickCount ?? 0}</span>
+          </p>
         </div>
 
         {/* Action Buttons */}

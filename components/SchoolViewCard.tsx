@@ -28,7 +28,12 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
   return (
     <>
       <Card className="relative overflow-hidden group cursor-pointer h-[280px] sm:h-[320px]">
-        <Link href={`/schools/${schoolToSlug(school.name)}`} className="absolute inset-0 z-10" aria-label={`View ${school.name}`} />
+        <Link
+          href={`/schools/${schoolToSlug(school.name)}`}
+          className="absolute inset-0 z-10"
+          aria-label={`View ${school.name}`}
+          onClick={() => fetch(`/api/schools/${school.id}/click`, { method: 'POST' }).catch(() => {})}
+        />
         <div
           className="relative h-full cursor-pointer"
           onClick={handleImageClick}
