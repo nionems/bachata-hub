@@ -139,6 +139,7 @@ const nextConfig = {
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https:",
               "connect-src 'self' https:",
+              "frame-src 'self' https://calendar.google.com",
               "frame-ancestors 'self'",
             ].join('; ')
           },
