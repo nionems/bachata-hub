@@ -77,27 +77,29 @@ export const metadata: Metadata = {
     title: 'Bachata Hub',
     startupImage: [
       {
-        url: '/favicon.ico',
+        url: '/icons/homescreenIcon/bachata_icon_384x384.png',
         media: '(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)'
       },
       {
-        url: '/favicon.ico',
+        url: '/icons/homescreenIcon/bachata_icon_384x384.png',
         media: '(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)'
       },
       {
-        url: '/favicon.ico',
+        url: '/icons/homescreenIcon/bachata_icon_512x512.png',
         media: '(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)'
       }
     ]
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '192x192', type: 'image/x-icon' }
+      { url: '/icons/homescreenIcon/bachata_icon_192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/homescreenIcon/bachata_icon_512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
-      { url: '/favicon.ico', sizes: '192x192', type: 'image/x-icon' }
+      { url: '/icons/homescreenIcon/bachata_icon_152x152.png', sizes: '152x152', type: 'image/png' },
+      { url: '/icons/homescreenIcon/bachata_icon_192x192.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico'
+    shortcut: '/icons/homescreenIcon/bachata_icon_192x192.png',
   },
 }
 
@@ -126,8 +128,8 @@ export default function RootLayout({
         <link rel="preload" href="/images/BACHATA.AU (13).png" as="image" />
         <link rel="preload" href="/images/placeholder.svg" as="image" />
         <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-        <link rel="apple-touch-icon" href="/favicon.ico?v=2" />
-        <link rel="mask-icon" href="/favicon.ico?v=2" />
+        <link rel="apple-touch-icon" sizes="152x152" href="/icons/homescreenIcon/bachata_icon_152x152.png" />
+        <link rel="apple-touch-icon" sizes="192x192" href="/icons/homescreenIcon/bachata_icon_192x192.png" />
         <meta name="msapplication-TileImage" content="/favicon.ico?v=2" />
         <meta name="msapplication-TileColor" content="#ffffff" />
         <meta name="theme-color" content="#ffffff" />

@@ -1,18 +1,95 @@
 {
-  "name": "Bachata.au",
-  "short_name": "Bachata",
-  "description": "Your Bachata Guide in Australia",
+  "name": "Bachata Hub Australia",
+  "short_name": "Bachata.au",
+  "description": "Events, schools, instructors and DJs across Australia",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#ffffff",
   "orientation": "portrait",
+  "scope": "/",
+  "lang": "en-AU",
+  "categories": ["sports", "lifestyle", "entertainment"],
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "192x192",
-      "type": "image/x-icon",
+      "src": "/icons/homescreenIcon/bachata_icon_72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/homescreenIcon/bachata_icon_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/rounded/bachata_icon_192x192_rounded.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/rounded/bachata_icon_512x512_rounded.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Events",
+      "short_name": "Events",
+      "url": "/events",
+      "icons": [{ "src": "/icons/homescreenIcon/bachata_icon_96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Schools",
+      "short_name": "Schools",
+      "url": "/schools",
+      "icons": [{ "src": "/icons/homescreenIcon/bachata_icon_96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Instructors",
+      "short_name": "Instructors",
+      "url": "/instructors",
+      "icons": [{ "src": "/icons/homescreenIcon/bachata_icon_96x96.png", "sizes": "96x96" }]
     }
   ]
-} 
+}
