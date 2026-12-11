@@ -5,6 +5,7 @@ import { MapPin, Instagram, Facebook, Mail, ArrowLeft, DollarSign } from 'lucide
 import { getDb } from '@/lib/firebase-admin'
 import { Instructor } from '@/types/instructor'
 import { schoolToSlug } from '@/lib/school-slug'
+import { BookingEnquiryForm } from '@/components/BookingEnquiryForm'
 
 export const revalidate = 300
 
@@ -202,16 +203,16 @@ export default async function InstructorPage({ params }: { params: { slug: strin
                 <p className="text-gray-600 text-sm">{instructor.location}, {instructor.state}, Australia</p>
               </div>
 
+              {/* Booking enquiry form */}
+              <BookingEnquiryForm
+                entityId={instructor.id}
+                entityType="instructor"
+                entityName={instructor.name}
+              />
+
               {/* CTA */}
-              <div className="bg-purple-600 rounded-xl p-5 text-white">
-                <h2 className="font-semibold mb-1">Are you this instructor?</h2>
-                <p className="text-white/80 text-sm mb-3">Update your profile or add more details.</p>
-                <Link
-                  href="/community"
-                  className="block w-full text-center bg-white text-purple-700 font-semibold text-sm py-2 rounded-lg hover:bg-purple-50 transition-colors"
-                >
-                  Contact Us
-                </Link>
+              <div className="bg-purple-50 rounded-xl p-4 border border-purple-100 text-center">
+                <p className="text-purple-700 text-xs">Are you this instructor? <Link href="/community" className="font-semibold underline">Contact us</Link> to update your profile.</p>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { MapPin, Instagram, Facebook, Music, ArrowLeft } from 'lucide-react'
 import { getDb } from '@/lib/firebase-admin'
 import { Dj } from '@/types/dj'
 import { schoolToSlug } from '@/lib/school-slug'
+import { BookingEnquiryForm } from '@/components/BookingEnquiryForm'
 
 export const revalidate = 300
 
@@ -190,16 +191,16 @@ export default async function DJPage({ params }: { params: { slug: string } }) {
                 <p className="text-gray-600 text-sm">{dj.location}, {dj.state}, Australia</p>
               </div>
 
+              {/* Booking enquiry form */}
+              <BookingEnquiryForm
+                entityId={dj.id}
+                entityType="dj"
+                entityName={dj.name}
+              />
+
               {/* CTA */}
-              <div className="bg-indigo-600 rounded-xl p-5 text-white">
-                <h2 className="font-semibold mb-1">Are you this DJ?</h2>
-                <p className="text-white/80 text-sm mb-3">Update your profile or add more details.</p>
-                <Link
-                  href="/community"
-                  className="block w-full text-center bg-white text-indigo-700 font-semibold text-sm py-2 rounded-lg hover:bg-indigo-50 transition-colors"
-                >
-                  Contact Us
-                </Link>
+              <div className="bg-indigo-50 rounded-xl p-4 border border-indigo-100 text-center">
+                <p className="text-indigo-700 text-xs">Are you this DJ? <Link href="/community" className="font-semibold underline">Contact us</Link> to update your profile.</p>
               </div>
             </div>
           </div>

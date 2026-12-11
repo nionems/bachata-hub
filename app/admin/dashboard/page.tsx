@@ -220,7 +220,7 @@ function AdminDashboardContent() {
   // Check for tab query parameter on mount and when searchParams change
   useEffect(() => {
     const tab = searchParams?.get('tab')
-    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events', 'school-analytics', 'instructor-analytics', 'dj-analytics', 'media-analytics'].includes(tab)) {
+    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events', 'school-analytics', 'instructor-analytics', 'dj-analytics', 'media-analytics', 'enquiries'].includes(tab)) {
       setActiveTab(tab)
       // If refresh parameter is present, force refresh the data
       if (searchParams?.get('refresh') === 'true') {
@@ -1371,6 +1371,7 @@ function AdminDashboardContent() {
     { id: 'instructor-analytics', label: '📊 Teacher Clicks' },
     { id: 'dj-analytics', label: '📊 DJ Clicks' },
     { id: 'media-analytics', label: '📊 Media Clicks' },
+    { id: 'enquiries', label: '📩 Enquiries' },
   ]
 
   const EventCard = ({ event }: { event: Event }) => (
@@ -2027,6 +2028,74 @@ function AdminDashboardContent() {
             </tbody>
           </table>
         </div>
+      </div>
+    )
+  }
+
+  function EnquiriesTab() {
+    const [enquiries, setEnquiries] = useState<any[]>([])
+    const [loading, setLoading] = useState(true)
+    const [filter, setFilter] = useState<'all' | 'instructor' | 'dj' | 'media'>('all')
+
+    useEffect(() => {
+      fetch('/api/enquiries', { credentials: 'include' })
+        .then(r => r.json())
+        .then(data => { setEnquiries(Array.isArray(data) ? data : []); setLoading(false) })
+        .catch(() => setLoading(false))
+    }, [])
+
+    const filtered = filter === 'all' ? enquiries : enquiries.filter(e => e.entityType === filter)
+
+    const typeLabel: Record<string, string> = {
+      instructor: '💃 Instructor',
+      dj: '🎧 DJ',
+      media: '📸 Media',
+    }
+
+    return (
+      <div>
+        <div className="flex flex-wrap justify-between items-center mb-4 gap-3">
+          <h2 className="text-xl font-semibold">Booking Enquiries</h2>
+          <div className="flex gap-2">
+            {(['all', 'instructor', 'dj', 'media'] as const).map(f => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${filter === f ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+              >
+                {f === 'all' ? 'All' : typeLabel[f]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="text-gray-500 text-sm p-4">Loading…</div>
+        ) : filtered.length === 0 ? (
+          <div className="bg-white rounded-xl p-8 shadow-sm text-center text-gray-400">No enquiries yet.</div>
+        ) : (
+          <div className="space-y-3">
+            {filtered.map(enq => (
+              <div key={enq.id} className="bg-white rounded-xl shadow-sm p-5">
+                <div className="flex flex-wrap justify-between gap-2 mb-2">
+                  <div>
+                    <span className="text-xs font-medium text-gray-500 mr-2">{typeLabel[enq.entityType] ?? enq.entityType}</span>
+                    <span className="font-semibold text-gray-800">{enq.entityName}</span>
+                  </div>
+                  <span className="text-xs text-gray-400">{new Date(enq.createdAt).toLocaleString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm mb-3">
+                  <div><span className="text-gray-500">From:</span> <span className="font-medium">{enq.name}</span></div>
+                  <div><span className="text-gray-500">Email:</span> <a href={`mailto:${enq.email}`} className="text-indigo-600 hover:underline">{enq.email}</a></div>
+                  {enq.phone && <div><span className="text-gray-500">Phone:</span> {enq.phone}</div>}
+                  {enq.eventType && <div><span className="text-gray-500">Event type:</span> {enq.eventType}</div>}
+                  {enq.eventDate && <div><span className="text-gray-500">Date:</span> {enq.eventDate}</div>}
+                </div>
+                <div className="bg-gray-50 rounded-lg px-4 py-3 text-sm text-gray-700 whitespace-pre-line">{enq.message}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     )
   }
@@ -3293,6 +3362,10 @@ function AdminDashboardContent() {
 
         {activeTab === 'media-analytics' && (
           <MediaAnalyticsTab mediaItems={mediaList} />
+        )}
+
+        {activeTab === 'enquiries' && (
+          <EnquiriesTab />
         )}
       </div>
 
