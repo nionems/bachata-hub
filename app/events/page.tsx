@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import EventsPageContent from './EventsPageClient'
+import { getCalendarEvents } from '@/lib/calendar-cache'
 
 export const metadata: Metadata = {
   title: 'Bachata Events in Australia - Classes, Socials & Festivals',
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default function EventsPage() {
-  return <EventsPageContent />
+export default async function EventsPage() {
+  const initialEvents = await getCalendarEvents()
+  return <EventsPageContent initialEvents={initialEvents} />
 }

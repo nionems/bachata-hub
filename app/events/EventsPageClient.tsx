@@ -8,6 +8,7 @@ import { ContactForm } from "@/components/ContactForm"
 import { EventSubmissionForm } from "@/components/EventSubmissionForm"
 import CalendarMenu from "@/components/calendar-menu"
 import { LoadingSpinner } from '@/components/loading-spinner'
+import type { UpcomingCalendarEvent } from '@/lib/calendar-events'
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useGeolocation } from '@/hooks/useGeolocation'
@@ -160,7 +161,7 @@ function buildCalUrl(event: CalEvent): string {
 
 function mapRawToCalEvent(raw: any): CalEvent {
   const desc = raw.description || ''
-  const imageUrl = extractDriveImageUrl(desc)
+  const imageUrl = raw.imageUrl || extractDriveImageUrl(desc)
   const startTime = raw.start?.includes('T') ? formatTime(raw.start) : ''
   const endTime = raw.end?.includes('T') ? formatTime(raw.end) : ''
   return {
@@ -187,13 +188,14 @@ const AT_THE_DOOR = ['bachateame', 'salsachata']
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-interface Props { defaultCity?: string }
+interface Props { defaultCity?: string; initialEvents?: UpcomingCalendarEvent[] }
 
-export default function EventsPageContent({ defaultCity }: Props) {
-  const [rawEvents, setRawEvents] = useState<CalEvent[]>([])
+export default function EventsPageContent({ defaultCity, initialEvents }: Props) {
+  const preloaded = initialEvents ? initialEvents.map(mapRawToCalEvent) : []
+  const [rawEvents, setRawEvents] = useState<CalEvent[]>(preloaded)
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
   const [goingCounts, setGoingCounts] = useState<Record<string, number>>({})
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(preloaded.length === 0)
   const [error, setError] = useState<string | null>(null)
   const [selectedImage, setSelectedImage] = useState<{ url: string; title: string } | null>(null)
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
@@ -261,17 +263,20 @@ export default function EventsPageContent({ defaultCity }: Props) {
     const fetchEvents = async () => {
       setError(null)
 
-      // Show stale cache instantly for repeat visitors
-      try {
-        const raw = localStorage.getItem('bachata_cal_events_v3')
-        if (raw) {
-          const { data, ts } = JSON.parse(raw)
-          if (Date.now() - ts < 2 * 60 * 1000) {
-            setRawEvents(data)
-            setIsLoading(false)
+      // If server already pre-loaded events, show them immediately.
+      // For repeat visitors also check localStorage as fallback.
+      if (preloaded.length === 0) {
+        try {
+          const raw = localStorage.getItem('bachata_cal_events_v4')
+          if (raw) {
+            const { data, ts } = JSON.parse(raw)
+            if (Date.now() - ts < 10 * 60 * 1000) {
+              setRawEvents(data)
+              setIsLoading(false)
+            }
           }
-        }
-      } catch {}
+        } catch {}
+      }
 
       try {
         const res = await fetch('/api/calendar/upcoming')
@@ -281,7 +286,7 @@ export default function EventsPageContent({ defaultCity }: Props) {
         setRawEvents(events)
         setIsLoading(false)
         try {
-          localStorage.setItem('bachata_cal_events_v3', JSON.stringify({ data: events, ts: Date.now() }))
+          localStorage.setItem('bachata_cal_events_v4', JSON.stringify({ data: events, ts: Date.now() }))
         } catch {}
 
         // Fetch cumulative like/going counts (keyed by canonical ID)
