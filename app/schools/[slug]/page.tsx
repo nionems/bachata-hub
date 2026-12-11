@@ -5,6 +5,7 @@ import { MapPin, Globe, Instagram, Facebook, ArrowLeft, Star } from 'lucide-reac
 import { getDb } from '@/lib/firebase-admin'
 import { School } from '@/types/school'
 import { schoolToSlug } from '@/lib/school-slug'
+import { safeJsonLd } from '@/lib/json-ld'
 
 export const revalidate = 300
 
@@ -71,7 +72,7 @@ export default async function SchoolPage({ params }: { params: { slug: string } 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
 
       <div className="min-h-screen bg-gray-50">
         {/* Hero */}

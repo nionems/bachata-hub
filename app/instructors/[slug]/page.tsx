@@ -6,6 +6,7 @@ import { getDb } from '@/lib/firebase-admin'
 import { Instructor } from '@/types/instructor'
 import { schoolToSlug } from '@/lib/school-slug'
 import { BookingEnquiryForm } from '@/components/BookingEnquiryForm'
+import { safeJsonLd } from '@/lib/json-ld'
 
 export const revalidate = 300
 
@@ -71,7 +72,7 @@ export default async function InstructorPage({ params }: { params: { slug: strin
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
 
       <div className="min-h-screen bg-gray-50">
         {/* Hero */}
