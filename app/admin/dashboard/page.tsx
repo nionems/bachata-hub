@@ -220,7 +220,7 @@ function AdminDashboardContent() {
   // Check for tab query parameter on mount and when searchParams change
   useEffect(() => {
     const tab = searchParams?.get('tab')
-    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events'].includes(tab)) {
+    if (tab && ['schools', 'events', 'festivals', 'instructors', 'djs', 'competitions', 'shops', 'accommodations', 'media', 'users', 'featured-events', 'school-analytics'].includes(tab)) {
       setActiveTab(tab)
       // If refresh parameter is present, force refresh the data
       if (searchParams?.get('refresh') === 'true') {
@@ -1366,7 +1366,8 @@ function AdminDashboardContent() {
     { id: 'submissions', label: 'Email Submissions' },
     { id: 'users', label: 'Community Users' },
     { id: 'notifications', label: 'Notifications' },
-    { id: 'featured-events', label: '🔥 Hot Events' }
+    { id: 'featured-events', label: '🔥 Hot Events' },
+    { id: 'school-analytics', label: '📊 School Clicks' }
   ]
 
   const EventCard = ({ event }: { event: Event }) => (
@@ -1791,6 +1792,73 @@ function AdminDashboardContent() {
 
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>
   if (isLoading) return <div className="p-4">Loading...</div>
+
+  function SchoolAnalyticsTab({ schools }: { schools: any[] }) {
+    const sorted = [...schools].sort((a, b) => (b.clickCount ?? 0) - (a.clickCount ?? 0))
+    const total = sorted.reduce((sum, s) => sum + (s.clickCount ?? 0), 0)
+
+    return (
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">School Click Analytics</h2>
+          <span className="text-sm text-gray-500">{sorted.length} schools · {total} total clicks</span>
+        </div>
+        <div className="bg-white rounded-xl shadow overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">#</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">School</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Location</th>
+                <th className="text-right px-4 py-3 font-semibold text-gray-600">Clicks</th>
+                <th className="text-left px-4 py-3 font-semibold text-gray-600">Last Updated</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {sorted.map((school, i) => {
+                const clicks = school.clickCount ?? 0
+                const pct = total > 0 ? Math.round((clicks / total) * 100) : 0
+                const updatedAt = school.updatedAt
+                  ? new Date(school.updatedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                  : '—'
+                return (
+                  <tr key={school.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3 text-gray-400 font-mono">{i + 1}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {school.imageUrl && (
+                          <img src={school.imageUrl} alt={school.name} className="w-8 h-8 rounded object-cover flex-shrink-0" />
+                        )}
+                        <div>
+                          <p className="font-medium text-gray-800">{school.name}</p>
+                          <p className="text-xs text-gray-400">{school.state}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-gray-500">{school.location}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex flex-col items-end gap-1">
+                        <span className={`font-bold ${clicks > 0 ? 'text-indigo-700' : 'text-gray-300'}`}>{clicks}</span>
+                        {total > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                            </div>
+                            <span className="text-xs text-gray-400">{pct}%</span>
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-gray-400 text-xs">{updatedAt}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
 
   function FeaturedEventsTab() {
     const [calEvents, setCalEvents] = useState<{ id: string; title: string; start: string; imageUrl?: string }[]>([])
@@ -3038,6 +3106,10 @@ function AdminDashboardContent() {
 
         {activeTab === 'featured-events' && (
           <FeaturedEventsTab />
+        )}
+
+        {activeTab === 'school-analytics' && (
+          <SchoolAnalyticsTab schools={schools} />
         )}
       </div>
 
