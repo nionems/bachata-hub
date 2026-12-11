@@ -1,7 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-// Force dynamic rendering for this route
 export const dynamic = 'force-dynamic'
+
+const ALLOWED_HOSTS = [
+  'drive.google.com',
+  'lh3.googleusercontent.com',
+  'res.cloudinary.com',
+  'scontent.cdninstagram.com',
+  'scontent-syd2-1.cdninstagram.com',
+  'firebasestorage.googleapis.com',
+  'storage.googleapis.com',
+  'images.unsplash.com',
+]
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,7 +20,21 @@ export async function GET(request: NextRequest) {
       return new NextResponse('Missing URL parameter', { status: 400 })
     }
 
-    console.log('Proxying image URL:', url)
+    let parsed: URL
+    try {
+      parsed = new URL(url)
+    } catch {
+      return new NextResponse('Invalid URL', { status: 400 })
+    }
+
+    if (parsed.protocol !== 'https:') {
+      return new NextResponse('Only HTTPS URLs allowed', { status: 400 })
+    }
+
+    const allowed = ALLOWED_HOSTS.some(h => parsed.hostname === h || parsed.hostname.endsWith('.' + h))
+    if (!allowed) {
+      return new NextResponse('URL not allowed', { status: 403 })
+    }
 
     const response = await fetch(url, {
       headers: {

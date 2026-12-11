@@ -78,8 +78,7 @@ function bestImage(images: string[], baseUrl: string): string {
 
 export async function POST(request: Request) {
   const adminSession = cookies().get('admin_session')
-  const isDev = process.env.NODE_ENV !== 'production'
-  if (!isDev && adminSession?.value !== 'true') {
+  if (adminSession?.value !== 'true') {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

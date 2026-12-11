@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { collection, addDoc, getDocs, query, orderBy } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
 
@@ -78,6 +79,8 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
+  const adminSession = cookies().get('admin_session')
+  if (adminSession?.value !== 'true') return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     // Fetch from pending_items, shops, and instructors collections
     const [pendingItemsSnapshot, shopsSnapshot, instructorsSnapshot] = await Promise.all([

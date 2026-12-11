@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
 
 interface FestivalData {
@@ -24,6 +25,8 @@ interface FestivalData {
 }
 
 export async function GET() {
+  const adminSession = cookies().get('admin_session')
+  if (adminSession?.value !== 'true') return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const db = getDb()
     const festivalsRef = db.collection('festivals')

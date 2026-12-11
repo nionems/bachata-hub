@@ -10,8 +10,7 @@ const CACHE_TTL = 30 * 60 * 1000 // 30 min
 
 export async function GET() {
   const adminSession = cookies().get('admin_session')
-  const isDev = process.env.NODE_ENV !== 'production'
-  if (!isDev && adminSession?.value !== 'true') {
+  if (adminSession?.value !== 'true') {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { v2 as cloudinary } from 'cloudinary'
 
 // Configure Cloudinary
@@ -12,7 +13,8 @@ cloudinary.config({
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 
 export async function POST(request: Request) {
-  console.log("Received POST request to /api/upload")
+  const adminSession = cookies().get('admin_session')
+  if (adminSession?.value !== 'true') return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const formData = await request.formData()
     const file = formData.get('file') as File | null

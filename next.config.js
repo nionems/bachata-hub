@@ -47,8 +47,12 @@ const nextConfig = {
         hostname: 'cdn.shopify.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'firebasestorage.googleapis.com',
+        pathname: '/**',
+      },
     ],
-    domains: ['firebasestorage.googleapis.com'],
     // Reduced from 7 to 4 device sizes to minimize variants
     deviceSizes: [640, 828, 1200, 1920],
     // Reduced from 8 to 4 image sizes to minimize variants
@@ -126,6 +130,18 @@ const nextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=(self)'
           },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' https://fonts.gstatic.com",
+              "img-src 'self' data: https:",
+              "connect-src 'self' https:",
+              "frame-ancestors 'self'",
+            ].join('; ')
+          },
         ],
       },
       // In production, chunks have content hashes so immutable caching is safe.
@@ -173,8 +189,9 @@ const nextConfig = {
         ],
       },
       {
-        // API routes - no cache for dynamic content
-        source: '/api/:path*',
+        // API routes - no cache by default (individual routes set their own cache headers)
+        // Excludes /api/calendar/upcoming which sets s-maxage for CDN caching
+        source: '/api/((?!calendar/upcoming).*)',
         headers: [
           {
             key: 'Cache-Control',

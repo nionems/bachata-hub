@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
 import bcrypt from 'bcryptjs'
 
 export async function POST(request: Request) {
+  const adminSession = cookies().get('admin_session')
+  if (adminSession?.value !== 'true') return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { currentPassword, newPassword } = await request.json()
 
