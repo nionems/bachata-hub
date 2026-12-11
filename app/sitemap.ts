@@ -1,9 +1,22 @@
 import { MetadataRoute } from 'next'
+import { getDb } from '@/lib/firebase-admin'
+import { schoolToSlug } from '@/lib/school-slug'
 
 const CITIES = ['sydney', 'melbourne', 'brisbane', 'gold-coast', 'perth', 'adelaide', 'canberra', 'darwin', 'hobart']
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://bachata.au'
+
+  let schoolSlugs: string[] = []
+  try {
+    const db = getDb()
+    const snap = await db.collection('schools').get()
+    schoolSlugs = snap.docs
+      .map(doc => doc.data())
+      .filter((s: any) => !s.status || s.status === 'approved')
+      .map((s: any) => schoolToSlug(s.name as string))
+  } catch {}
+
 
   return [
     {
@@ -97,5 +110,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    // Individual school pages
+    ...schoolSlugs.map(slug => ({
+      url: `${baseUrl}/schools/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+    })),
   ]
 } 

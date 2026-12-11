@@ -3,7 +3,9 @@
 import { Card } from "@/components/ui/card"
 import { MapPin, ChevronDown, ChevronUp, X, Instagram, Facebook, Globe, Heart } from "lucide-react"
 import { useState } from "react"
+import Link from "next/link"
 import { School } from "@/types/school"
+import { schoolToSlug } from "@/lib/school-slug"
 
 interface SchoolViewCardProps {
   school: School
@@ -26,6 +28,7 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
   return (
     <>
       <Card className="relative overflow-hidden group cursor-pointer h-[280px] sm:h-[320px]">
+        <Link href={`/schools/${schoolToSlug(school.name)}`} className="absolute inset-0 z-10" aria-label={`View ${school.name}`} />
         <div
           className="relative h-full cursor-pointer"
           onClick={handleImageClick}
@@ -51,7 +54,8 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 sm:p-4">
+        <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 sm:p-4 pointer-events-none">
+          {/* pointer-events re-enabled on interactive children below */}
           <div className="flex items-center gap-2 text-[10px] text-gray-200 mt-1">
             <MapPin className="h-3 w-3 flex-shrink-0" />
             <span className="truncate">{school.location}, {school.state}</span>
@@ -85,7 +89,7 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
               )}
             </div>
           )}
-          <div className="flex items-center justify-between mt-2">
+          <div className="flex items-center justify-between mt-2 pointer-events-auto">
             <div className="flex gap-2">
               {school.instagramUrl && (
                 <a
@@ -93,7 +97,7 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
+                  className="relative z-30 p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
                   title="Instagram"
                 >
                   <Instagram className="h-4 w-4" />
@@ -105,7 +109,7 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
+                  className="relative z-30 p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
                   title="Facebook"
                 >
                   <Facebook className="h-4 w-4" />
@@ -117,7 +121,7 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
+                  className="relative z-30 p-1.5 bg-primary/20 hover:bg-primary/30 text-primary rounded-full transition-colors duration-200"
                   title="Website"
                 >
                   <Globe className="h-4 w-4" />
@@ -126,8 +130,8 @@ export function SchoolViewCard({ school, likesCount = 0, isLiked = false, onLike
             </div>
             {onLike && (
               <button
-                onClick={onLike}
-                className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/40 hover:bg-black/60 transition-colors"
+                onClick={(e) => { e.stopPropagation(); onLike(e) }}
+                className="relative z-30 flex items-center gap-1 px-2 py-1 rounded-full bg-black/40 hover:bg-black/60 transition-colors"
                 title="Like this school"
               >
                 <Heart className={`h-4 w-4 transition-colors drop-shadow ${isLiked ? 'fill-red-500 text-red-500' : 'text-white'}`} />
