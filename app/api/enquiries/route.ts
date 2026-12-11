@@ -1,5 +1,14 @@
 import { NextResponse } from 'next/server'
 import { getDb } from '@/lib/firebase-admin'
+import { Resend } from 'resend'
+
+const resend = new Resend(process.env.RESEND_API_KEY)
+
+const TYPE_LABEL: Record<string, string> = {
+  instructor: 'Instructor',
+  dj: 'DJ',
+  media: 'Photographer / Videographer',
+}
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +32,32 @@ export async function POST(request: Request) {
       message,
       status: 'new',
       createdAt: new Date().toISOString(),
+    })
+
+    // Send email notification
+    const typeLabel = TYPE_LABEL[entityType] ?? entityType
+    await resend.emails.send({
+      from: 'Bachata Hub <onboarding@resend.dev>',
+      to: 'bachata.au@gmail.com',
+      replyTo: email,
+      subject: `New booking enquiry for ${entityName} (${typeLabel})`,
+      html: `
+        <h2 style="color:#4f46e5">New Booking Enquiry — Bachata Hub</h2>
+        <table style="border-collapse:collapse;width:100%;max-width:560px;font-family:sans-serif;font-size:14px">
+          <tr><td style="padding:6px 0;color:#6b7280;width:130px">For</td><td style="padding:6px 0"><strong>${entityName}</strong> (${typeLabel})</td></tr>
+          <tr><td style="padding:6px 0;color:#6b7280">From</td><td style="padding:6px 0"><strong>${name}</strong></td></tr>
+          <tr><td style="padding:6px 0;color:#6b7280">Email</td><td style="padding:6px 0"><a href="mailto:${email}" style="color:#4f46e5">${email}</a></td></tr>
+          ${phone ? `<tr><td style="padding:6px 0;color:#6b7280">Phone</td><td style="padding:6px 0">${phone}</td></tr>` : ''}
+          ${eventType ? `<tr><td style="padding:6px 0;color:#6b7280">Event type</td><td style="padding:6px 0">${eventType}</td></tr>` : ''}
+          ${eventDate ? `<tr><td style="padding:6px 0;color:#6b7280">Event date</td><td style="padding:6px 0">${eventDate}</td></tr>` : ''}
+        </table>
+        <hr style="margin:16px 0;border:none;border-top:1px solid #e5e7eb"/>
+        <p style="font-family:sans-serif;font-size:14px;color:#374151;white-space:pre-line">${message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+        <hr style="margin:16px 0;border:none;border-top:1px solid #e5e7eb"/>
+        <p style="font-family:sans-serif;font-size:12px;color:#9ca3af">You can reply directly to this email to respond to ${name}.</p>
+      `,
+    }).catch(() => {
+      // Email failure should not block the success response
     })
 
     return NextResponse.json({ ok: true })
