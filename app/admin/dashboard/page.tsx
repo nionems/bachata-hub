@@ -7,7 +7,7 @@ import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore'
 import { db } from '../../../firebase/config'
 import { getWeekEvents } from '@/lib/calendar'
 import { formatEvents } from '@/utils/formatEvents'
-import { Calendar, MapPin, Users } from 'lucide-react'
+import { Calendar, MapPin, Users, Search, LogOut, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Media } from '@/types/media'
 import Link from 'next/link'
@@ -2061,30 +2061,56 @@ function AdminDashboardContent() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-          <Button onClick={handleSyncCalendar} disabled={isSyncing} variant="outline" size="sm">
-            <Calendar className="h-4 w-4 mr-2" />
-            {isSyncing ? 'Syncing…' : 'Sync Calendar'}
-          </Button>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-gray-900 border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+              <span className="text-white text-sm font-black tracking-tight">B</span>
+            </div>
+            <div>
+              <p className="text-white font-bold text-sm leading-tight">bachata.au</p>
+              <p className="text-gray-400 text-xs leading-tight">Admin Dashboard</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleSyncCalendar}
+              disabled={isSyncing}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white text-xs font-medium transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+              {isSyncing ? 'Syncing…' : 'Sync'}
+            </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 text-xs font-medium transition-colors"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Logout
+            </button>
+          </div>
         </div>
-        
-        {/* Mobile-friendly tab navigation */}
-        <div className="border-b border-gray-200">
-          <nav className="-mb-px flex flex-wrap gap-2 sm:gap-8" aria-label="Tabs">
+      </div>
+
+      {/* Tab nav — sticky horizontal scrollable pills */}
+      <div className="bg-white border-b border-gray-200 sticky top-0 z-20 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <nav
+            className="flex overflow-x-auto gap-1 py-2"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' } as React.CSSProperties}
+            aria-label="Tabs"
+          >
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`
-                  whitespace-nowrap py-2 sm:py-4 px-2 sm:px-1 border-b-2 font-medium text-sm
-                  ${activeTab === tab.id
-                    ? 'border-blue-500 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                  }
-                `}
+                className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex-shrink-0 ${
+                  activeTab === tab.id
+                    ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                }`}
               >
                 {tab.label}
               </button>
@@ -2093,50 +2119,43 @@ function AdminDashboardContent() {
         </div>
       </div>
 
-      {/* Mobile-friendly search and layout controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        {/* Search input for all tabs */}
-        <div className="w-full sm:flex-1 sm:mr-4">
-          <input
-            type="text"
-            placeholder={`Search ${activeTab}...`}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full p-2 border rounded"
-          />
+      {/* Main content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+        {/* Search + layout toggle */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            <input
+              type="text"
+              placeholder={`Search ${activeTab}…`}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+            />
+          </div>
+          <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-xl self-start sm:self-auto">
+            <button
+              onClick={() => setLayout('grid')}
+              className={`p-2 rounded-lg transition-all ${layout === 'grid' ? 'bg-white shadow text-emerald-600' : 'text-gray-400 hover:text-gray-600'}`}
+              aria-label="Grid view"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </button>
+            <button
+              onClick={() => setLayout('list')}
+              className={`p-2 rounded-lg transition-all ${layout === 'list' ? 'bg-white shadow text-emerald-600' : 'text-gray-400 hover:text-gray-600'}`}
+              aria-label="List view"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 bg-gray-100 p-2 rounded-lg w-full sm:w-auto justify-center sm:justify-end">
-          <button
-            onClick={() => setLayout('grid')}
-            className={`p-2 rounded flex-1 sm:flex-none ${
-              layout === 'grid' 
-                ? 'bg-white shadow-sm' 
-                : 'hover:bg-gray-200'
-            }`}
-            aria-label="Grid view"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-          </button>
-          <button
-            onClick={() => setLayout('list')}
-            className={`p-2 rounded flex-1 sm:flex-none ${
-              layout === 'list' 
-                ? 'bg-white shadow-sm' 
-                : 'hover:bg-gray-200'
-            }`}
-            aria-label="List view"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-4">
+        <div>
         {activeTab === 'schools' && (
           <div>
             <div className="flex justify-between items-center mb-4">
@@ -3431,6 +3450,7 @@ function AdminDashboardContent() {
           cancelText={config.cancelText}
         />
       )}
+      </div>
     </div>
   )
 }
