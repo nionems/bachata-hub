@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,7 +18,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const adminSession = cookies().get('admin_session')
-  if (!adminSession || adminSession.value !== 'true') {
+  if (!await verifyAdminSession(adminSession?.value)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

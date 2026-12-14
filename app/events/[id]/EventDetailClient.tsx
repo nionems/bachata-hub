@@ -58,8 +58,37 @@ export default function EventDetailClient({ id }: { id: string }) {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-green-500" />
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <div className="container mx-auto px-4 pt-6 pb-2">
+          <div className="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+        </div>
+        <div className="container mx-auto px-4 pb-12 max-w-2xl">
+          <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700 animate-pulse mb-6">
+            <div className="absolute bottom-4 left-4 right-4">
+              <div className="h-6 w-3/4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse" />
+            </div>
+          </div>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-5 w-5 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse flex-shrink-0" />
+              <div className="h-4 w-48 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="h-5 w-5 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse flex-shrink-0" />
+              <div className="h-4 w-64 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+            </div>
+            <div className="pt-2 border-t border-gray-100 dark:border-gray-700 space-y-2">
+              <div className="h-3 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+              <div className="h-4 w-full bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+              <div className="h-4 w-5/6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+              <div className="h-4 w-4/6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex-1 h-12 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse" />
+              <div className="h-12 w-36 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse" />
+            </div>
+          </div>
+        </div>
       </div>
     )
   }

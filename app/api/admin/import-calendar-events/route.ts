@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
 import { fetchAllCalendarEvents } from '@/lib/calendar-events'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,7 +43,7 @@ function matchesEvent(calTitle: string, fbName: string): boolean {
 export async function POST() {
   const cookieStore = cookies()
   const adminSession = cookieStore.get('admin_session')
-  if (!adminSession || adminSession.value !== 'true') {
+  if (!await verifyAdminSession(adminSession?.value)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

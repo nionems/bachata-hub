@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getDb } from '@/lib/firebase-admin'
 import bcrypt from 'bcryptjs'
 import { cookies } from 'next/headers'
+import { createAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,8 +31,9 @@ export async function POST(request: Request) {
       )
     }
 
-    // Set admin session cookie
-    cookies().set('admin_session', 'true', {
+    // Create a signed session token stored in Firestore
+    const sessionToken = await createAdminSession()
+    cookies().set('admin_session', sessionToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
