@@ -23,18 +23,6 @@ export function AddToHomeScreenModal() {
     
     const result = isIPadUserAgent || isMacWithTouch || isTabletSizeWithTouch || isAndroidTablet
     
-    console.log('iPad/Tablet Detection:', {
-      userAgent,
-      width,
-      hasTouch,
-      isIPadUserAgent,
-      isMacWithTouch,
-      isTabletSize,
-      isTabletSizeWithTouch,
-      isAndroidTablet,
-      result
-    })
-    
     return result
   }
 
@@ -43,12 +31,8 @@ export function AddToHomeScreenModal() {
     const isDesktop = window.innerWidth >= 768 && !isIPad()
     const hasSeen = localStorage.getItem('addToHomeScreenModalSeen')
     
-    console.log('AddToHomeScreenModal debug:', { isDesktop, isIPad: isIPad(), hasSeen, hasSeenModal })
-    
     if (isDesktop && !hasSeen && !hasSeenModal) {
-      // Delay the modal to show after page load
       const timer = setTimeout(() => {
-        console.log('Showing AddToHomeScreenModal')
         setIsOpen(true)
         setHasSeenModal(true)
         localStorage.setItem('addToHomeScreenModalSeen', 'true')
@@ -107,29 +91,13 @@ export function AddToHomeScreenModal() {
 
   const instructions = getInstructions()
 
-  // Temporary test button - remove this later
   const showModalForTesting = () => {
-    console.log('Button clicked! Setting modal to open')
     localStorage.removeItem('addToHomeScreenModalSeen')
     setIsOpen(true)
-    console.log('Modal state:', isOpen)
   }
 
   if (!isOpen) {
-    const isIPadDevice = isIPad()
-    console.log('Button rendering decision:', {
-      isOpen,
-      isIPadDevice,
-      willRender: !isIPadDevice
-    })
-    
-    // Don't render button on iPad
-    if (isIPadDevice) {
-      console.log('Hiding button - device detected as iPad/tablet')
-      return null
-    }
-    
-    console.log('Showing button - device is not iPad/tablet')
+    if (isIPad()) return null
     return (
       <div className="fixed left-1/2 top-6 transform -translate-x-1/2 md:left-auto md:right-16 md:top-6 md:transform-none z-50 block md:hidden xl:block">
         <Button onClick={showModalForTesting} size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg">

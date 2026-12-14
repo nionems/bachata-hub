@@ -68,7 +68,6 @@ export default function Footer() {
             <div>
               <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-secondary">Resources</h3>
               <ul className="space-y-1 sm:space-y-2">
-                <FooterLink href="/leaderboard">Jack & Jill Leaderboard</FooterLink>
                 <FooterLink href="/calendar">Calendar</FooterLink>
                 <FooterLink href="/shop">Shop</FooterLink>
                 <FooterLink href="/bachata-shoes">Bachata Shoes</FooterLink>

@@ -92,30 +92,12 @@ export function StickyEventBar() {
           ...doc.data()
         })) as Festival[]
 
-        console.log('All festivals fetched:', festivalsList.map(f => ({ name: f.name, featured: f.featured, startDate: f.startDate })))
-
-        // Find featured festivals only
-        const now = new Date()
-        console.log('Current date:', now)
-        
         const featuredFestivals = festivalsList.filter(festival => festival.featured === 'yes')
-        console.log('Featured festivals found:', featuredFestivals)
-        
-        if (featuredFestivals.length > 0) {
-          // Sort by date and take up to 3
-          featuredFestivals.sort((a, b) => {
-            const dateA = new Date(a.startDate)
-            const dateB = new Date(b.startDate)
-            return dateA.getTime() - dateB.getTime()
-          })
-          
-          // Add up to 3 featured festivals
-          const festivalsToAdd = featuredFestivals.slice(0, 3)
-          items.push(...festivalsToAdd)
-          console.log('Adding featured festivals:', festivalsToAdd.map(f => f.name))
-        }
 
-        console.log('Final items to display:', items.map(item => ({ name: item.name, type: 'startDate' in item ? 'festival' : 'event' })))
+        if (featuredFestivals.length > 0) {
+          featuredFestivals.sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime())
+          items.push(...featuredFestivals.slice(0, 3))
+        }
         setFeaturedItems(items)
         setLoading(false)
       } catch (error) {
