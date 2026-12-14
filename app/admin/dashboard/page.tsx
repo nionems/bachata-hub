@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { School } from '@/types/school'
-import { collection, getDocs, addDoc, doc, deleteDoc } from 'firebase/firestore'
+import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore'
 import { db } from '../../../firebase/config'
 import { getWeekEvents } from '@/lib/calendar'
 import { formatEvents } from '@/utils/formatEvents'
@@ -230,11 +230,11 @@ function AdminDashboardContent() {
     }
   }, [searchParams, router])
 
-  // useEffect(() => {
-  //   checkAuth()
-  // }, [checkAuth])
-
-  
+  useEffect(() => {
+    fetch('/api/auth/check', { credentials: 'include' })
+      .then(r => { if (!r.ok) router.replace('/admin/login') })
+      .catch(() => router.replace('/admin/login'))
+  }, [router])
 
   useEffect(() => {
     if (activeTab === 'schools') {
@@ -279,18 +279,6 @@ function AdminDashboardContent() {
   }, [activeTab])
 
   useEffect(() => {
-    const loadShops = async () => {
-      try {
-        await fetchShops()
-      } catch (err) {
-        console.error('Error loading shops:', err)
-        setError('Failed to load shops')
-      }
-    }
-    loadShops()
-  }, [])
-
-  useEffect(() => {
     if (activeTab === 'competitions') {
       fetchCompetitions()
     }
@@ -312,25 +300,6 @@ function AdminDashboardContent() {
       fetchUsers()
     }
   }, [activeTab])
-
-  // const checkAuth = async () => {
-  //   try {
-  //     const response = await fetch('/api/auth/check', {
-  //       credentials: 'include'
-  //     })
-      
-  //     if (!response.ok) {
-  //       router.replace('/admin/login')
-  //       return
-  //     }
-
-  //     // Only fetch schools if authenticated
-  //     fetchSchools()
-  //   } catch (err) {
-  //     router.replace('/admin/login')
-  //   }
-  // }
-  
 
   const [isSyncing, setIsSyncing] = useState(false)
 
@@ -375,12 +344,9 @@ function AdminDashboardContent() {
 
   const fetchSchools = async () => {
     try {
-      console.log('Fetching schools...')
       const response = await fetch('/api/schools?admin=true')
       if (!response.ok) throw new Error('Failed to fetch schools')
       const data = await response.json()
-      console.log('Fetched schools data:', data)
-      console.log('Number of schools fetched:', data.length)
       setSchools(data)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred')
@@ -392,12 +358,9 @@ function AdminDashboardContent() {
   const fetchDbEvents = async () => {
     try {
       setIsLoading(true)
-      console.log('Fetching events from admin API...')
       const response = await fetch('/api/admin/events')
       if (!response.ok) throw new Error('Failed to fetch events')
       const data = await response.json()
-      console.log('Fetched events data:', data)
-      console.log('Number of events fetched:', data.length)
       
       // Sort events by date (earliest first)
       const sortedEvents = data.sort((a: Event, b: Event) => {
@@ -417,13 +380,10 @@ function AdminDashboardContent() {
 
   const fetchFestivals = async () => {
     try {
-      console.log('Fetching festivals...')
       setIsLoading(true)
       const response = await fetch('/api/festivals?admin=true')
-      console.log('Festivals response status:', response.status)
       if (!response.ok) throw new Error('Failed to fetch festivals')
       const data = await response.json()
-      console.log('Fetched festivals data:', data)
       
       // Sort festivals by start date (earliest first)
       const sortedFestivals = data.sort((a: Festival, b: Festival) => {
@@ -431,8 +391,6 @@ function AdminDashboardContent() {
         const dateB = new Date(b.startDate).getTime()
         return dateA - dateB
       })
-      
-      console.log('Sorted festivals:', sortedFestivals)
       setFestivals(sortedFestivals)
     } catch (err) {
       console.error('Error fetching festivals:', err)
@@ -445,13 +403,9 @@ function AdminDashboardContent() {
   const fetchInstructors = async () => {
     try {
       setIsLoading(true)
-      console.log('Fetching instructors from API...')
       const response = await fetch('/api/instructors?admin=true')
       if (!response.ok) throw new Error('Failed to fetch instructors')
       const instructorsList = await response.json()
-      
-      console.log('Fetched instructors from API:', instructorsList.length)
-      console.log('Sample instructor data:', instructorsList[0])
       
       // Sort instructors alphabetically by name
       const sortedInstructors = instructorsList.sort((a: Instructor, b: Instructor) => 
@@ -470,7 +424,6 @@ function AdminDashboardContent() {
   const fetchShops = async () => {
     try {
       setIsLoading(true)
-      console.log('Fetching shops from admin API...')
       // Add cache-busting to ensure fresh data
       const response = await fetch(`/api/admin/shops?t=${Date.now()}`, {
         cache: 'no-store',
@@ -484,11 +437,6 @@ function AdminDashboardContent() {
         throw new Error('Failed to fetch shops')
       }
       const data = await response.json()
-      console.log('Fetched shops data:', data)
-      console.log('Number of shops fetched:', data.length)
-      console.log('Shops status breakdown:', {
-        all: data.length,
-        pending: data.filter((s: Shop) => s.status === 'pending').length,
         approved: data.filter((s: Shop) => s.status === 'approved').length,
         rejected: data.filter((s: Shop) => s.status === 'rejected').length,
         noStatus: data.filter((s: Shop) => !s.status).length
@@ -521,12 +469,9 @@ function AdminDashboardContent() {
   const fetchCompetitions = async () => {
     try {
       setIsLoading(true)
-      console.log('Fetching competitions from admin API...')
       const response = await fetch('/api/admin/competitions')
       if (!response.ok) throw new Error('Failed to fetch competitions')
       const data = await response.json()
-      console.log('Fetched competitions data:', data)
-      console.log('Number of competitions fetched:', data.length)
       
       // Sort competitions by date
       const sortedCompetitions = data.sort((a: Competition, b: Competition) => {
@@ -548,9 +493,7 @@ function AdminDashboardContent() {
     setIsLoading(true)
     setError(null)
     try {
-      console.log('Starting to fetch accommodations...')
       const response = await fetch('/api/accommodations')
-      console.log('API Response status:', response.status)
       
       if (!response.ok) {
         console.error('API Response not OK:', response.status, response.statusText)
@@ -558,8 +501,6 @@ function AdminDashboardContent() {
       }
       
       const data = await response.json()
-      console.log('Fetched accommodations data:', data)
-      console.log('Number of accommodations:', data.length)
       
       if (!Array.isArray(data)) {
         console.error('Received data is not an array:', data)
@@ -567,7 +508,6 @@ function AdminDashboardContent() {
       }
       
       setAccommodations(data)
-      console.log('Accommodations state updated')
     } catch (err) {
       console.error('Error in fetchAccommodations:', err)
       setError('Failed to load accommodations: ' + (err instanceof Error ? err.message : 'Unknown error'))
@@ -939,13 +879,9 @@ function AdminDashboardContent() {
       type: 'delete',
       onConfirm: async () => {
         try {
-          console.log('Attempting to delete competition:', competitionId)
           const response = await fetch(`/api/competitions/${competitionId}`, {
             method: 'DELETE',
           })
-
-          console.log('Delete response status:', response.status)
-          console.log('Delete response ok:', response.ok)
 
           if (!response.ok) {
             const errorData = await response.json().catch(() => ({ error: 'Unknown error' }))
@@ -966,7 +902,6 @@ function AdminDashboardContent() {
 
   const handleApproveCompetition = async (competitionId: string) => {
     try {
-      console.log('Attempting to approve competition:', competitionId)
       const response = await fetch(`/api/competitions/${competitionId}`, {
         method: 'PUT',
         headers: {
@@ -974,9 +909,6 @@ function AdminDashboardContent() {
         },
         body: JSON.stringify({ status: 'approved', published: true }),
       })
-
-      console.log('Approve response status:', response.status)
-      console.log('Approve response ok:', response.ok)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }))
@@ -995,7 +927,6 @@ function AdminDashboardContent() {
 
   const handleRejectCompetition = async (competitionId: string) => {
     try {
-      console.log('Attempting to reject competition:', competitionId)
       const response = await fetch(`/api/competitions/${competitionId}`, {
         method: 'PUT',
         headers: {
@@ -1003,9 +934,6 @@ function AdminDashboardContent() {
         },
         body: JSON.stringify({ status: 'rejected', published: false }),
       })
-
-      console.log('Reject response status:', response.status)
-      console.log('Reject response ok:', response.ok)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }))
@@ -1171,34 +1099,6 @@ function AdminDashboardContent() {
     } catch (err) {
       console.error('Failed to reject media:', err)
       toast.error('Failed to reject media')
-    }
-  }
-
-  const addTestMedia = async () => {
-    try {
-      const testMedia = {
-        name: "Test Media",
-        location: "New York",
-        state: "NY",
-        contact: "test@example.com",
-        imageUrl: "/placeholder-media.jpg",
-        comment: "This is a test media entry",
-        instagramLink: "https://instagram.com/test",
-        facebookLink: "https://facebook.com/test",
-        emailLink: "test@example.com",
-        mediaLink: "https://example.com/test",
-        createdAt: new Date(),
-        updatedAt: new Date()
-      }
-
-      const mediaCollection = collection(db, 'medias')
-      const docRef = await addDoc(mediaCollection, testMedia)
-      console.log('Test media added with ID:', docRef.id)
-      toast.success('Test media added successfully')
-      fetchMedia() // Refresh the media list
-    } catch (error) {
-      console.error('Error adding test media:', error)
-      toast.error('Failed to add test media')
     }
   }
 

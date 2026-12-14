@@ -10,8 +10,8 @@ export function middleware(request: NextRequest) {
     // Get the admin session cookie
     const adminSession = request.cookies.get('admin_session')
 
-    // If no session or session is not valid, redirect to login
-    if (!adminSession || adminSession.value !== 'true') {
+    // Cookie must exist and look like a UUID token (not empty or the old plain 'true')
+    if (!adminSession || adminSession.value.length < 20) {
       const url = new URL('/admin/login', request.url)
       return NextResponse.redirect(url)
     }

@@ -60,9 +60,7 @@ export default function AdminPage() {
 
     const fetchAccommodations = async () => {
       try {
-        console.log('Starting to fetch accommodations...')
         const response = await fetch('/api/accommodations')
-        console.log('API Response status:', response.status)
         
         if (!response.ok) {
           console.error('API Response not OK:', response.status, response.statusText)
@@ -70,8 +68,6 @@ export default function AdminPage() {
         }
         
         const data = await response.json()
-        console.log('Fetched accommodations data:', data)
-        console.log('Number of accommodations:', data.length)
         
         if (!Array.isArray(data)) {
           console.error('Received data is not an array:', data)
@@ -79,7 +75,6 @@ export default function AdminPage() {
         }
         
         setAccommodations(data)
-        console.log('Accommodations state updated')
       } catch (err) {
         console.error('Error in fetchAccommodations:', err)
         setError('Failed to load accommodations: ' + (err instanceof Error ? err.message : 'Unknown error'))
