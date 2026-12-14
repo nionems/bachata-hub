@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card"
 import { MapPin, ChevronDown, ChevronUp, X, Search, Clock, CalendarPlus, ExternalLink, Heart, UserCheck, Ticket } from "lucide-react"
 import { ContactForm } from "@/components/ContactForm"
 import { EventSubmissionForm } from "@/components/EventSubmissionForm"
-import CalendarMenu from "@/components/calendar-menu"
+import { MonthCalendar } from "@/components/MonthCalendar"
 import { LoadingSpinner } from '@/components/loading-spinner'
 import type { UpcomingCalendarEvent } from '@/lib/calendar-events'
 import { Input } from "@/components/ui/input"
@@ -754,7 +754,10 @@ export default function EventsPageContent({ defaultCity, initialEvents }: Props)
           </div>
         )}
 
-        <CalendarMenu />
+        <div className="mt-10 sm:mt-14">
+          <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100 mb-4">Calendar view</h2>
+          <MonthCalendar events={filteredEvents} />
+        </div>
 
         {/* Submit event CTA */}
         <div className="mt-8 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
