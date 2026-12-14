@@ -3,17 +3,18 @@ import { cookies } from 'next/headers'
 import { doc, getDoc, updateDoc, deleteDoc } from 'firebase/firestore'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
+import { verifyAdminSession } from '@/lib/admin-session'
 
-function requireAdmin() {
+async function requireAdmin() {
   const adminSession = cookies().get('admin_session')
-  return adminSession?.value === 'true'
+  return verifyAdminSession(adminSession?.value)
 }
 
 export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!await requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { id } = params
     const docRef = doc(db, 'pending_items', id)
@@ -43,7 +44,7 @@ export async function PUT(
   request: Request,
   { params }: { params: { id: string } }
 ) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!await requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { id } = params
     const body = await request.json()
@@ -162,7 +163,7 @@ export async function DELETE(
   request: Request,
   { params }: { params: { id: string } }
 ) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!await requireAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { id } = params
     const docRef = doc(db, 'pending_items', id)

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
 import { getCalendarEvents } from '@/lib/calendar-cache'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -58,7 +59,10 @@ export async function GET(request: Request) {
   const cronSecret = process.env.CRON_SECRET
   const adminSession = cookies().get('admin_session')
   const isDev = process.env.NODE_ENV !== 'production'
-  const isAuthed = isDev || (cronSecret && authHeader === `Bearer ${cronSecret}`) || adminSession?.value === 'true'
+  const isAuthed =
+    isDev ||
+    (cronSecret && authHeader === `Bearer ${cronSecret}`) ||
+    (await verifyAdminSession(adminSession?.value))
   if (!isAuthed) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
