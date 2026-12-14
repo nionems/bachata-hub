@@ -36,10 +36,10 @@ function formatCalEvent(ev: any): { id: string; name: string; date: string; time
   const start = ev.start?.dateTime || ev.start?.date || ''
   const startDate = start ? new Date(start) : null
   const date = startDate
-    ? startDate.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })
+    ? startDate.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Australia/Sydney' })
     : 'TBD'
   const time = ev.start?.dateTime
-    ? new Date(ev.start.dateTime).toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' })
+    ? new Date(ev.start.dateTime).toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', timeZone: 'Australia/Sydney' })
     : 'All day'
 
   let imageUrl = ev.image || ''

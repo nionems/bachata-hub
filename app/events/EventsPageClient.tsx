@@ -125,26 +125,28 @@ function detectDanceStyles(title: string, description: string): string[] {
   return styles.length > 0 ? styles : ['Bachata']
 }
 
+const TZ = 'Australia/Sydney'
+
 function formatTime(iso: string): string {
   if (!iso || !iso.includes('T')) return ''
   const d = new Date(iso)
-  return d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', hour12: true })
+  return d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: TZ })
 }
 
 function formatDateHeader(dateStr: string, todayKey: string): string {
   const d = new Date(dateStr + 'T00:00:00')
-  const label = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' })
+  const label = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ })
   if (dateStr === todayKey) return `Today · ${label}`
   const tomorrow = new Date(todayKey + 'T00:00:00')
   tomorrow.setDate(tomorrow.getDate() + 1)
-  const tomorrowKey = tomorrow.toLocaleDateString('en-CA')
+  const tomorrowKey = tomorrow.toLocaleDateString('en-CA', { timeZone: TZ })
   if (dateStr === tomorrowKey) return `Tomorrow · ${label}`
   return label
 }
 
 function formatDatePill(iso: string): string {
   const d = new Date(iso.includes('T') ? iso : iso + 'T00:00:00')
-  return d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })
+  return d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ })
 }
 
 function buildCalUrl(event: CalEvent): string {
