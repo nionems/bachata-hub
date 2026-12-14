@@ -3061,12 +3061,6 @@ function AdminDashboardContent() {
               </div>
               <div className="flex gap-2">
                 <button
-                  onClick={addTestMedia}
-                  className="bg-green-500 text-white px-3 py-1.5 rounded hover:bg-green-600 text-sm"
-                >
-                  Add Test Media
-                </button>
-                <button
                   onClick={() => router.push('/admin/media/new')}
                   className="bg-primary text-white px-3 py-1.5 rounded hover:bg-primary/90 text-sm"
                 >
