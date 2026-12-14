@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import * as cheerio from 'cheerio'
 import { getDb } from '@/lib/firebase-admin'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -74,7 +75,7 @@ function sleep(ms: number) { return new Promise(r => setTimeout(r, ms)) }
 
 export async function POST(request: Request) {
   const adminSession = cookies().get('admin_session')
-  if (adminSession?.value !== 'true') {
+  if (!await verifyAdminSession(adminSession?.value)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

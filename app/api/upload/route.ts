@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { v2 as cloudinary } from 'cloudinary'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 // Configure Cloudinary
 cloudinary.config({
@@ -14,7 +15,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024
 
 export async function POST(request: Request) {
   const adminSession = cookies().get('admin_session')
-  if (adminSession?.value !== 'true') return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!await verifyAdminSession(adminSession?.value)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const formData = await request.formData()
     const file = formData.get('file') as File | null

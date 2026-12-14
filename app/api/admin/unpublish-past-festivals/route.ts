@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { getDb } from '@/lib/firebase-admin'
 import { Timestamp } from 'firebase-admin/firestore'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +16,7 @@ function toDateStr(value: any): string {
 
 export async function POST() {
   const adminSession = cookies().get('admin_session')
-  if (adminSession?.value !== 'true') {
+  if (!await verifyAdminSession(adminSession?.value)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

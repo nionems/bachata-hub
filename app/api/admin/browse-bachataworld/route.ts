@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import * as cheerio from 'cheerio'
+import { verifyAdminSession } from '@/lib/admin-session'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,7 +11,7 @@ const CACHE_TTL = 30 * 60 * 1000 // 30 min
 
 export async function GET() {
   const adminSession = cookies().get('admin_session')
-  if (adminSession?.value !== 'true') {
+  if (!await verifyAdminSession(adminSession?.value)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
