@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { MapPin, ChevronDown, ChevronUp, X, Search, Clock, CalendarPlus, ExternalLink, Heart, UserCheck, Ticket } from "lucide-react"
+import { MapPin, ChevronDown, ChevronUp, X, Search, Clock, CalendarPlus, ExternalLink, Heart, UserCheck, Ticket, List, CalendarDays } from "lucide-react"
 import { ContactForm } from "@/components/ContactForm"
 import { EventSubmissionForm } from "@/components/EventSubmissionForm"
 import { MonthCalendar } from "@/components/MonthCalendar"
@@ -211,6 +211,7 @@ export default function EventsPageContent({ defaultCity, initialEvents }: Props)
   const [geoApplied, setGeoApplied] = useState(!!defaultCity)
   const [featuredIds, setFeaturedIds] = useState<Set<string>>(new Set())
   const [isAdmin, setIsAdmin] = useState(false)
+  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list')
 
   // ── Auto-select city calendar based on user's detected location ───────────
   const { city: geoCity, state: geoState, isLoading: isGeoLoading } = useGeolocation()
@@ -525,7 +526,37 @@ export default function EventsPageContent({ defaultCity, initialEvents }: Props)
           </div>
         </div>
 
+        {/* View toggle */}
+        <div className="flex items-center justify-end mb-4">
+          <div className="inline-flex rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <button
+              onClick={() => setViewMode('list')}
+              className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors
+                ${viewMode === 'list'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+            >
+              <List className="h-4 w-4" /> List
+            </button>
+            <button
+              onClick={() => setViewMode('calendar')}
+              className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors
+                ${viewMode === 'calendar'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+            >
+              <CalendarDays className="h-4 w-4" /> Calendar
+            </button>
+          </div>
+        </div>
+
+        {/* Calendar view */}
+        {viewMode === 'calendar' && (
+          <MonthCalendar events={filteredEvents} />
+        )}
+
         {/* Event list grouped by date */}
+        {viewMode === 'list' && (
         <div className="flex flex-col gap-3">
           {groupedByDate.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
@@ -699,6 +730,7 @@ export default function EventsPageContent({ defaultCity, initialEvents }: Props)
             </div>
           ))}
         </div>
+        )}
 
         {/* Not-today modal */}
         {notTodayEventId && (() => {
@@ -753,11 +785,6 @@ export default function EventsPageContent({ defaultCity, initialEvents }: Props)
             <img src={selectedImage.url} alt={selectedImage.title} className="max-h-[90vh] max-w-[90vw] object-contain" onClick={e => e.stopPropagation()} />
           </div>
         )}
-
-        <div className="mt-10 sm:mt-14">
-          <h2 className="text-lg font-bold text-amber-900 dark:text-gray-100 mb-4">Calendar view</h2>
-          <MonthCalendar events={filteredEvents} />
-        </div>
 
         {/* Submit event CTA */}
         <div className="mt-8 sm:mt-16 bg-emerald-600 rounded-xl shadow-xl overflow-hidden">
