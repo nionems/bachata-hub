@@ -437,10 +437,6 @@ function AdminDashboardContent() {
         throw new Error('Failed to fetch shops')
       }
       const data = await response.json()
-        approved: data.filter((s: Shop) => s.status === 'approved').length,
-        rejected: data.filter((s: Shop) => s.status === 'rejected').length,
-        noStatus: data.filter((s: Shop) => !s.status).length
-      })
       setShops(data)
       setError(null)
     } catch (err) {
