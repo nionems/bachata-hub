@@ -300,9 +300,10 @@ export default function FestivalsPage({ initialData = [] }: { initialData?: Fest
       let filteredFestivals = festivals
       
       if (activeTab === 'australia') {
-        filteredFestivals = selectedState === 'all' 
-          ? festivals.filter(festival => festival.country === 'Australia' || !festival.country)
-          : festivals.filter(festival => festival.state === selectedState && (festival.country === 'Australia' || !festival.country))
+        const isAu = (f: Festival) => !f.country || f.country.trim().toLowerCase() === 'australia'
+        filteredFestivals = selectedState === 'all'
+          ? festivals.filter(isAu)
+          : festivals.filter(f => isAu(f) && f.state === selectedState)
       } else {
         if (selectedCountry === 'all') {
           filteredFestivals = festivals.filter(festival => festival.country && festival.country !== 'Australia')
@@ -385,7 +386,7 @@ export default function FestivalsPage({ initialData = [] }: { initialData?: Fest
     // Pre-filter by country to reduce processing
     let filtered = festivals
     if (activeTab === 'australia') {
-      filtered = festivals.filter(festival => festival.country === 'Australia' || !festival.country)
+      filtered = festivals.filter(f => !f.country || f.country.trim().toLowerCase() === 'australia')
     } else {
       if (selectedCountry === 'all') {
         filtered = festivals.filter(festival => festival.country && festival.country !== 'Australia')
