@@ -155,12 +155,14 @@ export async function fetchAllCalendarEvents(
 
   all.sort((a, b) => a.start.localeCompare(b.start))
 
-  // Deduplicate: same title on same date from multiple calendars → keep first occurrence
-  const seen = new Set<string>()
-  return all.filter(e => {
+  // Deduplicate: same title on same date from multiple calendars → prefer the one with an image
+  const byKey = new Map<string, UpcomingCalendarEvent>()
+  for (const e of all) {
     const key = `${e.title.toLowerCase()}|${e.start.slice(0, 10)}`
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+    const existing = byKey.get(key)
+    if (!existing || (!existing.imageUrl && e.imageUrl)) {
+      byKey.set(key, e)
+    }
+  }
+  return [...byKey.values()].sort((a, b) => a.start.localeCompare(b.start))
 }
