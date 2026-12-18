@@ -64,11 +64,14 @@ export function MonthCalendar({ events }: Props) {
     return map
   }, [events])
 
-  const { daysInMonth, startOffset } = useMemo(() => {
+  const { daysInMonth, startOffset, trailingCount, prevMonthDays } = useMemo(() => {
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate()
     const firstDay = new Date(viewYear, viewMonth, 1).getDay()
     const startOffset = (firstDay + 6) % 7
-    return { daysInMonth, startOffset }
+    const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7
+    const trailingCount = totalCells - startOffset - daysInMonth
+    const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate()
+    return { daysInMonth, startOffset, trailingCount, prevMonthDays }
   }, [viewYear, viewMonth])
 
   const prevMonth = () => {
@@ -131,13 +134,17 @@ export function MonthCalendar({ events }: Props) {
 
       {/* ── Grid ── */}
       <div className="grid grid-cols-7 border-t border-l border-gray-100 dark:border-gray-800">
-        {/* Empty leading cells */}
+        {/* Leading cells from previous month */}
         {Array.from({ length: startOffset }).map((_, i) => (
           <div
             key={`pre-${i}`}
-            className="border-r border-b border-gray-100 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-800/30"
+            className="border-r border-b border-gray-100 dark:border-gray-800 p-1 sm:p-1.5 opacity-30"
             style={{ minHeight: 'clamp(64px, 11vw, 118px)' }}
-          />
+          >
+            <span className="text-xs font-bold text-gray-500 dark:text-gray-400">
+              {prevMonthDays - startOffset + 1 + i}
+            </span>
+          </div>
         ))}
 
         {/* Day cells */}
@@ -208,6 +215,18 @@ export function MonthCalendar({ events }: Props) {
             </button>
           )
         })}
+        {/* Trailing cells from next month */}
+        {Array.from({ length: trailingCount }).map((_, i) => (
+          <div
+            key={`post-${i}`}
+            className="border-r border-b border-gray-100 dark:border-gray-800 p-1 sm:p-1.5 opacity-30"
+            style={{ minHeight: 'clamp(64px, 11vw, 118px)' }}
+          >
+            <span className="text-xs font-bold text-gray-500 dark:text-gray-400">
+              {i + 1}
+            </span>
+          </div>
+        ))}
       </div>
 
       {/* ── Selected day panel ── */}
