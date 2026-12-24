@@ -243,7 +243,24 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
           console.error(`Error fetching from main calendar (${calendarId}):`, error)
         }
       }
-      
+
+      // Deduplicate by title + start date, keeping the copy with an image in its description
+      {
+        const hasImg = (e: any) => {
+          if (!e?.description) return false
+          const c = e.description.replace(/<[^>]*>/g, '')
+          return /https:\/\/drive\.google\.com\/[^\s"']+/.test(c) || /(https?:\/\/[^\s"']+\.(jpg|jpeg|png|gif|webp))/i.test(c) || /\[image:/.test(c)
+        }
+        const dm = new Map<string, any>()
+        for (const ev of allEvents) {
+          const k = `${(ev.summary || '').toLowerCase().trim()}|${(ev.start?.dateTime || ev.start?.date || '').slice(0, 10)}`
+          const ex = dm.get(k)
+          if (!ex || (!hasImg(ex) && hasImg(ev))) dm.set(k, ev)
+        }
+        allEvents.length = 0
+        allEvents.push(...dm.values())
+      }
+
       // Merge Firestore events (same as the all-calendars path below)
       try {
         const db = getDb()
@@ -336,7 +353,31 @@ export async function getWeekEvents(calendarId?: string, state?: string) {
     }
 
     const results = await Promise.all(calendarPromises)
-    const allEvents = results.flatMap(result => result.events)
+    const rawEvents = results.flatMap(result => result.events)
+
+    // Deduplicate across calendars: same title + same start date may appear in multiple calendars.
+    // Keep the copy whose description contains an image URL; if neither (or both) do, keep the first seen.
+    const hasImageInDesc = (event: any): boolean => {
+      if (!event?.description) return false
+      const clean = event.description.replace(/<[^>]*>/g, '')
+      return (
+        /https:\/\/drive\.google\.com\/[^\s"']+/.test(clean) ||
+        /(https?:\/\/[^\s"']+\.(jpg|jpeg|png|gif|webp))/i.test(clean) ||
+        /\[image:/.test(clean)
+      )
+    }
+    const dedupeMap = new Map<string, any>()
+    for (const event of rawEvents) {
+      const startDay = (event.start?.dateTime || event.start?.date || '').slice(0, 10)
+      const key = `${(event.summary || '').toLowerCase().trim()}|${startDay}`
+      const existing = dedupeMap.get(key)
+      if (!existing) {
+        dedupeMap.set(key, event)
+      } else if (!hasImageInDesc(existing) && hasImageInDesc(event)) {
+        dedupeMap.set(key, event)
+      }
+    }
+    const allEvents = [...dedupeMap.values()]
 
     // Sort all events by start time
     allEvents.sort((a, b) => {
